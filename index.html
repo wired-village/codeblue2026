@@ -34,6 +34,7 @@
       <a href="compatriot/index.html">Compatriot</a>
       <a href="sysrupt-v2/index.html">Sysrupt V2</a>
       <a href="vanguard-x/index.html">Vanguard X</a>
+      <a href="events.html">Events</a>
       <a href="about.html">About</a>
     </nav>
   </div>
@@ -126,6 +127,34 @@
       <td class="ix-arrow">→</td>
     </tr>
   </table>
+</section>
+
+<style>
+  .ev-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 18px; }
+  .ev-strip a { display: block; overflow: hidden; border-radius: 4px; border: 1px solid var(--border-strong); aspect-ratio: 1 / 1; }
+  .ev-strip img { width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: grayscale(.3) brightness(.8) contrast(1.03); transition: filter .4s ease, transform .4s ease; }
+  .ev-strip a:hover img { filter: none; transform: scale(1.05); }
+  @media (max-width: 760px) { .ev-strip { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 420px) { .ev-strip { grid-template-columns: repeat(2, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .ev-strip img, .ev-strip a:hover img { transition: none; transform: none; } }
+</style>
+<section class="wrap" style="padding-bottom: 72px;">
+  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+    <div>
+      <p class="eyebrow">from the floor</p>
+      <h2 style="margin:.1em 0 0;">Events</h2>
+    </div>
+    <a class="sb-link" href="events.html">See all photos &rarr;</a>
+  </div>
+  <div class="ev-strip">
+    <a href="events.html"><img src="assets/events/event-01.webp" alt="Wired Village CTF event" width="800" height="600" loading="lazy"></a>
+    <a href="events.html"><img src="assets/events/event-19.webp" alt="Compatriot and Vanguard badges" width="800" height="461" loading="lazy"></a>
+    <a href="events.html"><img src="assets/events/event-12.webp" alt="Compatriot badge in hand" width="900" height="1200" loading="lazy"></a>
+    <a href="events.html"><img src="assets/events/event-11.webp" alt="Attendees at the booth" width="800" height="533" loading="lazy"></a>
+    <a href="events.html"><img src="assets/events/event-04.webp" alt="Player at the hardware CTF" width="900" height="1200" loading="lazy"></a>
+    <a href="events.html"><img src="assets/events/event-23.webp" alt="Wired Village event" width="900" height="1200" loading="lazy"></a>
+  </div>
 </section>
 
 </main>

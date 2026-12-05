@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events · Wired Village</title>
+<meta name="description" content="Photos from Wired Village hardware-hacking CTF events: the Compatriot and Vanguard badges in players' hands, on the tables, and on the big screen.">
+<link rel="icon" href="assets/img/wired-village-logo.png">
+<link rel="preload" href="assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="canonical" href="https://thewiredvillage.com/events.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wired Village">
+<meta property="og:title" content="Events · Wired Village">
+<meta property="og:description" content="Photos from Wired Village hardware-hacking CTF events.">
+<meta property="og:url" content="https://thewiredvillage.com/events.html">
+<meta property="og:image" content="https://thewiredvillage.com/assets/events/event-01.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Events · Wired Village">
+<meta name="twitter:description" content="Photos from Wired Village hardware-hacking CTF events.">
+<meta name="twitter:image" content="https://thewiredvillage.com/assets/events/event-01.webp">
+<style>
+  .gallery { column-count: 3; column-gap: 12px; margin-top: 8px; }
+  @media (max-width: 900px) { .gallery { column-count: 2; } }
+  @media (max-width: 540px) { .gallery { column-count: 1; } }
+  .shot { break-inside: avoid; margin: 0 0 12px; opacity: 0; transform: translateY(14px);
+           transition: opacity .5s ease, transform .5s ease; }
+  .shot.in { opacity: 1; transform: none; }
+  .shot img { width: 100%; height: auto; display: block; border-radius: 4px;
+    border: 1px solid var(--border-strong); background: var(--bg-inset); cursor: zoom-in;
+    filter: grayscale(.3) brightness(.8) contrast(1.03);
+    transition: filter .4s ease, transform .4s ease, border-color .4s ease; }
+  .shot img:hover { filter: none; transform: scale(1.015); border-color: var(--accent-dim); }
+  @media (prefers-reduced-motion: reduce) {
+    .shot { opacity: 1; transform: none; transition: none; }
+    .shot img, .shot img:hover { transition: none; transform: none; }
+  }
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
+    background: rgba(4,4,4,.93); backdrop-filter: blur(3px); padding: 24px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 94vw; max-height: 88vh; border-radius: 4px; border: 1px solid var(--border-strong);
+    box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  .lb-btn { position: absolute; background: none; border: 1px solid var(--border-strong); color: var(--text);
+    font-family: var(--mono); font-size: 20px; width: 44px; height: 44px; border-radius: 4px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: background .15s, border-color .15s; }
+  .lb-btn:hover { background: var(--bg-alt); border-color: var(--accent); color: var(--accent-text); }
+  .lb-close { top: 18px; right: 18px; }
+  .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+  .lb-count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center;
+    font-family: var(--mono); font-size: var(--fs-sm); color: var(--text-dimmer); }
+  @media (max-width: 540px) { .lb-prev { left: 8px; } .lb-next { right: 8px; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a href="index.html" class="brand-link">
+        <img src="assets/img/wired-village-wordmark.webp" alt="Wired Village" width="280" height="81">
+      </a>
+    </div>
+    <nav class="navlinks">
+      <a href="compatriot/index.html">Compatriot</a>
+      <a href="sysrupt-v2/index.html">Sysrupt V2</a>
+      <a href="vanguard-x/index.html">Vanguard X</a>
+      <a href="events.html" class="active">Events</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="wrap sec-first">
+  <p class="crumbs"><a href="index.html">Wired Village</a><span class="sep">/</span>Events</p>
+  <p class="eyebrow">from the floor</p>
+  <h1>Events</h1>
+  <p class="lead">The badges in the wild - players at the tables, the Compatriot and Vanguard boards in hand,
+    and the CTF up on the big screen. Hover a shot to bring it to life, click to open it full-size.</p>
+</section>
+
+<section class="wrap" style="padding-bottom:72px;">
+  <div class="gallery">
+      <figure class="shot" data-full="assets/events/event-01.webp"><img src="assets/events/event-01.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-02.webp"><img src="assets/events/event-02.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-03.webp"><img src="assets/events/event-03.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-04.webp"><img src="assets/events/event-04.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-05.webp"><img src="assets/events/event-05.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-06.webp"><img src="assets/events/event-06.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-07.webp"><img src="assets/events/event-07.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-08.webp"><img src="assets/events/event-08.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-09.webp"><img src="assets/events/event-09.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-10.webp"><img src="assets/events/event-10.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-11.webp"><img src="assets/events/event-11.webp" alt="Wired Village hardware CTF event" width="800" height="533" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-12.webp"><img src="assets/events/event-12.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-13.webp"><img src="assets/events/event-13.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-14.webp"><img src="assets/events/event-14.webp" alt="Wired Village hardware CTF event" width="800" height="533" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-15.webp"><img src="assets/events/event-15.webp" alt="Wired Village hardware CTF event" width="800" height="533" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-16.webp"><img src="assets/events/event-16.webp" alt="Wired Village hardware CTF event" width="679" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-17.webp"><img src="assets/events/event-17.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-18.webp"><img src="assets/events/event-18.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-19.webp"><img src="assets/events/event-19.webp" alt="Wired Village hardware CTF event" width="800" height="461" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-20.webp"><img src="assets/events/event-20.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-21.webp"><img src="assets/events/event-21.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-22.webp"><img src="assets/events/event-22.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-full="assets/events/event-23.webp"><img src="assets/events/event-23.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
+  </div>
+  <p class="note" style="margin-top:28px;">Photos from Wired Village events, shared on our
+    <a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+</section>
+
+</main>
+
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Event photo">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <img id="lbImg" src="" alt="Wired Village event photo">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">&#8250;</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-left">WIRED VILLAGE · hardware hacking guides<a class="foot-li" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="partner">
+      <span class="partner-label">Partners</span>
+      <a href="https://traboda.com" target="_blank" rel="noopener" aria-label="Traboda"><img class="p-traboda" src="assets/img/traboda-logo.webp" alt="Traboda" width="380" height="110"></a>
+      <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener" aria-label="bi0s hardware"><img class="p-bi0s" src="assets/img/bi0s-hardware-logo.webp" alt="bi0s hardware" width="380" height="110"></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  // scroll reveal
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    shots.forEach(function (s) { io.observe(s); });
+  } else { shots.forEach(function (s) { s.classList.add('in'); }); }
+
+  // lightbox
+  var srcs = shots.map(function (s) { return s.getAttribute('data-full'); });
+  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'),
+      count = document.getElementById('lbCount'), i = 0;
+  function show(n) { i = (n + srcs.length) % srcs.length; img.src = srcs[i];
+    count.textContent = (i + 1) + ' / ' + srcs.length; }
+  function open(n) { show(n); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden'; }
+  function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = ''; img.src = ''; }
+  shots.forEach(function (s, n) { s.addEventListener('click', function () { open(n); }); });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); show(i - 1); });
+  document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); show(i + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
+  });
+})();
+</script>
+</body>
+</html>
