@@ -21,8 +21,9 @@
 <meta name="twitter:description" content="The ESP32-S3 Vanguard badge running the Hack the Satellite firmware: a five-level LoRa satellite CTF over real radio.">
 <meta name="twitter:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
 </head>
-<body>
+<body class="matrix-soft">
 <a class="skip-link" href="#main">Skip to content</a>
+<canvas id="matrix-bg" aria-hidden="true"></canvas>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -246,5 +247,6 @@ screen /dev/ttyACM0 115200       # or: picocom -b 115200 /dev/ttyACM0</pre>
 </footer>
 
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/matrix-bg.js" defer></script>
 </body>
 </html>
