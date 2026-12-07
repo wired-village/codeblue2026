@@ -7,7 +7,7 @@
 <title>Wired Village - hardware hacking badges</title>
 <meta name="description" content="Wired Village makes the hardware you hack at security conferences: custom CTF badges with live automotive buses, radios and chips to dump and reverse, plus the guides to learn on them.">
 <link rel="icon" href="assets/img/wired-village-logo.png">
-<link rel="preload" as="image" href="assets/events/event-01.webp">
+<link rel="preload" as="image" href="assets/events/event-01.webp" fetchpriority="high">
 <link rel="preload" href="assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,7 +31,9 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <img src="assets/img/wired-village-wordmark.webp" alt="Wired Village" width="280" height="81">
+      <a href="index.html" class="brand-link" aria-label="Wired Village home">
+        <img src="assets/img/wired-village-wordmark.webp" alt="Wired Village" width="280" height="81">
+      </a>
     </div>
     <nav class="navlinks">
       <a href="compatriot/index.html">Compatriot</a>
@@ -56,7 +58,7 @@
       <a class="btn btn-primary" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF &rarr;</a>
       <a class="textlink" href="#badges">Browse the badges</a>
     </div>
-    <p class="hero-note">The CTF is live during our conference events - follow along on <a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a> for the next one.</p>
+    <p class="hero-note">Live during our events - <a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">follow on LinkedIn</a> for the next.</p>
   </div>
   <span class="ev-credit">CODE BLUE 2026 · Tokyo</span>
 </section>
@@ -132,26 +134,26 @@
      boards in hand, and the CTF up on the big screen.</p>
   <div class="ev-marquee" aria-label="Wired Village event photos">
     <div class="ev-track">
-    <a href="events.html"><img src="assets/events/event-13.webp" alt="Attendees at the Wired Village booth, Black Hat India 2026" width="800" height="600"></a>
-    <a href="events.html"><img src="assets/events/event-09.webp" alt="The team at the Wired Village booth" width="800" height="600"></a>
-    <a href="events.html"><img src="assets/events/event-05.webp" alt="A player with a Vanguard badge, CODE BLUE 2026" width="1152" height="1536"></a>
-    <a href="events.html"><img src="assets/events/event-12.webp" alt="A Compatriot badge in hand" width="900" height="1200"></a>
-    <a href="events.html"><img src="assets/events/event-18.webp" alt="A busy booth at Black Hat India 2026" width="960" height="1280"></a>
-    <a href="events.html"><img src="assets/events/event-16.webp" alt="Wired Village at Black Hat India 2026" width="679" height="1200"></a>
-    <a href="events.html"><img src="assets/events/event-17.webp" alt="Badges on the table, CODE BLUE 2026" width="900" height="1200"></a>
-    <a href="events.html"><img src="assets/events/event-08.webp" alt="At the Wired Village booth" width="900" height="1200"></a>
-    <a href="events.html"><img src="assets/events/event-14.webp" alt="The hardware-hacking zone" width="800" height="533"></a>
-    <a href="events.html"><img src="assets/events/event-06.webp" alt="Compatriot and Vanguard badges on the table" width="800" height="600"></a>
-    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-13.webp" alt="" width="800" height="600"></a>
-    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-09.webp" alt="" width="800" height="600"></a>
-    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-05.webp" alt="" width="1152" height="1536"></a>
-    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-12.webp" alt="" width="900" height="1200"></a>
-    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-18.webp" alt="" width="960" height="1280"></a>
-    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-16.webp" alt="" width="679" height="1200"></a>
-    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-17.webp" alt="" width="900" height="1200"></a>
-    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-08.webp" alt="" width="900" height="1200"></a>
-    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-14.webp" alt="" width="800" height="533"></a>
-    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-06.webp" alt="" width="800" height="600"></a>
+    <a href="events.html"><img loading="lazy" decoding="async" src="assets/events/event-13.webp" alt="Attendees at the Wired Village booth, Black Hat India 2026" width="800" height="600"></a>
+    <a href="events.html"><img loading="lazy" decoding="async" src="assets/events/event-09.webp" alt="The team at the Wired Village booth" width="800" height="600"></a>
+    <a href="events.html"><img loading="lazy" decoding="async" src="assets/events/event-05.webp" alt="A player with a Vanguard badge, CODE BLUE 2026" width="1152" height="1536"></a>
+    <a href="events.html"><img loading="lazy" decoding="async" src="assets/events/event-12.webp" alt="A Compatriot badge in hand" width="900" height="1200"></a>
+    <a href="events.html"><img loading="lazy" decoding="async" src="assets/events/event-18.webp" alt="A busy booth at Black Hat India 2026" width="960" height="1280"></a>
+    <a href="events.html"><img loading="lazy" decoding="async" src="assets/events/event-16.webp" alt="Wired Village at Black Hat India 2026" width="679" height="1200"></a>
+    <a href="events.html"><img loading="lazy" decoding="async" src="assets/events/event-17.webp" alt="Badges on the table, CODE BLUE 2026" width="900" height="1200"></a>
+    <a href="events.html"><img loading="lazy" decoding="async" src="assets/events/event-08.webp" alt="At the Wired Village booth" width="900" height="1200"></a>
+    <a href="events.html"><img loading="lazy" decoding="async" src="assets/events/event-14.webp" alt="The hardware-hacking zone" width="800" height="533"></a>
+    <a href="events.html"><img loading="lazy" decoding="async" src="assets/events/event-06.webp" alt="Compatriot and Vanguard badges on the table" width="800" height="600"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="assets/events/event-13.webp" alt="" width="800" height="600"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="assets/events/event-09.webp" alt="" width="800" height="600"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="assets/events/event-05.webp" alt="" width="1152" height="1536"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="assets/events/event-12.webp" alt="" width="900" height="1200"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="assets/events/event-18.webp" alt="" width="960" height="1280"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="assets/events/event-16.webp" alt="" width="679" height="1200"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="assets/events/event-17.webp" alt="" width="900" height="1200"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="assets/events/event-08.webp" alt="" width="900" height="1200"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="assets/events/event-14.webp" alt="" width="800" height="533"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img loading="lazy" decoding="async" src="assets/events/event-06.webp" alt="" width="800" height="600"></a>
     </div>
   </div>
 </section>

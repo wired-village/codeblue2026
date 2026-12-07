@@ -1044,8 +1044,8 @@ a.btn:hover { border-bottom: 1px solid var(--accent-dim); }
 .hero-cine .actions { margin-top: var(--sp-5); }
 .hero-cine .actions .textlink { color: var(--text); }
 .hero-cine .actions .textlink:hover { color: var(--accent-text); }
-.hero-cine .hero-note { font-family: var(--mono); font-size: var(--fs-sm); color: rgba(255,255,255,.72);
-  margin: 16px 0 0; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+.hero-cine .hero-note { font-family: var(--mono); font-size: var(--fs-xs); color: rgba(255,255,255,.66);
+  margin: var(--sp-5) 0 0; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
 .hero-cine .hero-note a { color: rgba(255,255,255,.92); border-bottom: 1px solid rgba(255,255,255,.3); }
 .hero-cine .hero-note a:hover { color: var(--accent-text); border-bottom-color: var(--accent-dim); }
 .ev-credit { position: absolute; right: 24px; bottom: 14px; font-family: var(--mono);
@@ -1067,6 +1067,7 @@ a.btn:hover { border-bottom: 1px solid var(--accent-dim); }
 .hero-cine .home-h1   { animation: rise .6s cubic-bezier(.2,.6,.2,1) both; }
 .hero-cine .home-lead { animation: rise .6s cubic-bezier(.2,.6,.2,1) .12s both; }
 .hero-cine .actions   { animation: rise .6s cubic-bezier(.2,.6,.2,1) .24s both; }
+.hero-cine .hero-note { animation: rise .6s cubic-bezier(.2,.6,.2,1) .36s both; }
 
 /* "Live" status: a dot that quietly pulses, because the badges really are live */
 .status .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%;
@@ -1078,7 +1079,7 @@ a.btn:hover { border-bottom: 1px solid var(--accent-dim); }
   100% { box-shadow: 0 0 0 0 rgba(53,193,94,0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-cine .home-h1, .hero-cine .home-lead, .hero-cine .actions { animation: none; }
+  .hero-cine .home-h1, .hero-cine .home-lead, .hero-cine .actions, .hero-cine .hero-note { animation: none; }
   .status .dot { animation: none; }
 }
 
