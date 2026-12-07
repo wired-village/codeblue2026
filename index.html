@@ -26,7 +26,6 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="scrollbar" id="scrollbar" aria-hidden="true"></div>
 <canvas id="matrix-bg" aria-hidden="true"></canvas>
 
 <header class="topbar">
@@ -163,9 +162,6 @@
   }, { rootMargin: '0px 0px -10% 0px' });
   els.forEach(function (e) { io.observe(e); });
 })();
-</script>
-<script>
-(function(){var bar=document.getElementById("scrollbar");if(!bar)return;function upd(){var d=document.documentElement,b=document.body;var st=d.scrollTop||b.scrollTop,h=(d.scrollHeight-d.clientHeight)||1;bar.style.transform="scaleX("+Math.min(1,Math.max(0,st/h))+")";}addEventListener("scroll",function(){requestAnimationFrame(upd);},{passive:true});addEventListener("resize",upd);upd();})();
 </script>
 </body>
 </html>
