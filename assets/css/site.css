@@ -1088,3 +1088,6 @@ a.btn:hover { border-bottom: 1px solid var(--accent-dim); }
 
 /* typography polish: badge descriptions read a touch larger on the landing */
 .index-table td.ix-desc p { font-size: var(--fs-md); line-height: 1.62; }
+
+/* hero actions: give the button and the text link real breathing room */
+.hero-cine .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: var(--sp-5); }
