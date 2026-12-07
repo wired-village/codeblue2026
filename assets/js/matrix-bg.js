@@ -10,7 +10,7 @@
   var ctx = host.getContext('2d', { alpha: true });
   var GLYPHS = '01ABCDEF<>/\\{}[]*+=_·'.split('');
   var FS = 15;          // glyph size
-  var GAP = 2.6;        // column spacing multiplier — higher = sparser
+  var GAP = 1.75;       // column spacing multiplier — higher = sparser
   var cols, drops, step = 95, timer = null, dpr = 1;
 
   function size() {
@@ -31,10 +31,10 @@
     ctx.fillStyle = 'rgba(10,10,10,0.10)';
     ctx.fillRect(0, 0, w, h);
     for (var i = 0; i < cols; i++) {
-      if (Math.random() > 0.86) continue;          // leave gaps: not every column every frame
+      if (Math.random() > 0.80) continue;          // leave gaps: not every column every frame
       var ch = GLYPHS[(Math.random() * GLYPHS.length) | 0];
       var x = i * FS * GAP, y = drops[i] * FS;
-      ctx.fillStyle = Math.random() < 0.05 ? 'rgba(170,245,195,0.52)' : 'rgba(53,193,94,0.26)';
+      ctx.fillStyle = Math.random() < 0.06 ? 'rgba(190,250,210,0.85)' : 'rgba(53,193,94,0.5)';
       ctx.fillText(ch, x, y);
       if (y > h && Math.random() > 0.982) drops[i] = Math.floor(Math.random() * -30);
       drops[i]++;

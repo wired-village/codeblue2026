@@ -1147,3 +1147,19 @@ a.btn:hover { border-bottom: 1px solid var(--accent-dim); }
    shows through the nav (that was the "broken" look before) */
 #matrix-bg { opacity: .45; }
 .topbar { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+
+/* make the matrix clearly visible (was too light): brighter, even, no fade mask */
+#matrix-bg { opacity: .7; -webkit-mask-image: none; mask-image: none; }
+
+/* matrix brighter overall */
+#matrix-bg { opacity: .9; }
+
+/* scroll progress bar (top) */
+.scrollbar { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 45;
+  transform: scaleX(0); transform-origin: 0 50%; background: var(--accent); will-change: transform; }
+
+/* staggered badge-row reveals (opacity only — transforms on table rows are flaky) */
+.js .index-table tr[data-reveal] { transform: none; transition: opacity .55s ease; }
+.js .index-table tr[data-reveal]:nth-of-type(2) { transition-delay: .09s; }
+.js .index-table tr[data-reveal]:nth-of-type(3) { transition-delay: .18s; }
+@media (prefers-reduced-motion: reduce) { .js .index-table tr[data-reveal] { opacity: 1; } }

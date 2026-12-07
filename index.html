@@ -26,6 +26,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="scrollbar" id="scrollbar" aria-hidden="true"></div>
 <canvas id="matrix-bg" aria-hidden="true"></canvas>
 
 <header class="topbar">
@@ -66,7 +67,7 @@
   <p>Three boards, each a self-contained lab. Flash it, connect to it, and start working. Your progress
      and score live on the badge's own screen.</p>
   <table class="index-table">
-    <tr data-href="compatriot/index.html">
+    <tr data-href="compatriot/index.html" data-reveal>
       <td class="ix-name">
         <div class="ix-thumb">
           <img src="assets/img/compatriot-board.webp" alt="Compatriot badge" width="420" height="312">
@@ -83,7 +84,7 @@
       </td>
       <td class="ix-arrow">→</td>
     </tr>
-    <tr data-href="sysrupt-v2/index.html">
+    <tr data-href="sysrupt-v2/index.html" data-reveal>
       <td class="ix-name">
         <div class="ix-thumb">
           <img src="assets/sysrupt-v2/board.webp" alt="Sysrupt V2 Vanguard badge" width="512" height="498">
@@ -100,7 +101,7 @@
       </td>
       <td class="ix-arrow">→</td>
     </tr>
-    <tr data-href="vanguard-x/index.html">
+    <tr data-href="vanguard-x/index.html" data-reveal>
       <td class="ix-name">
         <div class="ix-thumb">
           <img src="assets/sysrupt-v2/board-xview.webp" alt="Vanguard X badge" width="700" height="692">
@@ -162,6 +163,9 @@
   }, { rootMargin: '0px 0px -10% 0px' });
   els.forEach(function (e) { io.observe(e); });
 })();
+</script>
+<script>
+(function(){var bar=document.getElementById("scrollbar");if(!bar)return;function upd(){var d=document.documentElement,b=document.body;var st=d.scrollTop||b.scrollTop,h=(d.scrollHeight-d.clientHeight)||1;bar.style.transform="scaleX("+Math.min(1,Math.max(0,st/h))+")";}addEventListener("scroll",function(){requestAnimationFrame(upd);},{passive:true});addEventListener("resize",upd);upd();})();
 </script>
 </body>
 </html>
