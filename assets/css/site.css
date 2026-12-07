@@ -1138,3 +1138,7 @@ a.btn:hover { border-bottom: 1px solid var(--accent-dim); }
 .console .dim { color: var(--text-dimmer); }
 .console .warn { color: var(--amber); }
 @media (max-width: 560px) { .console { font-size: var(--fs-xs); } }
+
+/* bigger brand wordmark in the header (the home hero no longer carries one) */
+.brand img { height: 32px; }
+@media (max-width: 420px) { .brand img { height: 26px; } }
