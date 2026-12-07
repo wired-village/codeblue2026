@@ -1091,3 +1091,21 @@ a.btn:hover { border-bottom: 1px solid var(--accent-dim); }
 
 /* hero actions: give the button and the text link real breathing room */
 .hero-cine .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: var(--sp-5); }
+
+/* dynamic events marquee: a continuous film-strip of event photos */
+.ev-marquee { position: relative; overflow: hidden; margin-top: var(--sp-4);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.ev-track { display: flex; gap: 12px; width: max-content; animation: evscroll 55s linear infinite; will-change: transform; }
+.ev-marquee:hover .ev-track, .ev-marquee:focus-within .ev-track { animation-play-state: paused; }
+.ev-track a { flex: 0 0 auto; display: block; border-bottom: none; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-strong); }
+.ev-track img { height: 176px; width: auto; display: block; filter: saturate(.95) brightness(.9); transition: filter .3s ease; }
+.ev-track a:hover img { filter: none; }
+@keyframes evscroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .ev-track img { height: 132px; } }
+@media (prefers-reduced-motion: reduce) { .ev-marquee { overflow-x: auto; } .ev-track { animation: none; } }
+
+/* scroll reveal: only active with JS; content is never hidden otherwise */
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js [data-reveal].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } }

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');</script>
 <title>Wired Village - hardware hacking badges</title>
 <meta name="description" content="Wired Village makes the hardware you hack at security conferences: custom CTF badges with live automotive buses, radios and chips to dump and reverse, plus the guides to learn on them.">
 <link rel="icon" href="assets/img/wired-village-logo.png">
@@ -25,7 +26,6 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<canvas id="matrix-bg" aria-hidden="true"></canvas>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -58,7 +58,7 @@
   <span class="ev-credit">CODE BLUE 2026 · Tokyo</span>
 </section>
 
-<section class="wrap sec" id="badges">
+<section class="wrap sec" id="badges" data-reveal>
   <h2>The badges</h2>
   <p>Three boards, each a self-contained lab. Flash it, connect to it, and start working. Your progress
      and score live on the badge's own screen.</p>
@@ -100,7 +100,7 @@
     <tr data-href="vanguard-x/index.html">
       <td class="ix-name">
         <div class="ix-thumb">
-          <img src="assets/sysrupt-v2/board-antenna.webp" alt="Vanguard X badge, antenna and radio detail" width="640" height="411">
+          <img src="assets/sysrupt-v2/board-xview.webp" alt="Vanguard X badge" width="700" height="692">
           <div>
             <a href="vanguard-x/index.html">Vanguard X</a>
             <span class="status"><i class="dot" aria-hidden="true"></i>Live</span>
@@ -117,48 +117,47 @@
   </table>
 </section>
 
-<section class="wrap sec">
+<section class="wrap sec" data-reveal>
   <div class="row-head">
     <h2>Events</h2>
     <a class="more" href="events.html">All photos &rarr;</a>
   </div>
   <p>Shot on the floor at CODE BLUE 2026 in Tokyo and Black Hat India 2026: players at the tables, the
      boards in hand, and the CTF up on the big screen.</p>
-  <div class="ev-strip">
+  <div class="ev-marquee" aria-label="Wired Village event photos">
+    <div class="ev-track">
     <a href="events.html"><img src="assets/events/event-13.webp" alt="Attendees at the Wired Village booth, Black Hat India 2026" width="800" height="600"></a>
     <a href="events.html"><img src="assets/events/event-09.webp" alt="The team at the Wired Village booth" width="800" height="600"></a>
-    <a href="events.html"><img src="assets/events/event-12.webp" alt="A Compatriot badge in hand" width="900" height="1200"></a>
     <a href="events.html"><img src="assets/events/event-11.webp" alt="Attendees at the booth" width="800" height="533"></a>
-    <a href="events.html"><img src="assets/events/event-04.webp" alt="A player working the hardware CTF" width="900" height="1200"></a>
-    <a href="events.html"><img src="assets/events/event-16.webp" alt="Wired Village at Black Hat India 2026" width="679" height="1200"></a>
-  </div>
-</section>
-
-<section class="wrap sec-last">
-  <div class="scoreboard-cta">
-    <div class="sb-text">
-      <span class="sb-eyebrow">Wired CTF</span>
-      <p>These pages are the hardware guides. The CTF itself runs online, where you play and submit the
-         flags you capture off the badge.</p>
-    </div>
-    <a class="sb-link" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF &rarr;</a>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-left">WIRED VILLAGE · hardware hacking guides<a class="foot-li" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></div>
-    <div class="partner">
-      <span class="partner-label">Partners</span>
-      <a href="https://traboda.com" target="_blank" rel="noopener" aria-label="Traboda"><img class="p-traboda" src="assets/img/traboda-logo.webp" alt="Traboda" width="380" height="110"></a>
-      <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener" aria-label="bi0s hardware"><img class="p-bi0s" src="assets/img/bi0s-hardware-logo.webp" alt="bi0s hardware" width="380" height="110"></a>
+    <a href="events.html"><img src="assets/events/event-20.webp" alt="The team with the badges" width="800" height="600"></a>
+    <a href="events.html"><img src="assets/events/event-14.webp" alt="A busy booth at Black Hat India 2026" width="800" height="533"></a>
+    <a href="events.html"><img src="assets/events/event-19.webp" alt="Compatriot and Vanguard badges on the table" width="800" height="461"></a>
+    <a href="events.html"><img src="assets/events/event-05.webp" alt="A player working the hardware CTF at CODE BLUE 2026" width="1152" height="1536"></a>
+    <a href="events.html"><img src="assets/events/event-12.webp" alt="A Compatriot badge in hand" width="900" height="1200"></a>
+    <a href="events.html"><img src="assets/events/event-18.webp" alt="The hardware-hacking zone" width="960" height="1280"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-13.webp" alt="" width="800" height="600"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-09.webp" alt="" width="800" height="600"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-11.webp" alt="" width="800" height="533"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-20.webp" alt="" width="800" height="600"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-14.webp" alt="" width="800" height="533"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-19.webp" alt="" width="800" height="461"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-05.webp" alt="" width="1152" height="1536"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-12.webp" alt="" width="900" height="1200"></a>
+    <a href="events.html" aria-hidden="true" tabindex="-1"><img src="assets/events/event-18.webp" alt="" width="960" height="1280"></a>
     </div>
   </div>
 </footer>
 
 <script src="assets/js/site.js"></script>
-<script src="assets/js/matrix-bg.js" defer></script>
+<script>
+(function () {
+  var els = [].slice.call(document.querySelectorAll('[data-reveal]'));
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
 </body>
 </html>
