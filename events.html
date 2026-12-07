@@ -24,18 +24,13 @@
   .gallery { column-count: 3; column-gap: 12px; margin-top: 8px; }
   @media (max-width: 900px) { .gallery { column-count: 2; } }
   @media (max-width: 540px) { .gallery { column-count: 1; } }
-  .shot { break-inside: avoid; margin: 0 0 12px; opacity: 0; transform: translateY(14px);
-           transition: opacity .5s ease, transform .5s ease; }
-  .shot.in { opacity: 1; transform: none; }
+  .shot { break-inside: avoid; margin: 0 0 12px; }
   .shot img { width: 100%; height: auto; display: block; border-radius: 4px;
     border: 1px solid var(--border-strong); background: var(--bg-inset); cursor: zoom-in;
-    filter: grayscale(.3) brightness(.8) contrast(1.03);
-    transition: filter .4s ease, transform .4s ease, border-color .4s ease; }
-  .shot img:hover { filter: none; transform: scale(1.015); border-color: var(--accent-dim); }
-  @media (prefers-reduced-motion: reduce) {
-    .shot { opacity: 1; transform: none; transition: none; }
-    .shot img, .shot img:hover { transition: none; transform: none; }
-  }
+    filter: saturate(.95) brightness(.92);
+    transition: filter .3s ease, border-color .3s ease; }
+  .shot img:hover { filter: none; border-color: var(--accent-dim); }
+  @media (prefers-reduced-motion: reduce) { .shot img, .shot img:hover { transition: none; } }
   /* lightbox */
   .lb { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
     background: rgba(4,4,4,.93); backdrop-filter: blur(3px); padding: 24px; }
@@ -81,34 +76,39 @@
   <p class="eyebrow">from the floor</p>
   <h1>Events</h1>
   <p class="lead">The badges in the wild - players at the tables, the Compatriot and Vanguard boards in hand,
-    and the CTF up on the big screen. Hover a shot to bring it to life, click to open it full-size.</p>
+    and the CTF up on the big screen, from <b>CODE BLUE 2026</b> (Tokyo) and <b>Black Hat India 2026</b>. Filter by event, hover to bring a shot to life, click to open it full-size.</p>
 </section>
 
 <section class="wrap" style="padding-bottom:72px;">
+  <div class="filterbar" role="group" aria-label="Filter photos by event">
+    <button class="active" data-filter="all" aria-pressed="true">All <span class="c">23</span></button>
+    <button data-filter="codeblue" aria-pressed="false">CODE BLUE 2026 <span class="c">9</span></button>
+    <button data-filter="blackhat" aria-pressed="false">Black Hat India 2026 <span class="c">14</span></button>
+  </div>
   <div class="gallery">
-      <figure class="shot" data-full="assets/events/event-01.webp"><img src="assets/events/event-01.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-02.webp"><img src="assets/events/event-02.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-03.webp"><img src="assets/events/event-03.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-04.webp"><img src="assets/events/event-04.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-05.webp"><img src="assets/events/event-05.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-06.webp"><img src="assets/events/event-06.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-07.webp"><img src="assets/events/event-07.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-08.webp"><img src="assets/events/event-08.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-09.webp"><img src="assets/events/event-09.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-10.webp"><img src="assets/events/event-10.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-11.webp"><img src="assets/events/event-11.webp" alt="Wired Village hardware CTF event" width="800" height="533" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-12.webp"><img src="assets/events/event-12.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-13.webp"><img src="assets/events/event-13.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-14.webp"><img src="assets/events/event-14.webp" alt="Wired Village hardware CTF event" width="800" height="533" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-15.webp"><img src="assets/events/event-15.webp" alt="Wired Village hardware CTF event" width="800" height="533" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-16.webp"><img src="assets/events/event-16.webp" alt="Wired Village hardware CTF event" width="679" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-17.webp"><img src="assets/events/event-17.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-18.webp"><img src="assets/events/event-18.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-19.webp"><img src="assets/events/event-19.webp" alt="Wired Village hardware CTF event" width="800" height="461" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-20.webp"><img src="assets/events/event-20.webp" alt="Wired Village hardware CTF event" width="800" height="600" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-21.webp"><img src="assets/events/event-21.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-22.webp"><img src="assets/events/event-22.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
-      <figure class="shot" data-full="assets/events/event-23.webp"><img src="assets/events/event-23.webp" alt="Wired Village hardware CTF event" width="900" height="1200" loading="lazy" decoding="async"></figure>
+      <figure class="shot" data-event="codeblue" data-full="assets/events/event-01.webp"><img src="assets/events/event-01.webp" alt="Wired Village at CODE BLUE 2026" width="800" height="600" loading="lazy" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
+      <figure class="shot" data-event="codeblue" data-full="assets/events/event-02.webp"><img src="assets/events/event-02.webp" alt="Wired Village at CODE BLUE 2026" width="800" height="600" loading="lazy" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
+      <figure class="shot" data-event="codeblue" data-full="assets/events/event-03.webp"><img src="assets/events/event-03.webp" alt="Wired Village at CODE BLUE 2026" width="800" height="600" loading="lazy" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
+      <figure class="shot" data-event="codeblue" data-full="assets/events/event-04.webp"><img src="assets/events/event-04.webp" alt="Wired Village at CODE BLUE 2026" width="900" height="1200" loading="lazy" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
+      <figure class="shot" data-event="codeblue" data-full="assets/events/event-05.webp"><img src="assets/events/event-05.webp" alt="Wired Village at CODE BLUE 2026" width="900" height="1200" loading="lazy" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-06.webp"><img src="assets/events/event-06.webp" alt="Wired Village at Black Hat India 2026" width="800" height="600" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-07.webp"><img src="assets/events/event-07.webp" alt="Wired Village at Black Hat India 2026" width="900" height="1200" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-08.webp"><img src="assets/events/event-08.webp" alt="Wired Village at Black Hat India 2026" width="900" height="1200" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-09.webp"><img src="assets/events/event-09.webp" alt="Wired Village at Black Hat India 2026" width="800" height="600" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-10.webp"><img src="assets/events/event-10.webp" alt="Wired Village at Black Hat India 2026" width="800" height="600" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-11.webp"><img src="assets/events/event-11.webp" alt="Wired Village at Black Hat India 2026" width="800" height="533" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="codeblue" data-full="assets/events/event-12.webp"><img src="assets/events/event-12.webp" alt="Wired Village at CODE BLUE 2026" width="900" height="1200" loading="lazy" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-13.webp"><img src="assets/events/event-13.webp" alt="Wired Village at Black Hat India 2026" width="800" height="600" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-14.webp"><img src="assets/events/event-14.webp" alt="Wired Village at Black Hat India 2026" width="800" height="533" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-15.webp"><img src="assets/events/event-15.webp" alt="Wired Village at Black Hat India 2026" width="800" height="533" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-16.webp"><img src="assets/events/event-16.webp" alt="Wired Village at Black Hat India 2026" width="679" height="1200" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="codeblue" data-full="assets/events/event-17.webp"><img src="assets/events/event-17.webp" alt="Wired Village at CODE BLUE 2026" width="900" height="1200" loading="lazy" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-18.webp"><img src="assets/events/event-18.webp" alt="Wired Village at Black Hat India 2026" width="900" height="1200" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-19.webp"><img src="assets/events/event-19.webp" alt="Wired Village at Black Hat India 2026" width="800" height="461" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-20.webp"><img src="assets/events/event-20.webp" alt="Wired Village at Black Hat India 2026" width="800" height="600" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
+      <figure class="shot" data-event="codeblue" data-full="assets/events/event-21.webp"><img src="assets/events/event-21.webp" alt="Wired Village at CODE BLUE 2026" width="900" height="1200" loading="lazy" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
+      <figure class="shot" data-event="codeblue" data-full="assets/events/event-22.webp"><img src="assets/events/event-22.webp" alt="Wired Village at CODE BLUE 2026" width="900" height="1200" loading="lazy" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
+      <figure class="shot" data-event="blackhat" data-full="assets/events/event-23.webp"><img src="assets/events/event-23.webp" alt="Wired Village at Black Hat India 2026" width="900" height="1200" loading="lazy" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
   </div>
   <p class="note" style="margin-top:28px;">Photos from The Wired Village hardware-hacking zones at
     <b>CODE BLUE 2026</b> (Tokyo) and <b>Black Hat India 2026</b> Arsenal, shared on our
@@ -139,26 +139,25 @@
 <script src="assets/js/site.js"></script>
 <script>
 (function () {
-  // scroll reveal
-  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    shots.forEach(function (s) { io.observe(s); });
-  } else { shots.forEach(function (s) { s.classList.add('in'); }); }
+  var shots = [].slice.call(document.querySelectorAll('.shot'));
 
-  // lightbox
-  var srcs = shots.map(function (s) { return s.getAttribute('data-full'); });
-  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'),
-      count = document.getElementById('lbCount'), i = 0;
-  function show(n) { i = (n + srcs.length) % srcs.length; img.src = srcs[i];
-    count.textContent = (i + 1) + ' / ' + srcs.length; }
-  function open(n) { show(n); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden'; }
-  function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = ''; img.src = ''; }
-  shots.forEach(function (s, n) { s.addEventListener('click', function () { open(n); }); });
+  // event filter
+  var btns = [].slice.call(document.querySelectorAll('.filterbar button'));
+  function applyFilter(f) {
+    shots.forEach(function (s) { s.classList.toggle('hide', f !== 'all' && s.dataset.event !== f); });
+    btns.forEach(function (b) { var on = b.dataset.filter === f; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { applyFilter(b.dataset.filter); }); });
+
+  // lightbox over the currently-visible shots
+  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'), count = document.getElementById('lbCount');
+  var list = [], i = 0;
+  function visible() { return shots.filter(function (s) { return !s.classList.contains('hide'); }); }
+  function show(n) { i = (n + list.length) % list.length; img.src = list[i].dataset.full; count.textContent = (i + 1) + ' / ' + list.length; }
+  function open(shot) { list = visible(); i = list.indexOf(shot); if (i < 0) { list = [shot]; i = 0; } show(i);
+    lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+  function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; img.src = ''; }
+  shots.forEach(function (s) { s.addEventListener('click', function () { open(s); }); });
   document.getElementById('lbClose').addEventListener('click', close);
   document.getElementById('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); show(i - 1); });
   document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); show(i + 1); });

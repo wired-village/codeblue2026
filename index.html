@@ -3,23 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wired Village</title>
-<meta name="description" content="Wired Village: hardware hacking guides for the Compatriot and Sysrupt training badges.">
+<title>Wired Village - hardware hacking badges</title>
+<meta name="description" content="Wired Village makes the hardware you hack at security conferences: custom CTF badges with live automotive buses, radios and chips to dump and reverse, plus the guides to learn on them.">
 <link rel="icon" href="assets/img/wired-village-logo.png">
+<link rel="preload" as="image" href="assets/events/event-01.webp">
 <link rel="preload" href="assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="canonical" href="https://thewiredvillage.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wired Village">
-<meta property="og:title" content="Wired Village">
-<meta property="og:description" content="Wired Village: hardware hacking guides for the Compatriot and Sysrupt training badges.">
+<meta property="og:title" content="Wired Village - hardware hacking badges">
+<meta property="og:description" content="Custom CTF badges you hack at security conferences, plus the guides to learn on them.">
 <meta property="og:url" content="https://thewiredvillage.com/">
-<meta property="og:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
+<meta property="og:image" content="https://thewiredvillage.com/assets/events/event-01.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wired Village">
-<meta name="twitter:description" content="Wired Village: hardware hacking guides for the Compatriot and Sysrupt training badges.">
-<meta name="twitter:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
+<meta name="twitter:title" content="Wired Village - hardware hacking badges">
+<meta name="twitter:description" content="Custom CTF badges you hack at security conferences, plus the guides to learn on them.">
+<meta name="twitter:image" content="https://thewiredvillage.com/assets/events/event-01.webp">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -42,86 +44,72 @@
 
 <main id="main">
 
-<section class="section wrap">
-  <div class="hero-row hero-split">
-    <h1 class="hero-mark"><img src="assets/img/wired-village-wordmark.webp"
-        alt="Wired Village" width="280" height="81"></h1>
-    <div class="hero-text">
-      <p class="eyebrow">hardware hacking guides</p>
-      <p class="lead">
-        Reference guides for the hardware badges run at Wired Village. Each page covers
-        what a challenge is testing, which tool to use, and the exact bus or pin to
-        connect to. It's not a full solve script. Pick a badge below.
-      </p>
+<section class="hero-cine">
+  <div class="wrap hero-cine-inner">
+    <h1 class="home-h1">Custom CTF badges, built to be taken apart.</h1>
+    <p class="home-lead">We make the hardware you hack at security conferences: live automotive buses,
+      radios you pull out of the air, chips you clip onto and dump. The guides to learn on them come
+      with it. Everything runs on the board in your hand, not a simulator.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF &rarr;</a>
+      <a class="textlink" href="#badges">Browse the badges</a>
     </div>
   </div>
+  <span class="ev-credit">CODE BLUE 2026 · Tokyo</span>
 </section>
 
-<section class="wrap" style="padding-top:0;">
-  <div class="scoreboard-cta">
-    <div class="sb-text">
-      <span class="sb-eyebrow">Wired CTF</span>
-      <p>These pages are the hardware guides. The CTF runs online &mdash; that is where you
-         play and submit the flags you capture.</p>
-    </div>
-    <a class="sb-link" href="https://wired-2026.eng.run" target="_blank"
-       rel="noopener">Play the CTF &rarr;</a>
-  </div>
-</section>
-
-<section class="wrap" style="padding-bottom: 72px;">
+<section class="wrap sec" id="badges">
+  <h2>The badges</h2>
+  <p>Three boards, each a self-contained lab. Flash it, connect to it, and start working. Your progress
+     and score live on the badge's own screen.</p>
   <table class="index-table">
     <tr data-href="compatriot/index.html">
       <td class="ix-name">
         <div class="ix-thumb">
-          <img src="assets/img/compatriot-board.webp" alt="Compatriot badge" width="420" height="312">
+          <img src="assets/img/compatriot-board.webp" alt="Compatriot badge" width="420" height="312" loading="lazy">
           <div>
             <a href="compatriot/index.html">Compatr<span class="iot">IoT</span></a>
-            <span class="status">Live</span>
+            <span class="status"><i class="dot" aria-hidden="true"></i>Live</span>
           </div>
         </div>
       </td>
       <td class="ix-desc">
-        <p>ESP32-C6 badge with a second STM32 target chip, a real CAN/UDS bus bridged over
-           Ethernet, and exposed UART/I2C/SPI/SWD/BLE/WiFi peripherals built to be sniffed,
-           dumped, and poked at.</p>
-        <div class="meta"><b>3</b> categories · <b>17</b> challenges · <b>ESP32-C6 + STM32F103</b></div>
+        <p>An ESP32-C6 badge with a second STM32 target chip, a real CAN/UDS bus bridged over Ethernet,
+           and exposed UART, I2C, SPI, SWD, BLE and WiFi, all built to be sniffed, dumped and reversed.</p>
+        <div class="meta"><b>17</b> challenges · <b>3</b> categories · ESP32-C6 + STM32F103</div>
       </td>
       <td class="ix-arrow">→</td>
     </tr>
     <tr data-href="sysrupt-v2/index.html">
       <td class="ix-name">
         <div class="ix-thumb">
-          <img src="assets/sysrupt-v2/board.webp" alt="Vanguard ESP32-S3 badge, top view" width="512" height="498">
+          <img src="assets/sysrupt-v2/board.webp" alt="Sysrupt V2 Vanguard badge" width="512" height="498" loading="lazy">
           <div>
             <a href="sysrupt-v2/index.html">Sysrupt V2</a>
-            <span class="status">Live</span>
+            <span class="status"><i class="dot" aria-hidden="true"></i>Live</span>
           </div>
         </div>
       </td>
       <td class="ix-desc">
-        <p>Portable OT Range V2. A complete OT/ICS hacking range on a single ESP32-S3
-           "Vanguard" badge: join its Wi-Fi and attack a live HMI, historian, and
-           industrial protocols across 8 defensive and offensive challenges.</p>
-        <div class="meta"><b>8</b> challenges · <b>1800</b> pts · Modbus / OPC-UA / GOOSE / SNMP</div>
+        <p>A portable OT/ICS range on one ESP32-S3 &ldquo;Vanguard&rdquo; badge. Join its Wi-Fi and attack
+           a live HMI, historian and industrial protocols across eight challenges.</p>
+        <div class="meta"><b>8</b> challenges · Modbus · OPC-UA · GOOSE · SNMP</div>
       </td>
       <td class="ix-arrow">→</td>
     </tr>
     <tr data-href="vanguard-x/index.html">
       <td class="ix-name">
         <div class="ix-thumb">
-          <img src="assets/sysrupt-v2/board.webp" alt="Vanguard ESP32-S3 badge, top view" width="512" height="498">
+          <img src="assets/sysrupt-v2/board-antenna.webp" alt="Vanguard X badge, antenna and radio detail" width="640" height="411" loading="lazy">
           <div>
             <a href="vanguard-x/index.html">Vanguard X</a>
-            <span class="status">Live</span>
+            <span class="status"><i class="dot" aria-hidden="true"></i>Live</span>
           </div>
         </div>
       </td>
       <td class="ix-desc">
-        <p>Hack the Satellite. The ESP32-S3 "Vanguard" badge running a five-level LoRa
-           satellite CTF over real radio: capture the downlink, decode the satellite's
-           identity, reverse its firmware, transmit a valid uplink, and recover a
-           classified payload.</p>
+        <p>The same Vanguard board running Hack the Satellite: a five-level LoRa CTF where you capture the
+           downlink, decode the satellite, reverse its firmware, send an uplink, and recover the payload.</p>
         <div class="meta"><b>5</b> levels · LoRa 435.5 / 433.8 MHz · ESP32-S3</div>
       </td>
       <td class="ix-arrow">→</td>
@@ -129,31 +117,31 @@
   </table>
 </section>
 
-<style>
-  .ev-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 18px; }
-  .ev-strip a { display: block; overflow: hidden; border-radius: 4px; border: 1px solid var(--border-strong); aspect-ratio: 1 / 1; }
-  .ev-strip img { width: 100%; height: 100%; object-fit: cover; display: block;
-    filter: grayscale(.3) brightness(.8) contrast(1.03); transition: filter .4s ease, transform .4s ease; }
-  .ev-strip a:hover img { filter: none; transform: scale(1.05); }
-  @media (max-width: 760px) { .ev-strip { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 420px) { .ev-strip { grid-template-columns: repeat(2, 1fr); } }
-  @media (prefers-reduced-motion: reduce) { .ev-strip img, .ev-strip a:hover img { transition: none; transform: none; } }
-</style>
-<section class="wrap" style="padding-bottom: 72px;">
-  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;">
-    <div>
-      <p class="eyebrow">from the floor</p>
-      <h2 style="margin:.1em 0 0;">Events</h2>
-    </div>
-    <a class="sb-link" href="events.html">See all photos &rarr;</a>
+<section class="wrap sec">
+  <div class="row-head">
+    <h2>Events</h2>
+    <a class="more" href="events.html">All photos &rarr;</a>
   </div>
+  <p>Shot on the floor at CODE BLUE 2026 in Tokyo and Black Hat India 2026: players at the tables, the
+     boards in hand, and the CTF up on the big screen.</p>
   <div class="ev-strip">
-    <a href="events.html"><img src="assets/events/event-01.webp" alt="Wired Village CTF event" width="800" height="600" loading="lazy"></a>
-    <a href="events.html"><img src="assets/events/event-19.webp" alt="Compatriot and Vanguard badges" width="800" height="461" loading="lazy"></a>
-    <a href="events.html"><img src="assets/events/event-12.webp" alt="Compatriot badge in hand" width="900" height="1200" loading="lazy"></a>
-    <a href="events.html"><img src="assets/events/event-11.webp" alt="Attendees at the booth" width="800" height="533" loading="lazy"></a>
-    <a href="events.html"><img src="assets/events/event-04.webp" alt="Player at the hardware CTF" width="900" height="1200" loading="lazy"></a>
-    <a href="events.html"><img src="assets/events/event-23.webp" alt="Wired Village event" width="900" height="1200" loading="lazy"></a>
+    <a href="events.html"><img src="assets/events/event-01.webp" alt="The hardware CTF floor at CODE BLUE 2026" width="800" height="600"></a>
+    <a href="events.html"><img src="assets/events/event-09.webp" alt="The team at the Wired Village booth" width="800" height="600"></a>
+    <a href="events.html"><img src="assets/events/event-12.webp" alt="A Compatriot badge in hand" width="900" height="1200"></a>
+    <a href="events.html"><img src="assets/events/event-11.webp" alt="Attendees at the booth" width="800" height="533"></a>
+    <a href="events.html"><img src="assets/events/event-04.webp" alt="A player working the hardware CTF" width="900" height="1200"></a>
+    <a href="events.html"><img src="assets/events/event-16.webp" alt="Wired Village at Black Hat India 2026" width="679" height="1200"></a>
+  </div>
+</section>
+
+<section class="wrap sec-last">
+  <div class="scoreboard-cta">
+    <div class="sb-text">
+      <span class="sb-eyebrow">Wired CTF</span>
+      <p>These pages are the hardware guides. The CTF itself runs online, where you play and submit the
+         flags you capture off the badge.</p>
+    </div>
+    <a class="sb-link" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF &rarr;</a>
   </div>
 </section>
 

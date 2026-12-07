@@ -200,7 +200,7 @@ sudo ip link set up vcan0</pre></li>
     <div class="entry" id="c1">
       <div class="entry-head"><span class="entry-num">01</span><h2 style="margin:0;">Floor It</h2><span class="diff-tag easy">Easy</span></div>
       <p>The badge is adamant it will not go past 90&nbsp;km/h. The dashboard, though, is more
-         trusting &mdash; it believes whatever the bus tells it. Auto-solves off the bus, no
+         trusting - it believes whatever the bus tells it. Auto-solves off the bus, no
          flag to enter.</p>
       <h3>Tool</h3>
       <p><code>candump</code> / <code>cansend</code> (can-utils).</p>
@@ -225,7 +225,7 @@ sudo ip link set up vcan0</pre></li>
     <div class="entry" id="c2">
       <div class="entry-head"><span class="entry-num">02</span><h2 style="margin:0;">Tester Present</h2><span class="diff-tag easy">Easy</span></div>
       <p>A diagnostic session only stays open while something keeps reassuring the ECU that a
-         tester is still present. It is waiting for one specific, well-formed request &mdash;
+         tester is still present. It is waiting for one specific, well-formed request -
          and it does check, not just that a frame arrived.</p>
       <h3>Tool</h3>
       <p><code>cansend</code>. The badge parses raw ISO-TP single frames, so every byte
@@ -250,7 +250,7 @@ sudo ip link set up vcan0</pre></li>
 
     <div class="entry" id="c3">
       <div class="entry-head"><span class="entry-num">03</span><h2 style="margin:0;">Both Indicators</h2><span class="diff-tag easy">Easy</span></div>
-      <p>Left, or right &mdash; the stalk will only ever give you one indicator at a time. The
+      <p>Left, or right - the stalk will only ever give you one indicator at a time. The
          wiring underneath has fewer scruples.</p>
       <h3>Tool</h3>
       <p><code>candump</code> to observe, <code>cansend</code> to inject.</p>
@@ -298,7 +298,7 @@ sudo ip link set up vcan0</pre></li>
       <div class="entry-head"><span class="entry-num">05</span><h2 style="margin:0;">Seed &amp; Key</h2><span class="diff-tag hard">Hard</span></div>
       <p>Past the everyday session, the ECU keeps a lock that answers a challenge with a riddle:
          it hands you a seed and expects the matching key in return. The rule it uses never
-         changes &mdash; and it will show you two worked examples before asking you to solve
+         changes - and it will show you two worked examples before asking you to solve
          your own.</p>
       <h3>Tool</h3>
       <p><code>cansend</code>/<code>candump</code> and a calculator.</p>
@@ -317,7 +317,7 @@ sudo ip link set up vcan0</pre></li>
     <div class="entry" id="c6">
       <div class="entry-head"><span class="entry-num">06</span><h2 style="margin:0;">Memory Transfer</h2><span class="diff-tag hard">Hard</span></div>
       <p>Picks up where <b>Seed &amp; Key</b> left off. A calibration record in the ECU&rsquo;s
-         memory knows where it is meant to live &mdash; the record says so itself. Read it,
+         memory knows where it is meant to live - the record says so itself. Read it,
          put it back where it belongs, and the door it guards opens.</p>
       <p>Memory is off limits until the ECU is already unlocked, and the record is regenerated
          every time the badge boots, so you have to read yours off the live bus. Nobody
