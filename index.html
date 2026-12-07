@@ -59,28 +59,6 @@
 </section>
 
 
-<section class="wrap sec" data-reveal>
-  <div class="row-head"><h2>Live off the badge</h2></div>
-  <p>This is the real CAN/UDS bus the Automotive challenges run on &mdash; dashboard frames, a diagnostic
-     session, a seed &amp; key exchange &mdash; streamed straight off a Compatriot over Ethernet.</p>
-  <div class="console-win">
-    <div class="console-head"><span class="tl"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="cmd">candump vcan0</span></div>
-    <pre class="console" id="busConsole" aria-hidden="true"><span class="dim">$ cannelloni -I vcan0 -R 10.42.0.10 -r 20000  ·  bridged @ 500 kbit/s</span>
-vcan0  <span class="id">316</span>  [8]  0B B8 00 00 00 00 00 00
-vcan0  <span class="id">244</span>  [8]  00 00 00 00 3C 00 00 00
-vcan0  <span class="id">188</span>  [1]  00
-vcan0  <span class="id">7E0</span>  [8]  02 10 03 00 00 00 00 00
-vcan0  <span class="id">7E8</span>  [8]  06 50 03 00 32 01 F4 00
-vcan0  <span class="id">7E0</span>  [8]  02 27 01 00 00 00 00 00
-vcan0  <span class="id">7E8</span>  [8]  06 67 01 5A C4 00 00 00
-vcan0  <span class="id">7E0</span>  [8]  04 27 02 EB C1 00 00 00
-vcan0  <span class="id">7E8</span>  [8]  02 67 02 00 00 00 00 00
-vcan0  <span class="id">19B</span>  [1]  00
-vcan0  <span class="id">316</span>  [8]  0E A6 00 00 00 00 00 00
-vcan0  <span class="id">244</span>  [8]  00 00 00 00 50 00 00 00
-vcan0  <span class="id">188</span>  [1]  01</pre>
-  </div>
-</section>
 
 <section class="wrap sec" id="badges" data-reveal>
   <h2>The badges</h2>
@@ -181,49 +159,6 @@ vcan0  <span class="id">188</span>  [1]  01</pre>
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -10% 0px' });
   els.forEach(function (e) { io.observe(e); });
-})();
-</script>
-<script>
-(function () {
-  var pre = document.getElementById('busConsole');
-  if (!pre || !('IntersectionObserver' in window)) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;  // keep the static frame
-  var MAX = 14, buf = [], timer = null, visible = false;
-  function hx(n){ return (n & 255).toString(16).toUpperCase().padStart(2,'0'); }
-  function frame(id, bytes, cls){
-    var row = 'vcan0  <span class="id">'+id+'</span>  ['+bytes.length+']  ' + bytes.map(hx).join(' ');
-    return cls ? '<span class="'+cls+'">'+row+'</span>' : row;
-  }
-  var speed = 60, rpm = 3200, queue = [];
-  function dash(){
-    var r = Math.random();
-    if (r < 0.42){ speed = Math.max(0, Math.min(120, speed + (Math.random()*10-5))); return frame('244',[0,0,0,0,Math.round(speed),0,0,0]); }
-    if (r < 0.74){ rpm = Math.max(800, Math.min(7000, rpm + (Math.random()*500-250))); return frame('316',[(rpm>>8)&255, rpm&255,0,0,0,0,0,0]); }
-    if (r < 0.88){ return frame('188',[ [0,1,2,3][Math.floor(Math.random()*4)] ]); }
-    return frame('19B',[ Math.floor(Math.random()*16) ]);
-  }
-  var udsOk = [['7E0',[2,0x10,3,0,0,0,0,0]],['7E8',[6,0x50,3,0,0x32,1,0xF4,0]],
-               ['7E0',[2,0x27,1,0,0,0,0,0]],['7E8',[6,0x67,1,0x5A,0xC4,0,0,0]],
-               ['7E0',[4,0x27,2,0xEB,0xC1,0,0,0]],['7E8',[2,0x67,2,0,0,0,0,0]]];
-  var udsBad = [['7E0',[2,0x27,1,0,0,0,0,0]],['7E8',[3,0x7F,0x27,0x35,0,0,0,0]]];
-  function push(line){ buf.push(line); while (buf.length > MAX) buf.shift(); pre.innerHTML = buf.join('\n'); }
-  function tick(){
-    if (queue.length){ var q = queue.shift(); push(frame(q[0], q[1], q[0]==='7E8' && q[1][1]===0x7F ? 'warn' : null)); return schedule(130); }
-    var r = Math.random();
-    if (r < 0.13){ queue = (Math.random() < 0.25 ? udsBad : udsOk).slice(); }
-    else if (r < 0.155){ push(frame('5A5',[0x57,0x49,0x52,0x45,0x44], 'dim')); return schedule(240); } /* WIRED */
-    push(dash());
-    schedule();
-  }
-  function schedule(ms){ timer = setTimeout(tick, ms || (170 + Math.random()*520)); }
-  function stop(){ if (timer){ clearTimeout(timer); timer = null; } }
-  // seed the buffer from the static frame so it continues smoothly
-  buf = pre.innerHTML.split('\n');
-  var io = new IntersectionObserver(function (es){
-    es.forEach(function (e){ visible = e.isIntersecting; if (visible && !timer && !document.hidden) schedule(300); else if (!visible) stop(); });
-  }, { threshold: 0.15 });
-  io.observe(pre);
-  document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); else if (visible && !timer) schedule(300); });
 })();
 </script>
 </body>
