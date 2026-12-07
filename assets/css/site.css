@@ -1142,3 +1142,8 @@ a.btn:hover { border-bottom: 1px solid var(--accent-dim); }
 /* bigger brand wordmark in the header (the home hero no longer carries one) */
 .brand img { height: 32px; }
 @media (max-width: 420px) { .brand img { height: 26px; } }
+
+/* matrix backdrop: keep it subtle behind content, solid header so rain never
+   shows through the nav (that was the "broken" look before) */
+#matrix-bg { opacity: .45; }
+.topbar { background: color-mix(in srgb, var(--bg) 94%, transparent); }
