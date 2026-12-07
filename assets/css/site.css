@@ -1077,3 +1077,14 @@ a.btn:hover { border-bottom: 1px solid var(--accent-dim); }
   .hero-cine .home-h1, .hero-cine .home-lead, .hero-cine .actions { animation: none; }
   .status .dot { animation: none; }
 }
+
+/* home badge thumbnails: one consistent framed tile so the three line up */
+.index-table .ix-thumb img {
+  width: 176px; height: 116px; object-fit: contain;
+  background: var(--bg-inset); border: 1px solid var(--border);
+  border-radius: 6px; padding: 9px;
+}
+@media (max-width: 760px) { .index-table .ix-thumb img { width: 118px; height: 82px; padding: 6px; } }
+
+/* typography polish: badge descriptions read a touch larger on the landing */
+.index-table td.ix-desc p { font-size: var(--fs-md); line-height: 1.62; }
