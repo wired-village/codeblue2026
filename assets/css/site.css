@@ -1044,6 +1044,10 @@ a.btn:hover { border-bottom: 1px solid var(--accent-dim); }
 .hero-cine .actions { margin-top: var(--sp-5); }
 .hero-cine .actions .textlink { color: var(--text); }
 .hero-cine .actions .textlink:hover { color: var(--accent-text); }
+.hero-cine .hero-note { font-family: var(--mono); font-size: var(--fs-sm); color: rgba(255,255,255,.72);
+  margin: 16px 0 0; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+.hero-cine .hero-note a { color: rgba(255,255,255,.92); border-bottom: 1px solid rgba(255,255,255,.3); }
+.hero-cine .hero-note a:hover { color: var(--accent-text); border-bottom-color: var(--accent-dim); }
 .ev-credit { position: absolute; right: 24px; bottom: 14px; font-family: var(--mono);
   font-size: var(--fs-micro); letter-spacing: .04em; color: var(--text-dim); }
 @media (max-width: 760px) {
