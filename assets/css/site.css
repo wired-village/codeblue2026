@@ -367,7 +367,9 @@ p.sub-note { font-size: var(--fs-ms); margin-bottom: 0; }
   font-size: var(--fs-ms);
   line-height: 1.55;
   color: var(--text-dim);
-  max-width: var(--measure);
+  /* 70ch at this 15px size is narrower than 70ch of 16.5px body prose; scale so the
+     note's right edge lines up with the paragraphs and tool grid around it */
+  max-width: calc(var(--measure) * 16.5 / 15);
   margin: 0 0 var(--sp-5);
 }
 .arsenal-note b { color: var(--text); }
@@ -484,7 +486,7 @@ a.arsenal-note:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 va
   letter-spacing: -.035em;
   margin: 0;
 }
-.entry-head h2 { flex: 1 1 12ch; min-width: 0; }
+.entry-head h2 { flex: 1 1 12ch; min-width: 0; text-wrap: balance; }
 h2.entry-title {
   padding-bottom: var(--sp-4); margin-bottom: var(--sp-4);
   border-bottom: 2px dashed var(--border-strong);
@@ -566,6 +568,13 @@ h2.entry-title {
 .reveal .reveal-body h3 { font-size: 17px; margin: var(--sp-5) 0 var(--sp-2); }
 .reveal .reveal-body > *:first-child { margin-top: 0; }
 .reveal .reveal-body > *:last-child { margin-bottom: 0; }
+/* nested "Show result and explanation" blocks have no .reveal-body wrapper: give their content the same inset */
+.reveal .reveal-body details.reveal > :not(summary) { margin-left: 18px; margin-right: 18px; }
+.reveal .reveal-body details.reveal > summary + * { margin-top: var(--sp-4); }
+.reveal .reveal-body details.reveal > :last-child:not(summary) { margin-bottom: 18px; }
+@media (max-width: 640px) {
+  .reveal .reveal-body details.reveal > :not(summary) { margin-left: 13px; margin-right: 13px; }
+}
 /* a reveal nested inside a walkthrough sits on the lighter card colour */
 .reveal .reveal { background: var(--bg-alt); }
 
@@ -658,49 +667,272 @@ h2.entry-title {
 .diagram svg .pl { stroke: #d4ff3a; stroke-width: 1.6; }
 .diagram.pinshot { margin: var(--sp-4) 0 var(--sp-5); }
 .diagram.pinshot img { max-width: 460px; width: 100%; height: auto; border-radius: 8px; }
+/* a standalone close-up: the frame hugs the photo instead of leaving an empty
+   strip beside it; the caption wraps to the photo's width */
+.diagram.pinshot:not(.hookup > *) { width: fit-content; max-width: 100%; }
+.diagram.pinshot:not(.hookup > *) figcaption { width: 0; min-width: 100%; }
 .diagram.pinshot figcaption { font-family: var(--mono); font-size: 12.5px; line-height: 1.5; color: var(--text-dimmer); margin-top: 9px; }
 
 /* ---------- tool cards ---------- */
+/* Same family as the tool cards on the Training kits page: a cut-out photo on a
+   coloured plate, hard offset shadow, slight tilt that straightens on hover.
+   Photos are real cut-outs (assets/tools/*.webp); tools with no photo get a
+   drawn stand-in (assets/tools/*.svg) on the same plate.
+   Layout: horizontal cards (square plate left, copy right) at every width, so
+   titles keep one line and the copy a readable measure. Four tools sit 2x2,
+   three stack one per row (no orphan card). The grid stops at the prose
+   measure so its right edge lines up with the paragraph and note around it.
+   Cards sit straight on wide screens; the tilt is a phone-only flourish. */
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: var(--sp-4);
-  margin: var(--sp-4) 0 var(--sp-6);
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;              /* every card the same height */
+  gap: 18px;
+  max-width: var(--measure);
+  margin: var(--sp-5) 0 var(--sp-6);
 }
+.tools-grid:has(> .tool-card:nth-child(4)) { grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
 .tool-card {
-  background: var(--bg-alt);
-  border: 2px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  background: #f3f1fa;
+  color: #15101f;
+  border: 3px solid #15101f;
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 6px 6px 0 #d4ff3a;
+  transform: rotate(var(--rot, 0deg));
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
 }
+.tool-card:nth-child(1) { --plate: #ff5fa8; }
+.tool-card:nth-child(2) { --plate: #43208a; }
+.tool-card:nth-child(3) { --plate: #ffc247; }
+.tool-card:nth-child(4) { --plate: #15101f; }
+.tool-card:hover { transform: rotate(0deg) translateY(-5px); box-shadow: 9px 9px 0 #d4ff3a; }
 .tool-card .shot {
-  background: var(--paper);
-  height: 136px;
+  background: var(--plate, #43208a);
+  border-radius: 11px;
+  width: 120px;
+  height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 10px;
 }
-.tool-card .shot img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-.tool-card .info { padding: 13px 15px 15px; }
-.tool-card .name { font-family: var(--display); font-size: 17px; line-height: var(--lh-tight); letter-spacing: -.015em; color: var(--text); font-weight: 700; margin-bottom: 5px; }
-.tool-card .desc { font-size: 14px; color: var(--text-dim); line-height: 1.5; }
+.tool-card .shot img {
+  width: 100%; height: 100%; max-width: 100%; object-fit: contain;
+  filter: drop-shadow(0 6px 6px #0007);
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.tool-card:hover .shot img { transform: scale(1.07) rotate(-3deg); }
+.tool-card .info { padding: 2px 6px 2px 0; min-width: 0; }
+/* 2x2 in a column narrower than the full measure (tablet, small laptop): a smaller
+   plate keeps the longest title ("CH341A programmer") on one line */
+.tools-grid { container-type: inline-size; }
+@container (max-width: 740px) and (min-width: 540px) {
+  .tools-grid:has(> .tool-card:nth-child(4)) > .tool-card { grid-template-columns: 100px minmax(0, 1fr); gap: 14px; }
+  .tools-grid:has(> .tool-card:nth-child(4)) > .tool-card .shot { width: 100px; height: 100px; padding: 8px; }
+}
+.tool-card .name { font-family: var(--display); font-size: 19px; line-height: var(--lh-tight); letter-spacing: -.02em; color: #15101f; font-weight: 800; margin-bottom: 5px; }
+.tool-card .desc { font-size: 14.5px; color: #15101fcc; line-height: 1.45; }
+.tool-card .desc code { background: #15101f14; color: #15101f; border: 0; }
+.tool-card .for {
+  display: inline-block; margin-bottom: 7px; padding: 2px 7px 3px;
+  font-family: var(--silk); font-size: var(--fs-micro); letter-spacing: .04em; text-transform: uppercase;
+  background: #15101f; color: #d4ff3a; border-radius: 5px;
+}
+/* phone: one card per row, smaller plate, cards sized to their own copy, slight tilt */
+@media (max-width: 560px) {
+  .tools-grid, .tools-grid:has(> .tool-card:nth-child(4)) { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 16px; }
+  .tool-card { grid-template-columns: 112px minmax(0, 1fr); gap: 4px 12px; padding: 9px; box-shadow: 5px 5px 0 #d4ff3a; }
+  .tool-card:nth-child(1) { --rot: -1.6deg; }
+  .tool-card:nth-child(2) { --rot: 1.2deg; }
+  .tool-card:nth-child(3) { --rot: -.8deg; }
+  .tool-card:nth-child(4) { --rot: 1.8deg; }
+  .tool-card .shot { width: 112px; height: 112px; padding: 9px; }
+  .tool-card .info { padding: 2px 4px 2px 0; }
+  .tool-card .name { font-size: 18px; }
+  .tool-card .desc { font-size: 14px; }
+}
+
+/* ---------- tool chips ---------- */
+/* The small version: sits under a challenge's "Tool" heading so the reader sees
+   which physical tool to pick up before reading the sentence. */
+.tool-chips { display: flex; flex-wrap: wrap; gap: 10px 12px; margin: var(--sp-2) 0 var(--sp-3); padding: 0; list-style: none; }
+.tool-chip {
+  display: inline-flex; align-items: center; gap: 9px;
+  margin: 0; padding: 4px 12px 4px 4px;
+  background: #f3f1fa; color: #15101f;
+  border: 2px solid #15101f; border-radius: 12px;
+  box-shadow: 3px 3px 0 #d4ff3a;
+  font-family: var(--display); font-weight: 800; font-size: 14.5px; letter-spacing: -.01em; line-height: 1.15;
+}
+.tool-chip .shot {
+  flex: none; width: 46px; height: 40px; border-radius: 8px;
+  background: var(--plate, #43208a);
+  display: flex; align-items: center; justify-content: center; padding: 3px;
+}
+.tool-chip .shot img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; margin: 0; border-radius: 0; filter: drop-shadow(0 2px 2px #0006); }
+.tool-chip .shot img[src$=".svg"] { height: 100%; }
+.tool-chip small { display: block; font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: 0; color: #15101fb3; }
+
+/* ---------- hook-up: tool -> wires -> where it lands ---------- */
+/* Used inside the Connection blocks: the tool's cut-out on a plate, a short run
+   of jumper wire, then the board close-up or the wire-by-wire list. */
+.hookup {
+  display: grid;
+  grid-template-columns: minmax(0, 190px) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  margin: var(--sp-4) 0 var(--sp-5);
+}
+.hookup > .diagram.pinshot { margin: 0; min-width: 0; }
+.hookup > .diagram.pinshot img { max-width: 100%; }
+.tool-plate {
+  margin: 0;
+  background: #f3f1fa; color: #15101f;
+  border: 3px solid #15101f; border-radius: 16px;
+  padding: 8px 8px 0;
+  box-shadow: 5px 5px 0 #d4ff3a;
+  transform: rotate(-1.6deg);
+}
+.tool-plate .shot {
+  background: var(--plate, #43208a); border-radius: 10px;
+  height: 128px; padding: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+.reveal .reveal-body .tool-plate img, .tool-plate img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
+  margin: 0; border-radius: 0; filter: drop-shadow(0 6px 6px #0007);
+}
+.tool-plate img[src$=".svg"] { height: 100%; }
+.tool-plate figcaption { padding: 8px 4px 10px; font-family: var(--display); font-weight: 800; font-size: 15.5px; letter-spacing: -.015em; line-height: 1.2; color: #15101f; }
+.tool-plate figcaption small { display: block; margin-top: 3px; font-family: var(--silk); font-weight: 400; font-size: var(--fs-micro); letter-spacing: .03em; text-transform: uppercase; color: #43208a; }
+/* three jumper wires with their black housings */
+.hookup-wire {
+  position: relative; width: 62px; height: 38px;
+  background:
+    linear-gradient(#ff5fa8 0 0) 0 5px / 100% 5px no-repeat,
+    linear-gradient(#ffc247 0 0) 0 16.5px / 100% 5px no-repeat,
+    linear-gradient(#d4ff3a 0 0) 0 28px / 100% 5px no-repeat;
+}
+.hookup-wire::before, .hookup-wire::after {
+  content: ""; position: absolute; top: 0; width: 13px; height: 100%;
+  background: repeating-linear-gradient(#2a2238 0 9.5px, #0b0812 9.5px 11.5px);
+  border: 2px solid #0b0812; border-radius: 3px;
+}
+.hookup-wire::before { left: 0; }
+.hookup-wire::after { right: 0; }
+/* wire-by-wire list */
+.wires { list-style: none; margin: 0; padding: 14px 16px; min-width: 0; background: var(--bg-inset); border: 2px solid var(--border); border-radius: 14px; }
+.reveal .reveal-body .wires, .sec-body .wires { margin: 0; }
+.wires li { display: grid; grid-template-columns: minmax(64px, auto) minmax(28px, 1fr) auto; align-items: center; gap: 4px 10px; margin: 0; padding: 8px 0; border-top: 1px dashed var(--border); font-size: 15px; line-height: 1.3; }
+.wires li:first-child { border-top: 0; padding-top: 0; }
+.wires li:last-child { padding-bottom: 0; }
+.wires .end { font-family: var(--mono); font-weight: 700; font-size: 14px; color: var(--text); white-space: nowrap; }
+.wires .end:last-of-type { color: var(--accent-text); }
+.wires .run { height: 6px; border-radius: 3px; background: var(--w, #d4ff3a); position: relative; }
+.wires .run::before, .wires .run::after { content: ""; position: absolute; top: -4px; width: 9px; height: 14px; border-radius: 2px; background: #0b0812; border: 1.5px solid #6a5b8c; }
+.wires .run::before { left: -2px; } .wires .run::after { right: -2px; }
+.wires small { grid-column: 1 / -1; font-size: 12.5px; color: var(--text-dimmer); font-family: var(--mono); }
+.wires-head { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 10px; font-family: var(--silk); font-size: var(--fs-micro); letter-spacing: .04em; text-transform: uppercase; color: var(--text-dimmer); }
+@media (max-width: 640px) {
+  .hookup { grid-template-columns: 1fr; justify-items: start; }
+  .hookup > .tool-plate { width: min(100%, 230px); }
+  .hookup > .diagram.pinshot, .hookup > .wires { width: 100%; }
+  .hookup-wire { width: 38px; height: 34px; margin: 0 0 0 46px;
+    background:
+      linear-gradient(#ff5fa8 0 0) 5px 0 / 5px 100% no-repeat,
+      linear-gradient(#ffc247 0 0) 16.5px 0 / 5px 100% no-repeat,
+      linear-gradient(#d4ff3a 0 0) 28px 0 / 5px 100% no-repeat; }
+  .hookup-wire::before, .hookup-wire::after { left: 0; right: auto; width: 100%; height: 11px;
+    background: repeating-linear-gradient(90deg, #2a2238 0 9.5px, #0b0812 9.5px 11.5px); }
+  .hookup-wire::before { top: 0; } .hookup-wire::after { top: auto; bottom: 0; }
+}
+
+/* ---------- bridge: laptop -> cable -> kit -> what answers ---------- */
+.bridge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto max-content;
+  align-items: center;
+  margin: var(--sp-5) 0 var(--sp-6);
+  container-type: inline-size;
+}
+/* The layout follows the width of the column it sits in (a container query),
+   not the viewport: beside the TOC the column can be narrower on a 900px
+   screen than on a 768px one.
+   Side by side: addresses and IDs read as one unit, never broken mid-value. */
+@container (min-width: 701px) {
+  .bridge-node span, .bridge-end span { white-space: nowrap; overflow-wrap: normal; }
+}
+/* narrower column: shorter cables and a slightly smaller mono size keep every
+   value on one line */
+@container (min-width: 701px) and (max-width: 780px) {
+  .bridge > .bridge-link { width: 92px; }
+  .bridge > .bridge-link--bus { width: 124px; }
+  .bridge .bridge-node span, .bridge .bridge-end span { font-size: 11px; letter-spacing: -.01em; }
+}
+.bridge-node {
+  background: #f3f1fa; color: #15101f;
+  border: 3px solid #15101f; border-radius: 16px;
+  padding: 8px 8px 11px;
+  box-shadow: 5px 5px 0 #d4ff3a;
+  transform: rotate(var(--rot, -1.2deg));
+  text-align: left;
+}
+.bridge-node + .bridge-link + .bridge-node { --rot: 1.1deg; }
+.bridge-node .shot { background: var(--plate, #43208a); border-radius: 10px; height: 112px; padding: 9px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.bridge-node .shot img { height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px #0007); }
+.bridge-node b { display: block; padding: 0 4px; color: #15101f; font-family: var(--display); font-weight: 800; font-size: 16.5px; letter-spacing: -.02em; line-height: 1.2; }
+.bridge-node span { display: block; padding: 3px 4px 0; font-family: var(--mono); font-weight: 500; font-size: 12.5px; line-height: 1.35; color: #15101fc4; overflow-wrap: anywhere; }
+.bridge-link { position: relative; width: 108px; height: 12px; border-block: 2px solid #0b0812; background: var(--cable, #2f7fe0); }
+.bridge-link--bus { --cable: #d4ff3a; width: 132px; height: 6px; border: 0; border-radius: 0; }
+.bridge-link i { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); padding-bottom: 7px; font-style: normal; white-space: nowrap; font-family: var(--silk); font-size: var(--fs-micro); letter-spacing: .03em; text-transform: uppercase; color: var(--accent-text); }
+.bridge-ends { display: grid; gap: 14px; }
+.bridge-end { background: var(--bg-alt); border: 2px solid var(--border-bright); border-radius: 12px; padding: 9px 12px 10px; position: relative; }
+.bridge-end::before { content: ""; position: absolute; left: -9px; top: 50%; width: 9px; height: 6px; margin-top: -3px; background: #d4ff3a; }
+.bridge-end b { display: block; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: -.015em; color: var(--text); }
+.bridge-end span { display: block; margin-top: 2px; font-family: var(--mono); font-size: 12.5px; line-height: 1.4; color: var(--text-dimmer); overflow-wrap: anywhere; }
+/* stacked: every piece takes its own full-width row (a container can't restyle
+   its own grid, so the children span all five tracks instead) */
+@container (max-width: 700px) {
+  .bridge > * { grid-column: 1 / -1; justify-self: start; }
+  .bridge-node { width: min(100%, 250px); }
+  .bridge-link { width: 12px; height: 46px; margin-left: 60px; border-block: 0; border-inline: 2px solid #0b0812; }
+  .bridge-link--bus { width: 6px; height: 46px; margin-left: 63px; border: 0; }
+  .bridge-link i { left: 100%; bottom: auto; top: 50%; transform: translateY(-50%); padding: 0 0 0 12px; }
+  .bridge-ends { width: 100%; padding-left: 63px; position: relative; }
+  .bridge-ends::before { content: ""; position: absolute; left: 63px; top: 0; bottom: 22px; width: 6px; background: #d4ff3a; }
+  .bridge-end { margin-left: 24px; }
+  .bridge-end::before { left: -20px; width: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .tool-card, .tool-card .shot img { transition: none; transform: none; } .tool-plate, .bridge-node { transform: none; } }
+@media print { .tool-card, .tool-plate, .tool-chip, .bridge-node { box-shadow: none; transform: none; } }
 
 /* ---------- legend (overview page) ---------- */
 .legend-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));   /* 2x2, never 3 + an orphan */
   gap: var(--sp-4);
-  margin: var(--sp-4) 0 var(--sp-2);
+  margin: var(--sp-4) 0 var(--sp-6);
 }
+@media (min-width: 1100px) { .legend-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px)  { .legend-grid { grid-template-columns: minmax(0, 1fr); } }
+/* markers sit in a fixed-height first row so every card's description starts
+   at the same height, whatever the marker (pills, a reveal chip, a tag) */
 .legend-item {
+  display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 6px;
   border: 2px solid var(--border);
   border-radius: 14px;
-  padding: 16px 18px;
+  padding: 16px;
   background: var(--bg-alt);
 }
-.legend-item p { font-size: 14.5px; line-height: 1.55; margin: var(--sp-3) 0 0; }
-.legend-item .diff-tag { margin: 0 4px 6px 0; }
+.legend-item::before { content: ""; width: 0; height: 44px; margin-right: -6px; }
+.legend-item p { flex: 1 0 100%; font-size: 14.5px; line-height: 1.55; margin: 6px 0 0; }
+.legend-item .diff-tag { margin: 0; padding-inline: 8px; }
 .reveal-fake-summary {
   display: inline-flex;
   align-items: center;
@@ -885,9 +1117,12 @@ h2.entry-title {
   .sec-docs { padding-top: var(--sp-6); padding-bottom: 64px; }
   .sec-last { padding-bottom: 64px; }
   .entry { margin-bottom: var(--sp-5); box-shadow: 4px 4px 0 #0b0812; border-radius: 16px; }
-  /* wide reference tables scroll sideways rather than squashing or overflowing */
+  /* reference tables: signal names / codes stay on one line, everything else
+     wraps so prose columns ("Meaning", "Purpose") fit the phone instead of
+     running off-screen; anything still too wide scrolls sideways */
   .pin-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .pin-table th, .pin-table td { white-space: nowrap; }
+  .pin-table th, .pin-table td { padding-right: 12px; overflow-wrap: break-word; }
+  .pin-table td code { white-space: nowrap; }
   .diagram { overflow-x: auto; padding: 12px; }
   .diagram > svg { min-width: 600px; }   /* keep the labels legible; the box scrolls */
   :where(main) pre { padding: 12px 13px; font-size: 13px; border-radius: 10px; }
@@ -900,9 +1135,16 @@ h2.entry-title {
   .guide-tabs a { padding: 10px 13px; font-size: 15px; }
   .glossary { columns: 1; }
 }
+@media (max-width: 480px) {
+  /* four category tabs don't fit one row: a 2x2 grid instead of 3 + a lone tab */
+  .guide-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; }
+  .guide-tabs a { justify-content: center; }
+}
 @media (max-width: 420px) {
-  .entry-head { gap: 8px 10px; }
-  .entry-head h2 { flex-basis: 60%; }
+  /* number, title, difficulty always on one row: the title wraps inside its own
+     column instead of some tags dropping to a second line and others not */
+  .entry-head { gap: 8px 10px; flex-wrap: nowrap; }
+  .entry-head h2 { flex: 1 1 0; }
 }
 
 /* ======================= print ======================= */
@@ -923,3 +1165,14 @@ h2.entry-title {
   :where(main) pre { color: #000; white-space: pre-wrap; }
   .split > img { background: none; filter: none; transform: none; }
 }
+
+/* Real tool photos: the whole photo sits on a light tint of the card's plate colour (white backdrop un-blended,
+   nothing cut away), so it reads as part of the theme rather than a white box. */
+.tool-card .shot:has(> img[src*=".webp"]),
+.tool-plate .shot:has(> img[src*=".webp"]),
+.tool-chip .shot:has(> img[src*=".webp"]) { background: color-mix(in srgb, var(--plate, #ff5fa8) 46%, #fff); }
+.tool-card:nth-child(4) .shot:has(> img[src*=".webp"]),
+[style*="#15101f"] .shot:has(> img[src*=".webp"]) { background: color-mix(in srgb, #d4ff3a 62%, #fff); }
+.tool-card .shot > img[src*=".webp"], .tool-plate .shot > img[src*=".webp"], .tool-chip .shot > img[src*=".webp"] { filter: none; }
+.tool-card .shot:has(> img[src*=".webp"]), .tool-plate .shot:has(> img[src*=".webp"]) { padding: 6px; }
+.tool-chip .shot:has(> img[src*=".webp"]) { padding: 2px; }

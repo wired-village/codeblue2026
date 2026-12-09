@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/svg/wired-village-mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/board/compatriot_3d.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/compatriot/compatriot.webp?v=2" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/village.css">
 <link rel="canonical" href="https://thewiredvillage.com/kits.html">
 <meta property="og:type" content="website">
@@ -27,12 +27,12 @@ section[id]{scroll-margin-top:20px}
 @media (min-width:861px){#compatriot .product{align-items:start}#compatriot .product-art{position:sticky;top:110px;padding-block:40px}}
 
 /* hero: two boards leaning on each other */
-.kit-stage{position:relative;aspect-ratio:1/.92;max-width:560px;margin-inline:auto;width:100%}
+.kit-stage{position:relative;aspect-ratio:1/1.02;max-width:560px;margin-inline:auto;width:100%}
 .kit-float{position:absolute;display:block;filter:drop-shadow(0 26px 26px #0009);transform:rotate(var(--r,0deg));transition:transform .5s var(--spring)}
 .kit-float:hover,.kit-float:focus-visible{transform:rotate(0deg) scale(1.04);z-index:4}
 .kit-float img{animation:bob 7s ease-in-out infinite;animation-delay:var(--d,0s)}
-.kit-float--a{left:0;top:2%;width:78%;--r:-7deg}
-.kit-float--b{right:0;bottom:2%;width:62%;--r:6deg;--d:-3.5s;z-index:2}
+.kit-float--a{left:0;top:0;width:72%;--r:-7deg}
+.kit-float--b{right:0;bottom:0;width:58%;--r:6deg;--d:-3.5s;z-index:2}
 @keyframes bob{50%{transform:translateY(-12px)}}
 
 /* segmented switcher (tabs) */
@@ -65,11 +65,19 @@ section[id]{scroll-margin-top:20px}
 .tool{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:var(--r);padding:12px 14px 16px;box-shadow:6px 6px 0 var(--ink);transform:rotate(var(--rot,0deg));transition:transform .3s var(--spring)}
 .tool:nth-child(1){--rot:-2.2deg}.tool:nth-child(2){--rot:1.6deg}.tool:nth-child(3){--rot:-1deg}.tool:nth-child(4){--rot:2.4deg}
 .tool:hover{transform:rotate(0deg) translateY(-6px)}
-.tool img{width:100%;aspect-ratio:1;object-fit:contain}
+.tool img{width:100%;aspect-ratio:1;object-fit:contain;padding:8px;border-radius:12px;background:var(--plate,var(--mask));filter:none;transition:transform .35s var(--spring)}
+.tool:nth-child(1){--plate:var(--pink)}.tool:nth-child(2){--plate:var(--mask)}.tool:nth-child(3){--plate:var(--gold)}.tool:nth-child(4){--plate:var(--ink)}
+.tool:hover img{transform:scale(1.06) rotate(-3deg)}
+.tool img[src*=".webp"]{background:color-mix(in srgb,var(--plate) 46%,#fff);padding:6px}
+.tool:nth-child(4) img[src*=".webp"]{background:color-mix(in srgb,var(--lime) 62%,#fff)}
 .tool h3{font-size:20px;margin:6px 0 6px}
 .tool p{font-size:15px;line-height:1.4;margin:0}
 
 /* Sysrupt V1 sits on its own mask colour whatever the visitor picked */
+/* stacked layout: the 86%-wide halo outgrew the short landscape photo and ran under the heading and the board above */
+#sysrupt-v1 .product-art .halo{width:64%;translate:4% 3%}
+#sysrupt-v1 .product-art img{width:112%;max-width:none}
+@media (max-width:860px){#sysrupt-v1 .product-art .halo{width:auto;height:84%;translate:3% 2%}#sysrupt-v1 .product-art img{width:100%}}
 .board--sys{--mask:#0e3f8f;--mask-deep:#082a63;--mask-lift:#1f5cc2}
 html[data-mask="blue"] .board--sys{--mask:#0d6b46;--mask-deep:#07452d;--mask-lift:#14875a}
 
@@ -91,6 +99,7 @@ html[data-mask="blue"] .board--sys{--mask:#0d6b46;--mask-deep:#07452d;--mask-lif
 .zone[aria-pressed="true"]{transform:translateX(16px) rotate(-.6deg);box-shadow:9px 9px 0 var(--mask-deep)}
 .zone[aria-pressed="true"]::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 10px var(--lime)}
 .zone--iso{border-style:dashed}
+@media (max-width:860px){.zones{padding-right:16px}} /* room for the selected zone's 16px slide, else it hits the screen edge on phones */
 .zone-card{background:var(--ink);color:var(--paper);border-radius:var(--r-lg);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--mask-deep);padding:26px 26px 28px;min-height:330px;position:relative;overflow:hidden}
 .zone-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--zc,var(--cyan))}
 .zone-card .silk{color:var(--zc,var(--cyan))}
@@ -149,11 +158,11 @@ html[data-mask="blue"] .board--sys{--mask:#0d6b46;--mask-deep:#07452d;--mask-lif
     </div>
 
     <div class="kit-stage">
-      <span class="sticker sticker--round" style="--rot:10deg;--c:var(--gold);right:3%;top:0">27<br>challenges</span>
-      <span class="sticker" style="--rot:-8deg;--c:var(--pink);left:-2%;top:56%">a car bus on your desk</span>
+      <span class="sticker sticker--round" style="--rot:10deg;--c:var(--gold);--d:132px;right:3%;top:0">27<br>challenges</span>
+      <span class="sticker" style="--rot:-8deg;--c:var(--pink);left:-4%;top:50%">a car bus on your desk</span>
       <span class="sticker sticker--tape" style="--rot:5deg;--c:var(--paper);right:4%;bottom:-2%">a water plant in a backpack</span>
       <a class="kit-float kit-float--a" href="#compatriot">
-        <img src="assets/board/compatriot_3d.webp" alt="The CompatrIoT board: a white circuit board with a colour screen, an Ethernet jack and rows of pin headers" width="1800" height="1309">
+        <img src="assets/compatriot/compatriot.webp?v=2" alt="The CompatrIoT board: a white circuit board with a colour screen, an Ethernet jack and rows of pin headers" width="1091" height="811">
       </a>
       <a class="kit-float kit-float--b" href="#sysrupt-v1">
         <img src="assets/sysrupt-v1/board.webp" alt="The Sysrupt V1 board: a Raspberry Pi on a green carrier board with two Ethernet jacks, a small screen and screw terminals" width="408" height="310">
@@ -175,7 +184,7 @@ html[data-mask="blue"] .board--sys{--mask:#0d6b46;--mask-deep:#07452d;--mask-lif
     <div class="product">
       <div class="product-art" data-rise>
         <span class="halo" style="--halo:var(--mask)"></span>
-        <img loading="lazy" src="assets/board/compatriot_3d.webp" alt="CompatrIoT seen from above: ESP32-C6 module, STM32 chip, Ethernet jack, colour screen, five buttons and labelled pin headers. The silkscreen reads Trust nothing." width="1800" height="1309">
+        <img loading="lazy" src="assets/compatriot/compatriot.webp?v=2" alt="The CompatrIoT board with its screen on: ESP32-C6 module, STM32 chip, Ethernet jack, colour screen, five buttons and rows of pin headers. The silkscreen reads Trust nothing." width="1091" height="811">
       </div>
       <div data-rise>
         <span class="refdes">U2 CompatrIoT</span>
@@ -277,22 +286,22 @@ html[data-mask="blue"] .board--sys{--mask:#0d6b46;--mask-deep:#07452d;--mask-lif
     </div>
     <ul class="tools" data-rise>
       <li class="tool">
-        <img loading="lazy" src="assets/tools/usb-ttl-adapter.webp" alt="A USB to TTL serial adapter with jumper wires" width="380" height="252">
+        <img loading="lazy" src="assets/tools/usb-ttl-adapter.webp?v=5" alt="A USB to TTL serial adapter with jumper wires" width="745" height="479">
         <h3>USB-TTL adapter</h3>
         <p>Puts the board's UART console in a terminal on your laptop.</p>
       </li>
       <li class="tool">
-        <img loading="lazy" src="assets/tools/logic-analyzer.webp" alt="A small eight-channel USB logic analyser" width="300" height="300">
+        <img loading="lazy" src="assets/tools/logic-analyzer.webp?v=5" alt="A small eight-channel USB logic analyser" width="555" height="512">
         <h3>Logic analyser</h3>
         <p>Records what the wires are saying so you can decode it afterwards.</p>
       </li>
       <li class="tool">
-        <img loading="lazy" src="assets/tools/ch341a.webp" alt="A CH341A programmer with a test clip on a ribbon cable" width="300" height="300">
+        <img loading="lazy" src="assets/tools/ch341a.webp?v=5" alt="A CH341A programmer with a test clip on a ribbon cable" width="550" height="478">
         <h3>CH341A programmer</h3>
         <p>Clips onto a memory chip and reads out what is stored inside.</p>
       </li>
       <li class="tool">
-        <img loading="lazy" src="assets/tools/st-link-v2.webp" alt="An ST-Link V2 debug probe" width="300" height="300">
+        <img loading="lazy" src="assets/tools/st-link-v2.webp?v=5" alt="An ST-Link V2 debug probe" width="497" height="398">
         <h3>ST-Link V2</h3>
         <p>Talks to the STM32 over SWD, the chip's debug port.</p>
       </li>
@@ -391,7 +400,7 @@ html[data-mask="blue"] .board--sys{--mask:#0d6b46;--mask-deep:#07452d;--mask-lif
   <div class="wrap">
     <div class="board-head" data-rise>
       <span class="refdes">TP1 How the guides work</span>
-      <h2>Stuck is part of it. Staying stuck is optional.</h2>
+      <h2>Stuck is part of it.<br> Staying stuck is optional.</h2>
     </div>
     <ol class="steps" data-rise>
       <li><h3>The first three are open</h3><p>On every guide page the first three challenges come with a full walkthrough, so you can get moving on your own.</p></li>

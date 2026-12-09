@@ -9,13 +9,13 @@
 <link rel="icon" href="assets/svg/wired-village-mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/vanguard/vanguard.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/vanguard/vanguard.webp?v=2" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/village.css">
 <link rel="canonical" href="https://thewiredvillage.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wired Village">
 <meta property="og:title" content="Wired Village - a hardware hacking village">
-<meta property="og:description" content="Pick up a badge. Break it open. Keep it. A volunteer-run hardware hacking village at security conferences.">
+<meta property="og:description" content="Pick up a board. Break it open. Keep it. A volunteer-run hardware hacking village at security conferences.">
 <meta property="og:url" content="https://thewiredvillage.com/">
 <meta property="og:image" content="https://thewiredvillage.com/assets/events/event-01.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,7 +47,7 @@
   <div class="wrap hero">
     <div class="hero-copy">
       <h1>
-        <span class="l" style="--i:0">Pick up a badge.</span>
+        <span class="l" style="--i:0">Pick up a board.</span>
         <span class="l" style="--i:1">Break it open.</span>
         <span class="l" style="--i:2">Keep it.</span>
       </h1>
@@ -56,7 +56,7 @@
         and hand you one to take apart.</p>
       <div class="actions">
         <a class="btn" href="events.html">Find us at an event</a>
-        <a class="btn btn--ghost" href="badges.html">Meet the badge</a>
+        <a class="btn btn--ghost" href="#hardware">See the boards</a>
       </div>
     </div>
 
@@ -64,17 +64,22 @@
       <span class="sticker sticker--round" style="--rot:12deg;--c:var(--gold);right:-2%;top:2%">yours<br>to keep</span>
       <span class="sticker" style="--rot:-9deg;--c:var(--pink);left:-4%;top:22%">this screen is live</span>
       <span class="sticker sticker--tape" style="--rot:6deg;--c:var(--paper);left:4%;bottom:14%">drag me</span>
+      <a class="hero-kit hero-kit--a" href="kits.html#compatriot">
+        <img src="assets/compatriot/compatriot.webp?v=2" alt="CompatrIoT training kit: a white board with an Ethernet jack, headers and a screen" width="1091" height="811">
+        <span class="silk">CompatrIoT kit</span>
+      </a>
+      <a class="hero-kit hero-kit--b" href="kits.html#sysrupt-v1">
+        <img src="assets/sysrupt-v1/board.webp" alt="Sysrupt V1 training kit: a green board carrying a small computer, two network jacks and screw terminals" width="408" height="310">
+        <span class="silk">Sysrupt V1 kit</span>
+      </a>
 
       <div class="badge-live">
-        <img src="assets/vanguard/vanguard.webp" alt="The Vanguard badge: a spaceship-shaped black circuit board with a colour screen, a joystick, five buttons and a coil antenna" width="1155" height="1144">
+        <img src="assets/vanguard/vanguard.webp?v=2" alt="The Vanguard badge: a spaceship-shaped black circuit board with a colour screen, a joystick, five buttons and a coil antenna" width="1155" height="1144">
         <canvas width="320" height="240" tabindex="0" aria-label="Vanguard badge screen. Arrow keys move, Enter selects, Escape goes back."></canvas>
         <div class="badge-leds" aria-hidden="true">
-          <i style="left:6%;top:72%;--c:#ff4d4d"></i><i style="left:6%;top:75.2%;--c:#ff4d4d"></i>
-          <i style="left:6%;top:77.8%;--c:#ff4d4d"></i><i style="left:6%;top:80.8%;--c:#ff4d4d"></i>
-          <i style="left:94.5%;top:73%;--c:#62ff7a"></i><i style="left:94.5%;top:75.6%;--c:#62ff7a"></i>
-          <i style="left:94.5%;top:78.3%;--c:#62ff7a"></i><i style="left:94.5%;top:80.8%;--c:#62ff7a"></i>
-          <i style="left:40.3%;top:78.3%"></i><i style="left:40.3%;top:80.3%"></i><i style="left:40.3%;top:82.3%"></i>
-          <i style="left:62.8%;top:78.3%"></i><i style="left:62.8%;top:80.3%"></i><i style="left:62.8%;top:82.3%"></i>
+          <i style="left:40.3%;top:78.3%;--c:#ff4d4d"></i><i style="left:40.3%;top:80.3%;--c:#ff4d4d"></i><i style="left:40.3%;top:82.3%;--c:#ff4d4d"></i><i style="left:40.3%;top:84.3%;--c:#ff4d4d"></i>
+          <i style="left:62.8%;top:78.3%;--c:#62ff7a"></i><i style="left:62.8%;top:80.3%;--c:#62ff7a"></i><i style="left:62.8%;top:82.3%;--c:#62ff7a"></i><i style="left:62.8%;top:84.3%;--c:#62ff7a"></i>
+          <i style="left:60.0%;top:50.2%"></i><i style="left:60.0%;top:47.8%"></i><i style="left:44.3%;top:50.2%"></i><i style="left:44.3%;top:47.8%"></i><i style="left:45.4%;top:30.2%"></i><i style="left:57.9%;top:30.2%"></i>
         </div>
         <button class="badge-btn" type="button" data-key="ok" style="left:12.5%;top:78%;width:9%" aria-label="Joystick: select"></button>
         <button class="badge-btn" type="button" data-key="start" style="left:87.5%;top:74%" aria-label="Start button"></button>
@@ -142,13 +147,13 @@
     <div class="doors">
       <a class="door" href="badges.html">
         <span class="door-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <div class="door-art"><img loading="lazy" src="assets/vanguard/vanguard.webp" alt="" width="1155" height="1144"></div>
+        <div class="door-art"><img loading="lazy" src="assets/vanguard/vanguard.webp?v=2" alt="" width="1155" height="1144"></div>
         <h3>Badges</h3>
         <p>Vanguard is the one you wear. Five games, radio chat between badges, contact swapping, and a CTF built in.</p>
       </a>
       <a class="door" href="kits.html">
         <span class="door-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <div class="door-art"><img loading="lazy" src="assets/img/compatriot-board.webp" alt="" width="420" height="312"></div>
+        <div class="door-art"><img loading="lazy" src="assets/compatriot/compatriot.webp?v=2" alt="" width="1091" height="811"></div>
         <h3>Training kits</h3>
         <p>CompatrIoT and Sysrupt V1 are whole labs on one board: a car's CAN bus, a water plant's control network.</p>
       </a>
@@ -285,7 +290,7 @@
 </footer>
 <!-- FOOT:END -->
 
-<script src="assets/js/badge-screen.js"></script>
+<script src="assets/js/badge-screen.js?v=2"></script>
 <script src="assets/js/village.js"></script>
 </body>
 </html>

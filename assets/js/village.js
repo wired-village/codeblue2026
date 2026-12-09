@@ -246,14 +246,87 @@
       zoom.addEventListener('click', function () { setZoom(!scope.classList.contains('is-zoom')); });
       scope.addEventListener('click', function (e) { if (e.target === scope) setZoom(false); });
     }
-    var snd = $('[data-sound]', scope);
-    if (snd) snd.addEventListener('click', function () {
-      var on = snd.getAttribute('aria-pressed') !== 'true';
-      snd.setAttribute('aria-pressed', String(on));
-      snd.textContent = on ? 'Sound on' : 'Sound off';
+    // sound: the buzzer wakes up with the first touch of the badge (browsers need a
+    // gesture before audio), and stays off if the visitor mutes it
+    var snd = $('[data-sound]', scope), touched = false;
+    function setSnd(on) {
       emu.setSound(on);
+      if (snd) { snd.setAttribute('aria-pressed', String(on)); snd.textContent = on ? 'Sound on' : 'Sound off'; }
+    }
+    function firstTouch(e) {
+      if (touched) return;
+      touched = true;
+      if (!(snd && e.target === snd)) setSnd(true);
+    }
+    scope.addEventListener('pointerdown', firstTouch, true);
+    scope.addEventListener('keydown', firstTouch, true);
+    if (snd) snd.addEventListener('click', function () {
+      touched = true;
+      setSnd(snd.getAttribute('aria-pressed') !== 'true');
     });
   });
+
+  /* ---------- ctf-check: the scoreboard only exists during events ----------
+     Its domain is switched off between events. Before following a CTF link we
+     knock on the door; if nobody answers, say so instead of sending the visitor
+     to a browser error page. Without JS the link behaves like a normal link. */
+  (function ctf() {
+    var links = $$('a[href*="eng.run"]');
+    if (!links.length || !window.fetch) return;
+    var toast, hideT, lastFocus;
+    function say(html, sticky) {
+      if (!toast) {
+        toast = doc.createElement('div'); toast.className = 'toast';
+        toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+        doc.body.appendChild(toast);
+        toast.addEventListener('click', function (e) { if (e.target.closest('button')) hide(); });
+        addEventListener('keydown', function (e) { if (e.key === 'Escape' && toast.classList.contains('is-on')) hide(); });
+      }
+      toast.innerHTML = html;
+      void toast.offsetWidth; toast.classList.add('is-on');
+      clearTimeout(hideT);
+      if (!sticky) hideT = setTimeout(hide, 3000);
+    }
+    function hide() {
+      if (!toast) return;
+      toast.classList.remove('is-on');
+      if (lastFocus && doc.activeElement && toast.contains(doc.activeElement)) lastFocus.focus();
+    }
+    function isUp(url) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var t = setTimeout(function () { if (ctl) ctl.abort(); }, 5000);
+      // no-cors: we cannot read the reply, only whether the server answered at all
+      return fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+        .then(function () { clearTimeout(t); return true; }, function () { clearTimeout(t); return false; });
+    }
+    var busy = false;
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (busy) return;
+        busy = true; lastFocus = a;
+        var url = a.href;
+        // open the tab now, inside the click, so popup blockers allow it
+        var tab = a.target === '_blank' ? window.open('', '_blank') : null;
+        say('<span class="silk">CTF</span><b>Checking the scoreboard<span class="blink">_</span></b>', true);
+        isUp(url).then(function (up) {
+          busy = false;
+          if (up) {
+            hide();
+            if (tab) { try { tab.opener = null; } catch (err) {} tab.location.href = url; } else location.href = url;
+            return;
+          }
+          if (tab) tab.close();
+          say('<span class="silk">CTF offline</span><b>The CTF only runs during events.</b>' +
+              'The scoreboard switches on when the village sets up and off when we pack down. ' +
+              'There is no event running right now.' +
+              '<div class="toast-row"><a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">Get told when it goes live</a>' +
+              '<button type="button">Got it</button></div>', true);
+          var btn = toast.querySelector('button'); if (btn) btn.focus();
+        });
+      });
+    });
+  })();
 
   /* ---------- party mode ---------- */
   var seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'], at = 0;

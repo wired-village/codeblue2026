@@ -93,19 +93,19 @@
        to be expensive, the cheap clones of each work fine.</p>
     <div class="tools-grid">
       <div class="tool-card">
-        <div class="shot"><img src="../assets/tools/usb-ttl-adapter.webp" alt="USB-TTL serial adapter" width="380" height="252"></div>
+        <div class="shot"><img src="../assets/tools/usb-ttl-adapter.webp?v=5" alt="USB-TTL serial adapter" width="745" height="479"></div>
         <div class="info"><div class="name">Serial adapter</div><div class="desc">A USB-to-UART TTL adapter on header U13. Drives Shell Breakout, Bus Stop, and flag submission.</div></div>
       </div>
       <div class="tool-card">
-        <div class="shot"><img src="../assets/tools/logic-analyzer.webp" alt="USB logic analyzer" width="300" height="300"></div>
+        <div class="shot"><img src="../assets/tools/logic-analyzer.webp?v=5" alt="USB logic analyzer" width="555" height="512"></div>
         <div class="info"><div class="name">Logic analyzer</div><div class="desc">Saleae-compatible, run with the Logic 2 app. Used for Baud Hunter and Bus Stop.</div></div>
       </div>
       <div class="tool-card">
-        <div class="shot"><img src="../assets/tools/ch341a.webp" alt="CH341A SPI/I2C programmer with SOIC-8 clip" width="300" height="300"></div>
+        <div class="shot"><img src="../assets/tools/ch341a.webp?v=5" alt="CH341A SPI/I2C programmer with SOIC-8 clip" width="550" height="478"></div>
         <div class="info"><div class="name">CH341A programmer</div><div class="desc">With an SOIC-8 test clip. Dumps the external EEPROM and flash chips. Set its voltage jumper to 3.3V first.</div></div>
       </div>
       <div class="tool-card">
-        <div class="shot"><img src="../assets/tools/st-link-v2.webp" alt="ST-Link V2 SWD debug probe" width="300" height="300"></div>
+        <div class="shot"><img src="../assets/tools/st-link-v2.webp?v=5" alt="ST-Link V2 SWD debug probe" width="497" height="398"></div>
         <div class="info"><div class="name">SWD probe</div><div class="desc">ST-Link or J-Link. Debugs the STM32 target over H3 for Target Acquired.</div></div>
       </div>
     </div>
@@ -150,6 +150,13 @@
            adapter <b>TX &rarr; U13 pin 3</b> (pin 3 is the badge's <i>receive</i> line),
            adapter <b>RX &rarr; U13 pin 4</b> (pin 4 is the badge's <i>transmit</i> line),
            and adapter <b>GND &rarr; U13 pin 7</b>. Use 3.3&nbsp;V logic.</p>
+        <div class="hookup"><figure class="tool-plate" style="--plate:#ff5fa8"><div class="shot"><img src="../assets/tools/usb-ttl-adapter.webp?v=5" alt="USB-TTL serial adapter" width="745" height="479" loading="lazy" decoding="async"></div><figcaption>USB-TTL adapter<small>on header U13</small></figcaption></figure><span class="hookup-wire" aria-hidden="true"></span>
+          <ul class="wires" aria-label="Serial adapter to U13 wiring">
+            <li style="--w:#ffc247"><span class="end">Adapter TX</span><span class="run"></span><span class="end">U13 pin 3</span><small>the badge's receive line</small></li>
+            <li style="--w:#ff5fa8"><span class="end">Adapter RX</span><span class="run"></span><span class="end">U13 pin 4</span><small>the badge's transmit line</small></li>
+            <li style="--w:#b7afcc"><span class="end">Adapter GND</span><span class="run"></span><span class="end">U13 pin 7</span><small>shared ground, 3.3&nbsp;V logic</small></li>
+          </ul>
+        </div>
         <p class="note">If the console stays silent in both directions, you have almost
            certainly wired TX&rarr;TX / RX&rarr;RX, or left GND off. Cross the two data
            lines and share a ground.</p>
@@ -175,7 +182,7 @@
 
     <section id="board" class="board-map">
   <h2>Board map</h2>
-  <p>This is a render of the real board. Click any green number to see that part close up,
+  <p>This is a 3D render of the real board. Click any green number to see that part close up,
      with every pin numbered and named. The positions are read from the KiCad file, so they
      line up with the kit in your hand.</p>
 
@@ -183,7 +190,7 @@
    <div class="bm-inner">
     <svg class="bm-svg" viewBox="0 0 1800 1309" role="img"
          aria-label="Render of the Compatriot board with each header, memory chip and pin 1 numbered; the legend below names each number">
-      <image href="../assets/board/compatriot_3d.webp" x="0" y="0" width="1800" height="1309"/>
+      <image href="../assets/board/compatriot_render.webp?v=4" x="0" y="0" width="1800" height="1309"/>
   <g class="bm-row is-interactive" data-ref="U13">
     <circle class="bm-ring" cx="946" cy="266" r="95"/>
     <line class="bm-tick" x1="946" y1="266" x2="1068" y2="266"/>
@@ -298,7 +305,7 @@
   <p class="bm-note">A serial link between the STM32 and the ESP32.</p>
   <div class="bm-panel-grid">
     <figure class="bm-zoom">
-      <img src="../assets/board/zoom/H1.webp" width="760" height="547" loading="lazy" decoding="async"
+      <img src="../assets/board/zoom/H1.webp?v=6" width="760" height="547" loading="lazy" decoding="async"
            alt="Close-up of H1 on the board with pin 1 marked">
       <figcaption>Every pin is numbered; pin&nbsp;1 is red. Pin&nbsp;1 is the corner next to the <b>H1</b> label printed on the board.</figcaption>
     </figure>
@@ -310,7 +317,7 @@
   <p class="bm-note">The I2C EEPROM, address 0x50, sharing the I2C bus. Switch the board off before you clip onto it.</p>
   <div class="bm-panel-grid">
     <figure class="bm-zoom">
-      <img src="../assets/board/zoom/U2.webp" width="760" height="547" loading="lazy" decoding="async"
+      <img src="../assets/board/zoom/U2.webp?v=6" width="760" height="547" loading="lazy" decoding="async"
            alt="Close-up of U2 on the board with pin 1 marked">
       <figcaption>Every pin is numbered; pin&nbsp;1 is red. Pin&nbsp;1 is the corner next to the <b>U2</b> label printed on the board.</figcaption>
     </figure>
@@ -322,7 +329,7 @@
   <p class="bm-note">JTAG for the ESP32-C6. Pin 1 is 3V3.</p>
   <div class="bm-panel-grid">
     <figure class="bm-zoom">
-      <img src="../assets/board/zoom/H2.webp" width="760" height="545" loading="lazy" decoding="async"
+      <img src="../assets/board/zoom/H2.webp?v=6" width="760" height="545" loading="lazy" decoding="async"
            alt="Close-up of H2 on the board with pin 1 marked">
       <figcaption>Every pin is numbered; pin&nbsp;1 is red. H2 sits between H3 and H1. Pin&nbsp;1 is the end closest to <b>H1</b>.</figcaption>
     </figure>
@@ -334,7 +341,7 @@
   <p class="bm-note">The SPI and I2C buses come out here. The EEPROM and flash chips sit on these same lines.</p>
   <div class="bm-panel-grid">
     <figure class="bm-zoom">
-      <img src="../assets/board/zoom/U14.webp" width="760" height="722" loading="lazy" decoding="async"
+      <img src="../assets/board/zoom/U14.webp?v=6" width="760" height="722" loading="lazy" decoding="async"
            alt="Close-up of U14 on the board with pin 1 marked">
       <figcaption>Every pin is numbered; pin&nbsp;1 is red. Pin&nbsp;1 is the end next to the <b>U14</b> label printed on the board.</figcaption>
     </figure>
@@ -346,7 +353,7 @@
   <p class="bm-note">SWD for the STM32. There is no 3V3 pin on this header, so do not wire one.</p>
   <div class="bm-panel-grid">
     <figure class="bm-zoom">
-      <img src="../assets/board/zoom/H3.webp" width="760" height="545" loading="lazy" decoding="async"
+      <img src="../assets/board/zoom/H3.webp?v=6" width="760" height="545" loading="lazy" decoding="async"
            alt="Close-up of H3 on the board with pin 1 marked">
       <figcaption>Every pin is numbered; pin&nbsp;1 is red. H3 is the outermost of the three. Pin&nbsp;1 is the end closest to <b>H2</b>.</figcaption>
     </figure>
@@ -358,7 +365,7 @@
   <p class="bm-note">The SPI flash, sharing the SPI bus. It is the chip on the right. U2 is the one on the left.</p>
   <div class="bm-panel-grid">
     <figure class="bm-zoom">
-      <img src="../assets/board/zoom/U5.webp" width="760" height="545" loading="lazy" decoding="async"
+      <img src="../assets/board/zoom/U5.webp?v=6" width="760" height="545" loading="lazy" decoding="async"
            alt="Close-up of U5 on the board with pin 1 marked">
       <figcaption>Every pin is numbered; pin&nbsp;1 is red. Pin&nbsp;1 is the corner next to the <b>U5</b> label printed on the board.</figcaption>
     </figure>
@@ -372,7 +379,7 @@
   <p class="bm-note">If the console is dead in both directions, the two causes worth checking first are the wrong header and crossed TX/RX. There is no USB-C fallback - U13 is the only console on this kit, so the adapter has to work. <code>setup/tools/check_console.py</code> tells you which wire is wrong, and <code>check_adapter.py</code> loopback-tests the adapter on its own.</p>
   <div class="bm-panel-grid">
     <figure class="bm-zoom">
-      <img src="../assets/board/zoom/U13.webp" width="760" height="721" loading="lazy" decoding="async"
+      <img src="../assets/board/zoom/U13.webp?v=6" width="760" height="721" loading="lazy" decoding="async"
            alt="Close-up of U13 on the board with pin 1 marked">
       <figcaption>Every pin is numbered; pin&nbsp;1 is red. Pin&nbsp;1 is the end next to the <b>U13</b> label printed on the board.</figcaption>
     </figure>
@@ -398,6 +405,7 @@
          fake filesystem. The flag file is there - just not where a plain directory
          listing will show it.</p>
       <h3>Tool</h3>
+      <ul class="tool-chips"><li class="tool-chip" style="--plate:#ff5fa8"><span class="shot"><img src="../assets/tools/usb-ttl-adapter.webp?v=5" alt="" width="745" height="479" loading="lazy" decoding="async"></span><span>USB-TTL adapter<small>on U13</small></span></li></ul>
       <p>A serial terminal at 115200 8N1 (PuTTY, <code>screen</code>, <code>minicom</code>).</p>
 
       <details class="reveal conn"><summary>Connection</summary><div class="reveal-body">
@@ -405,6 +413,13 @@
            every challenge here uses. The badge's own USB-C cable only supplies power.
            See <a href="#tools">Connecting to the badge's serial port</a> above for the
            wiring and the exact commands.</p>
+        <div class="hookup"><figure class="tool-plate" style="--plate:#ff5fa8"><div class="shot"><img src="../assets/tools/usb-ttl-adapter.webp?v=5" alt="USB-TTL serial adapter" width="745" height="479" loading="lazy" decoding="async"></div><figcaption>USB-TTL adapter<small>console link</small></figcaption></figure><span class="hookup-wire" aria-hidden="true"></span>
+          <ul class="wires" aria-label="Serial adapter to U13 wiring">
+            <li style="--w:#ffc247"><span class="end">Adapter TX</span><span class="run"></span><span class="end">U13 pin 3</span><small>the badge's receive line</small></li>
+            <li style="--w:#ff5fa8"><span class="end">Adapter RX</span><span class="run"></span><span class="end">U13 pin 4</span><small>the badge's transmit line</small></li>
+            <li style="--w:#b7afcc"><span class="end">Adapter GND</span><span class="run"></span><span class="end">U13 pin 7</span><small>shared ground, 3.3&nbsp;V logic</small></li>
+          </ul>
+        </div>
       
         <p class="bm-jump"><a href="#bm-U13">↑ See U13 on the board map</a> <span class="bm-jump-note">every pin numbered</span></p>
       </div></details>
@@ -438,6 +453,7 @@
          is set to, so all you see is garbage. It isn&rsquo;t the obvious rate, and it
          isn&rsquo;t the one you&rsquo;re already using.</p>
       <h3>Tool</h3>
+      <ul class="tool-chips"><li class="tool-chip" style="--plate:#ff5fa8"><span class="shot"><img src="../assets/tools/usb-ttl-adapter.webp?v=5" alt="" width="745" height="479" loading="lazy" decoding="async"></span><span>USB-TTL adapter<small>on U13</small></span></li><li class="tool-chip" style="--plate:#43208a"><span class="shot"><img src="../assets/tools/logic-analyzer.webp?v=5" alt="" width="555" height="512" loading="lazy" decoding="async"></span><span>Logic analyzer<small>optional</small></span></li></ul>
       <p>Your USB-UART TTL adapter and terminal (or a logic analyzer on U13 if you'd
          rather measure the waveform). No extra wiring, it's the pins you're already on.</p>
       <h4>Approach</h4>
@@ -447,7 +463,7 @@
          rate from it.</p>
 
       <details class="reveal conn"><summary>Connection</summary><div class="reveal-body">
-        <figure class="diagram pinshot"><img src="../assets/board/zoom/U13.webp" alt="Close-up of header U13 with every pin numbered" loading="lazy" decoding="async" style="border-radius:3px;" width="760" height="721"><figcaption>U13 - pin&nbsp;1 is the red one. <a href="#bm-U13">See it on the board map</a></figcaption></figure>
+        <div class="hookup"><figure class="tool-plate" style="--plate:#ff5fa8"><div class="shot"><img src="../assets/tools/usb-ttl-adapter.webp?v=5" alt="USB-TTL serial adapter" width="745" height="479" loading="lazy" decoding="async"></div><figcaption>USB-TTL adapter<small>already on U13</small></figcaption></figure><span class="hookup-wire" aria-hidden="true"></span><figure class="diagram pinshot"><img src="../assets/board/zoom/U13.webp?v=6" alt="Close-up of header U13 with every pin numbered" loading="lazy" decoding="async" style="border-radius:3px;" width="760" height="721"><figcaption>U13 - pin&nbsp;1 is the red one. <a href="#bm-U13">See it on the board map</a></figcaption></figure></div>
         <p><b>Where:</b> header <b>U13</b>, the same header you connect the console TTL
            adapter to. The leak is on the console's TX line. See the attachment for which
            header is U13; figuring out the exact pin and baud is the challenge.</p>
@@ -483,6 +499,7 @@
          flag itself. Recover what the bus is leaking; the lab console does the rest once
          you have it.</p>
       <h3>Tool</h3>
+      <ul class="tool-chips"><li class="tool-chip" style="--plate:#43208a"><span class="shot"><img src="../assets/tools/logic-analyzer.webp?v=5" alt="" width="555" height="512" loading="lazy" decoding="async"></span><span>Logic analyzer<small>on U13</small></span></li><li class="tool-chip" style="--plate:#ff5fa8"><span class="shot"><img src="../assets/tools/usb-ttl-adapter.webp?v=5" alt="" width="745" height="479" loading="lazy" decoding="async"></span><span>USB-TTL adapter<small>console</small></span></li></ul>
       <p>Logic analyzer + Logic 2, plus a serial terminal for the console step. Wire to
          <code>SCK (IO2)</code> / <code>MOSI (IO3)</code> / <code>CS (IO15)</code> plus GND.</p>
       <h4>Approach</h4>
@@ -495,7 +512,7 @@
         over the same pin.</p>
 
       <details class="reveal conn"><summary>Connection</summary><div class="reveal-body">
-        <figure class="diagram pinshot"><img src="../assets/board/zoom/U13.webp" alt="Close-up of header U13 with every pin numbered" loading="lazy" decoding="async" style="border-radius:3px;" width="760" height="721"><figcaption>U13 - pin&nbsp;1 is the red one. <a href="#bm-U13">See it on the board map</a></figcaption></figure>
+        <div class="hookup"><figure class="tool-plate" style="--plate:#43208a"><div class="shot"><img src="../assets/tools/logic-analyzer.webp?v=5" alt="USB logic analyzer" width="555" height="512" loading="lazy" decoding="async"></div><figcaption>Logic analyzer<small>3 channels + GND</small></figcaption></figure><span class="hookup-wire" aria-hidden="true"></span><figure class="diagram pinshot"><img src="../assets/board/zoom/U13.webp?v=6" alt="Close-up of header U13 with every pin numbered" loading="lazy" decoding="async" style="border-radius:3px;" width="760" height="721"><figcaption>U13 - pin&nbsp;1 is the red one. <a href="#bm-U13">See it on the board map</a></figcaption></figure></div>
         <table class="pin-table">
           <tr><th>Badge pin</th><th>Header</th><th>Logic analyzer</th></tr>
           <tr><td class="sig">IO2</td><td>U13 pin 6</td><td>SCK</td></tr>
@@ -544,6 +561,7 @@
          The catch is in how this particular chip wants to be addressed - get it
          wrong and the dump comes back looking perfectly valid, and perfectly useless.</p>
       <h3>Tool</h3>
+      <ul class="tool-chips"><li class="tool-chip" style="--plate:#ffc247"><span class="shot"><img src="../assets/tools/ch341a.webp?v=5" alt="" width="550" height="478" loading="lazy" decoding="async"></span><span>CH341A + SOIC-8 clip<small>I2C mode, 3.3V</small></span></li></ul>
       <p>CH341A programmer in I2C mode + <code>i2c-tools</code>.</p>
       <h4>Approach</h4>
       <p>Power the kit off before clipping on. Confirm the chip answers at its address
@@ -552,7 +570,7 @@
          single-byte form most dump commands default to.</p>
 
       <details class="reveal conn"><summary>Connection</summary><div class="reveal-body">
-        <figure class="diagram pinshot"><img src="../assets/board/zoom/U2.webp" alt="Close-up of U2, the I2C EEPROM, with every pin numbered" loading="lazy" decoding="async" style="border-radius:3px;" width="760" height="547"><figcaption>U2 - pin&nbsp;1 is the red one. <a href="#bm-U2">See it on the board map</a></figcaption></figure>
+        <div class="hookup"><figure class="tool-plate" style="--plate:#ffc247"><div class="shot"><img src="../assets/tools/ch341a.webp?v=5" alt="CH341A programmer with SOIC-8 clip" width="550" height="478" loading="lazy" decoding="async"></div><figcaption>CH341A + clip<small>I2C mode, 3.3V</small></figcaption></figure><span class="hookup-wire" aria-hidden="true"></span><figure class="diagram pinshot"><img src="../assets/board/zoom/U2.webp?v=6" alt="Close-up of U2, the I2C EEPROM, with every pin numbered" loading="lazy" decoding="async" style="border-radius:3px;" width="760" height="547"><figcaption>U2 - pin&nbsp;1 is the red one. <a href="#bm-U2">See it on the board map</a></figcaption></figure></div>
         <table class="pin-table">
           <tr><th>CH341A</th><th>U2 (EEPROM)</th></tr>
           <tr><td>SDA</td><td class="sig">SDA</td></tr>
@@ -579,6 +597,7 @@
          SPI NOR flash (U5), not in the ESP32's own program memory. U5 shares its bus with
          the ESP32, so the two will fight over it unless you stop that happening.</p>
       <h3>Tool</h3>
+      <ul class="tool-chips"><li class="tool-chip" style="--plate:#ffc247"><span class="shot"><img src="../assets/tools/ch341a.webp?v=5" alt="" width="550" height="478" loading="lazy" decoding="async"></span><span>CH341A + SOIC-8 clip<small>SPI mode, 3.3V</small></span></li></ul>
       <p>CH341A programmer in SPI mode + <code>flashrom</code>.</p>
       <h4>Approach</h4>
       <p>Power the kit off and unplug USB entirely before clipping on. Check the
@@ -587,7 +606,7 @@
          banner.</p>
 
       <details class="reveal conn"><summary>Connection</summary><div class="reveal-body">
-        <figure class="diagram pinshot"><img src="../assets/board/zoom/U5.webp" alt="Close-up of U5, the SPI flash, with every pin numbered" loading="lazy" decoding="async" style="border-radius:3px;" width="760" height="545"><figcaption>U5 - pin&nbsp;1 is the red one. <a href="#bm-U5">See it on the board map</a></figcaption></figure>
+        <div class="hookup"><figure class="tool-plate" style="--plate:#ffc247"><div class="shot"><img src="../assets/tools/ch341a.webp?v=5" alt="CH341A programmer with SOIC-8 clip" width="550" height="478" loading="lazy" decoding="async"></div><figcaption>CH341A + clip<small>SPI mode, 3.3V</small></figcaption></figure><span class="hookup-wire" aria-hidden="true"></span><figure class="diagram pinshot"><img src="../assets/board/zoom/U5.webp?v=6" alt="Close-up of U5, the SPI flash, with every pin numbered" loading="lazy" decoding="async" style="border-radius:3px;" width="760" height="545"><figcaption>U5 - pin&nbsp;1 is the red one. <a href="#bm-U5">See it on the board map</a></figcaption></figure></div>
         <table class="pin-table">
           <tr><th>CH341A</th><th>U5 (flash)</th></tr>
           <tr><td>CS</td><td class="sig">CS</td></tr>
@@ -617,6 +636,7 @@
          own challenge engine. Its firmware holds the flag encrypted, not in the clear, so
          a plain dump won't hand it over directly.</p>
       <h3>Tool</h3>
+      <ul class="tool-chips"><li class="tool-chip" style="--plate:#15101f"><span class="shot"><img src="../assets/tools/st-link-v2.webp?v=5" alt="" width="497" height="398" loading="lazy" decoding="async"></span><span>SWD probe<small>ST-Link or J-Link</small></span></li></ul>
       <p>ST-Link or J-Link SWD probe + <code>openocd</code> + <code>arm-none-eabi-gdb</code>
          (or a disassembler like Ghidra). See the <a href="#bm-H3">H3 pinout</a>
          above for wiring.</p>
@@ -631,7 +651,7 @@
         SWDIO/SWCLK are swapped.</p>
 
       <details class="reveal conn"><summary>Connection</summary><div class="reveal-body">
-        <figure class="diagram pinshot"><img src="../assets/board/zoom/H3.webp" alt="Close-up of header H3 with every pin numbered" loading="lazy" decoding="async" style="border-radius:3px;" width="760" height="545"><figcaption>H3 - pin&nbsp;1 is the red one. <a href="#bm-H3">See it on the board map</a></figcaption></figure>
+        <div class="hookup"><figure class="tool-plate" style="--plate:#15101f"><div class="shot"><img src="../assets/tools/st-link-v2.webp?v=5" alt="ST-Link V2 SWD probe" width="497" height="398" loading="lazy" decoding="async"></div><figcaption>SWD probe<small>ST-Link or J-Link</small></figcaption></figure><span class="hookup-wire" aria-hidden="true"></span><figure class="diagram pinshot"><img src="../assets/board/zoom/H3.webp?v=6" alt="Close-up of header H3 with every pin numbered" loading="lazy" decoding="async" style="border-radius:3px;" width="760" height="545"><figcaption>H3 - pin&nbsp;1 is the red one. <a href="#bm-H3">See it on the board map</a></figcaption></figure></div>
         <p>H3 is the leftmost of the three 2x2 headers (H3, H2, H1). Full pinout below.</p>
         <table class="pin-table">
           <tr><th>H3 pin</th><th>Probe wire</th></tr>

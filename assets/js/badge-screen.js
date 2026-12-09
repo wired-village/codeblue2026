@@ -627,7 +627,7 @@
             textC('CONTACT ADDED', W / 2, 34, INK, 2); rect(82, 52, 156, 2, OK);
             rect(44, 72, 236, 104, ACC); rect(40, 68, 236, 104, INK); rect(42, 70, 232, 100, BG);
             rect(52, 80, 40, 40, SOFT); bmp(ICON.person, 56, 84, INK, 4);
-            text('NAME: ADA', 104, 86, INK, 2); text('VIA BLE', 104, 106, ACC, 1);
+            text('NAME: CYBERHAWK', 104, 86, INK, 2, 1); text('VIA BLE', 104, 106, ACC, 1);
             rect(52, 130, 212, 1, ACC);
             text('ORG: WIRED VILLAGE', 52, 142, INK, 2, 1);
             hint('OK DONE');
@@ -726,7 +726,7 @@
 
     /* ---------- 8. contacts + settings ---------- */
     function contacts() {
-      return list('CONTACTS', ['ADA', 'GRACE', 'HEDY'].map(function (n) {
+      return list('CONTACTS', ['CYBERHAWK', 'SPARTAN', 'HEDY'].map(function (n) {
         return { t: n, icon: ICON.person, r: 'WIRED VILLAGE' };
       }), { draw: function () { textC('3 CONTACTS', W / 2, 120, DIM, 1); hint('SWAP MORE WITH PEERDROP'); } });
     }
@@ -925,5 +925,5 @@
     };
   }
 
-  root.VanguardScreen = { mount: mount };
+  root.VanguardScreen = { mount: mount, tracks: TRACKS };
 }(window));

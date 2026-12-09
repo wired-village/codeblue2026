@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-label="RJ45 Ethernet jack on a small module board">
+<defs>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8fb"/><stop offset=".5" stop-color="#c3cad6"/><stop offset="1" stop-color="#8d96a6"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8ecf2"/><stop offset="1" stop-color="#aab2c0"/></linearGradient>
+<linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fae62"/><stop offset="1" stop-color="#167a40"/></linearGradient>
+</defs>
+<path d="M58 300 l300 -60 l120 60 l-300 72 z" fill="url(#pcb)" stroke="#0c5a2c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M178 372 v14 l300 -72 v-14 z" fill="#0f6a35"/><path d="M58 300 v14 l120 72 v-14 z" fill="#0c5a2c"/>
+<g fill="#e0a92e" stroke="#8a6410" stroke-width="1.5"><circle cx="92" cy="302" r="6"/><circle cx="112" cy="298" r="6"/><circle cx="132" cy="294" r="6"/><circle cx="152" cy="290" r="6"/><circle cx="172" cy="286" r="6"/><circle cx="192" cy="282" r="6"/></g>
+<path d="M150 118 l190 -40 l96 48 l-190 44 z" fill="url(#top)" stroke="#6f7788" stroke-width="3" stroke-linejoin="round"/>
+<path d="M436 126 v168 l-190 46 v-170 z" fill="#9aa3b3" stroke="#6f7788" stroke-width="3" stroke-linejoin="round"/>
+<path d="M150 118 l96 52 v170 l-96 -54 z" fill="url(#sh)" stroke="#6f7788" stroke-width="3" stroke-linejoin="round"/>
+<path d="M166 162 l64 35 v104 l-18 -10 v16 l-28 -16 v-16 l-18 -10 z" fill="#11131c" stroke="#3d4455" stroke-width="2.5" stroke-linejoin="round"/>
+<g stroke="#e0a92e" stroke-width="3.2" stroke-linecap="round"><path d="M176 176 v20 M184 180.500 v20 M192 185 v20 M200 189.500 v20 M208 194 v20 M216 198.500 v20 M224 203 v16"/></g>
+<path d="M160 140 l16 9 v10 l-16 -9 z" fill="#d4ff3a" stroke="#6b8a00" stroke-width="1.5"/><path d="M220 173 l16 9 v10 l-16 -9 z" fill="#ffc247" stroke="#a36b00" stroke-width="1.5"/>
+<path d="M270 190 l140 -34 M270 214 l140 -34" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/>
+</svg>

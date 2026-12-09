@@ -25,6 +25,8 @@
 .nf h1 .l:nth-child(2){color:var(--lime)}
 .nf .lead{margin-top:26px;color:var(--muted)}
 .nf-stage{position:relative}
+/* stacked: keep the stage as wide as the screen so the sticker sits on its corner, not on the buttons or the window edge */
+@media (max-width:860px){.nf-stage{max-width:460px;width:100%;margin-inline:auto}.nf-stage .sticker--round{top:auto !important;bottom:-12%;right:0 !important}}
 .nf-lcd{transform:rotate(2.5deg);max-width:460px;margin-inline:auto}
 .nf-lcd .lcd-body{min-height:200px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 .nf-lcd .big{display:block;font-size:64px;line-height:1;font-weight:700;margin-bottom:8px}

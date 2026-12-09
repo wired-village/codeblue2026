@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/svg/wired-village-mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/vanguard/vanguard.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/vanguard/vanguard.webp?v=2" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/village.css">
 <link rel="canonical" href="https://thewiredvillage.com/badges.html">
 <meta property="og:type" content="website">
@@ -65,6 +65,7 @@
 .pd{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .pd .lcd{font-size:11px;border-width:7px}
 .pd .lcd-body{min-height:96px;padding:9px 9px 10px}
+@media (max-width:480px){.pd .lcd-bar{font-size:9.5px;padding-inline:6px;gap:6px 8px;flex-wrap:wrap}} /* "Theirs" and "Receive" ran into each other */
 .pd-card{
   position:absolute;left:25%;top:50%;z-index:3;translate:-50% -50%;font-family:var(--silk);font-size:10px;line-height:1.2;
   background:var(--gold);color:var(--ink);border:2.5px solid var(--ink);border-radius:6px;padding:7px 9px;box-shadow:3px 3px 0 #0009;
@@ -104,6 +105,7 @@
 }
 
 /* music visualiser */
+#music [data-track][aria-pressed="true"]{background:var(--pink)}
 .viz{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;margin-top:10px}
 .viz i{aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.16;transition:opacity .08s}
 .viz i.on{opacity:1;box-shadow:0 0 10px 1px var(--c)}
@@ -119,7 +121,8 @@
 .hw{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
 @media (max-width:900px){.hw{grid-template-columns:minmax(0,1fr)}.hw-map{max-width:520px;margin-inline:auto;width:100%}}
 .hw-map{position:relative}
-.hw-map .outline{position:absolute;left:-6%;right:-6%;top:22%;aspect-ratio:717/552;background:var(--lime);opacity:.3;pointer-events:none;transform:rotate(5deg);-webkit-mask:url(assets/svg/vanguard-outline.svg) center/contain no-repeat;mask:url(assets/svg/vanguard-outline.svg) center/contain no-repeat}
+.hw-map .outline{position:absolute;left:0;right:0;top:0;aspect-ratio:1155/1144;background:var(--lime);pointer-events:none;transform:translate(12px,12px);-webkit-mask:url(assets/vanguard/vanguard.webp?v=2) center/contain no-repeat;mask:url(assets/vanguard/vanguard.webp?v=2) center/contain no-repeat}
+@media (max-width:700px){.hw-map .outline{transform:translate(7px,7px)}}
 .hw-photo{position:relative;aspect-ratio:1155/1144}
 .hw-photo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 30px #000a)}
 .hot{
@@ -210,15 +213,12 @@
       <span class="sticker sticker--tape" style="--rot:-5deg;--c:var(--lime);right:0;bottom:31%">drag me</span>
 
       <div class="badge-live">
-        <img src="assets/vanguard/vanguard.webp" alt="The Vanguard badge: a spaceship-shaped black circuit board with a colour screen, a joystick, five buttons and a coil antenna" width="1155" height="1144">
+        <img src="assets/vanguard/vanguard.webp?v=2" alt="The Vanguard badge: a spaceship-shaped black circuit board with a colour screen, a joystick, five buttons and a coil antenna" width="1155" height="1144">
         <canvas width="320" height="240" tabindex="0" aria-label="Vanguard badge screen. Arrow keys move, Enter selects, Escape goes back."></canvas>
         <div class="badge-leds" aria-hidden="true">
-          <i style="left:6%;top:72%;--c:#ff4d4d"></i><i style="left:6%;top:75.2%;--c:#ff4d4d"></i>
-          <i style="left:6%;top:77.8%;--c:#ff4d4d"></i><i style="left:6%;top:80.8%;--c:#ff4d4d"></i>
-          <i style="left:94.5%;top:73%;--c:#62ff7a"></i><i style="left:94.5%;top:75.6%;--c:#62ff7a"></i>
-          <i style="left:94.5%;top:78.3%;--c:#62ff7a"></i><i style="left:94.5%;top:80.8%;--c:#62ff7a"></i>
-          <i style="left:40.3%;top:78.3%"></i><i style="left:40.3%;top:80.3%"></i><i style="left:40.3%;top:82.3%"></i>
-          <i style="left:62.8%;top:78.3%"></i><i style="left:62.8%;top:80.3%"></i><i style="left:62.8%;top:82.3%"></i>
+          <i style="left:40.3%;top:78.3%;--c:#ff4d4d"></i><i style="left:40.3%;top:80.3%;--c:#ff4d4d"></i><i style="left:40.3%;top:82.3%;--c:#ff4d4d"></i><i style="left:40.3%;top:84.3%;--c:#ff4d4d"></i>
+          <i style="left:62.8%;top:78.3%;--c:#62ff7a"></i><i style="left:62.8%;top:80.3%;--c:#62ff7a"></i><i style="left:62.8%;top:82.3%;--c:#62ff7a"></i><i style="left:62.8%;top:84.3%;--c:#62ff7a"></i>
+          <i style="left:60.0%;top:50.2%"></i><i style="left:60.0%;top:47.8%"></i><i style="left:44.3%;top:50.2%"></i><i style="left:44.3%;top:47.8%"></i><i style="left:45.4%;top:30.2%"></i><i style="left:57.9%;top:30.2%"></i>
         </div>
         <button class="badge-btn" type="button" data-key="ok" style="left:12.5%;top:78%;width:9%" aria-label="Joystick: select"></button>
         <button class="badge-btn" type="button" data-key="start" style="left:87.5%;top:74%" aria-label="Start button"></button>
@@ -254,7 +254,7 @@
   <div class="wrap">
     <div class="board-head" data-rise>
       <span class="refdes">U2 What it does</span>
-      <h2>Everything here runs on the badge. Poke at it.</h2>
+      <h2>Everything here runs on the badge.<br> Poke at it.</h2>
       <p class="lead">These are small web copies of real firmware features, drawn in the badge's own screen colours.</p>
     </div>
 
@@ -352,14 +352,16 @@
       <article class="chip" id="music">
         <span class="pin1"></span><span class="silk">D1 Music player</span>
         <h3>Chiptunes with a light show</h3>
-        <p>The music player plays chiptunes on the piezo buzzer, and the badge's 14 LEDs follow the pitch.</p>
+        <p>The music player plays chiptunes on the piezo buzzer, and the badge's 14 LEDs follow the pitch. Pick a tune.</p>
         <div class="viz-wrap">
-          <span class="silk">4 red, 6 white, 4 green</span>
+          <span class="silk">4 red, 4 green, 6 white</span>
           <div class="viz" id="viz" aria-hidden="true"></div>
         </div>
         <div class="demo-row">
-          <button class="btn btn--sm" type="button" id="viz-go" aria-pressed="false">Play a scale</button>
-          <button class="btn btn--sm btn--paper" type="button" id="viz-snd" aria-pressed="false">Buzzer off</button>
+          <button class="btn btn--sm" type="button" data-track="0" aria-pressed="false">Solder Jam</button>
+          <button class="btn btn--sm" type="button" data-track="1" aria-pressed="false">Bus Idle</button>
+          <button class="btn btn--sm" type="button" data-track="2" aria-pressed="false">Flag Captured</button>
+          <button class="btn btn--sm btn--paper" type="button" id="viz-snd" aria-pressed="true">Buzzer on</button>
         </div>
       </article>
 
@@ -404,15 +406,17 @@
       <div class="hw-map" id="hw-map">
         <span class="outline" aria-hidden="true"></span>
         <div class="hw-photo">
-          <img loading="lazy" src="assets/vanguard/vanguard.webp" alt="Top view of the Vanguard badge with its coil antenna at the nose, the screen in the middle, the joystick on the left wing and the buttons on the right wing" width="1155" height="1144">
+          <img loading="lazy" src="assets/vanguard/vanguard.webp?v=2" alt="Top view of the Vanguard badge with its coil antenna at the nose, the screen in the middle, the joystick on the left wing and the buttons on the right wing" width="1155" height="1144">
           <button class="hot" type="button" tabindex="-1" aria-hidden="true" data-part="lora" style="left:44%;top:0;width:8.5%;height:21.5%"></button>
           <button class="hot" type="button" tabindex="-1" aria-hidden="true" data-part="screen" style="left:32.5%;top:51.5%;width:39%;height:25%"></button>
           <button class="hot" type="button" tabindex="-1" aria-hidden="true" data-part="joystick" style="left:7.8%;top:72.4%;width:11.5%;height:11.5%"></button>
           <button class="hot" type="button" tabindex="-1" aria-hidden="true" data-part="buttons" style="left:75.5%;top:68%;width:22.5%;height:17.5%"></button>
-          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:4.2%;top:70%;width:3.6%;height:13%"></button>
-          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:92.7%;top:71%;width:3.6%;height:12%"></button>
-          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:38.5%;top:77%;width:3.6%;height:7.5%"></button>
-          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:61%;top:77%;width:3.6%;height:7.5%"></button>
+          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:38.4%;top:76.8%;width:3.8%;height:9%"></button>
+          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:60.9%;top:76.8%;width:3.8%;height:9%"></button>
+          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:42.6%;top:46.3%;width:3.4%;height:5.6%"></button>
+          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:58.3%;top:46.3%;width:3.4%;height:5.6%"></button>
+          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:43.9%;top:28.8%;width:3%;height:3%"></button>
+          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:56.4%;top:28.8%;width:3%;height:3%"></button>
         </div>
         <span class="hw-tip" id="hw-tip" hidden></span>
       </div>
@@ -426,7 +430,7 @@
           <tr data-part="buttons"><th scope="row"><button class="part" type="button" aria-pressed="false" data-part="buttons" data-tip="START, BACK, PAUSE, OK, DISP">Buttons</button></th><td>START, BACK, PAUSE, OK and DISP</td></tr>
           <tr data-part="lora"><th scope="row"><button class="part" type="button" aria-pressed="false" data-part="lora" data-tip="Coil antenna, 433 MHz">LoRa</button></th><td>RA-01SC radio on 433 MHz with a coil antenna</td></tr>
           <tr><th scope="row"><span class="plain">Also on air</span></th><td>Bluetooth LE and WiFi</td></tr>
-          <tr data-part="leds"><th scope="row"><button class="part" type="button" aria-pressed="false" data-part="leds" data-tip="14 LEDs">LEDs</button></th><td>14 in all: 4 red, 4 green, 6 white</td></tr>
+          <tr data-part="leds"><th scope="row"><button class="part" type="button" aria-pressed="false" data-part="leds" data-tip="14 LEDs">LEDs</button></th><td>14 in all: 4 red and 4 green under the screen, 6 white above it and on the nose</td></tr>
           <tr><th scope="row"><span class="plain">Sound</span></th><td>Piezo buzzer</td></tr>
           <tr><th scope="row"><span class="plain">Power</span></th><td>LiPo battery with a low-battery warning, USB-C</td></tr>
         </tbody>
@@ -558,7 +562,7 @@
 </footer>
 <!-- FOOT:END -->
 
-<script src="assets/js/badge-screen.js"></script>
+<script src="assets/js/badge-screen.js?v=2"></script>
 <script src="assets/js/village.js"></script>
 <script>
 (function () {
@@ -721,26 +725,36 @@
     });
   })();
 
-  /* ---------- music: 14 LEDs follow the pitch ---------- */
+  /* ---------- music: pick a tune, the buzzer plays it and 14 LEDs follow the pitch ---------- */
   (function () {
-    var viz = id('viz'), go = id('viz-go');
-    if (!viz || !go) return;
+    var viz = id('viz'), btns = [].slice.call(document.querySelectorAll('#music [data-track]'));
+    if (!viz || !btns.length) return;
     var wantSound = soundToggle(id('viz-snd'), 'Buzzer on', 'Buzzer off');
-    var colours = ['#ff4d4d', '#ff4d4d', '#ff4d4d', '#ff4d4d', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#62ff7a', '#62ff7a', '#62ff7a', '#62ff7a'];
+    var colours = ['#ff4d4d', '#ff4d4d', '#ff4d4d', '#ff4d4d', '#62ff7a', '#62ff7a', '#62ff7a', '#62ff7a', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff'];
     var leds = colours.map(function (c) { var i = document.createElement('i'); i.style.setProperty('--c', c); viz.appendChild(i); return i; });
-    /* a plain scale run up and down, as semitones above A4; nobody's tune */
-    var notes = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 21, 19, 17, 16, 14, 12, 11, 9, 7, 5, 4, 2], at = 0, timer = 0;
-    function show(n) { leds.forEach(function (l, i) { l.classList.toggle('on', i < n); }); }
+    /* the same three loops the on-page badge plays (written for this site) */
+    var tracks = (window.VanguardScreen && window.VanguardScreen.tracks) || [];
+    var playing = -1, step = 0, timer = 0;
+    function show(n) { leds.forEach(function (l, i) { l.classList.toggle('on', n > 0 && Math.abs(i - n) <= 1); }); }
     function tick() {
-      var semi = notes[at]; at = (at + 1) % notes.length;
-      show(Math.max(1, Math.round((semi + 1) / 24 * 14)));
-      if (wantSound()) beep(440 * Math.pow(2, semi / 12), reduce ? 300 : 130);
+      var tr = tracks[playing], ms = 30000 / tr.bpm, n = tr.n[step++ % tr.n.length];
+      if (n) {
+        show(Math.max(1, Math.min(12, Math.round((n - 50) / 2))));
+        if (wantSound()) beep(440 * Math.pow(2, (n - 69) / 12), ms * 0.8);
+      } else show(0);
     }
-    function stop() { clearInterval(timer); timer = 0; show(0); go.setAttribute('aria-pressed', 'false'); go.textContent = 'Play a scale'; }
-    go.addEventListener('click', function () {
-      if (timer) return stop();
-      at = 0; tick(); timer = setInterval(tick, reduce ? 700 : 170);
-      go.setAttribute('aria-pressed', 'true'); go.textContent = 'Stop';
+    function stop() {
+      clearInterval(timer); timer = 0; playing = -1; show(0);
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = Number(b.dataset.track), same = playing === i;
+        stop();
+        if (same || !tracks[i]) return;
+        playing = i; step = 0; b.setAttribute('aria-pressed', 'true');
+        tick(); timer = setInterval(tick, 30000 / tracks[i].bpm);
+      });
     });
     document.addEventListener('visibilitychange', function () { if (document.hidden && timer) stop(); });
   })();

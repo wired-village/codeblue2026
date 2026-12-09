@@ -126,7 +126,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .board--paper{--bg:var(--paper);--fg:var(--ink);--hi:var(--mask);--soft:#15101f0d;--line:#15101f26;--muted:#15101fb8;--shadow:#15101f}
 .board--pink{--bg:var(--pink);--fg:var(--ink);--hi:var(--ink);--soft:#15101f14;--line:#15101f33;--muted:#15101fcc;--shadow:#15101f}
 .board--gold{--bg:var(--gold);--fg:var(--ink);--hi:var(--mask);--soft:#15101f14;--line:#15101f33;--muted:#15101fcc;--shadow:#15101f}
-.board--tight{padding:clamp(40px,5vw,72px) 0}
+.board--tight{padding:clamp(56px,5vw,72px) 0 clamp(40px,5vw,72px)} /* top keeps clear of the wire, which crosses each board 38px down */
 .board--first{padding-top:clamp(120px,13vw,170px);margin-top:-74px} /* slides under the sticky nav */
 
 /* faint copper-pour grid: only on dark boards */
@@ -187,8 +187,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .badge-live > img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 .badge-live canvas{
   position:absolute;left:35.8%;top:53.6%;width:29.1%;aspect-ratio:4/3;
-  image-rendering:pixelated;background:var(--lcd);border-radius:3px;cursor:pointer;
+  image-rendering:auto !important;background:var(--lcd);border-radius:3px;cursor:pointer;
 }
+/* the 320x240 screen is drawn at 1/2-1/3 size on the photo: smooth it there, keep hard pixels only when zoomed up */
 .badge-live canvas:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .badge-btn{position:absolute;width:6.5%;aspect-ratio:1;border-radius:50%;border:0;background:transparent;padding:0;transform:translate(-50%,-50%)}
 .badge-btn::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed var(--lime);opacity:0;transition:opacity .2s}
@@ -215,9 +216,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .sticker:hover{transform:rotate(calc(var(--rot,-8deg) * -1)) scale(1.06)}
 .sticker.is-drag{cursor:grabbing;transition:none;box-shadow:10px 12px 0 #0007;z-index:50}
-.sticker--round{border-radius:50%;width:104px;height:104px;display:grid;place-items:center;padding:8px}
+.sticker--round{border-radius:50%;width:var(--d,104px);height:var(--d,104px);display:grid;place-items:center;padding:8px}
 .sticker--tape{border-radius:4px}
-@media (max-width:700px){.sticker{font-size:11px;padding:7px 11px}.sticker--round{width:82px;height:82px}}
+@media (max-width:700px){.sticker{font-size:11px;padding:7px 11px}.sticker--round{width:calc(var(--d,104px) * .8);height:calc(var(--d,104px) * .8)}}
 
 /* ----------------------------------------------------------------- ticker */
 .ticker{overflow:hidden;background:var(--tbg,var(--lime));color:var(--tfg,var(--ink));border-block:3px solid var(--ink);position:relative;z-index:4}
@@ -245,7 +246,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .door-art{position:relative;height:230px;margin:-6px -6px 18px;display:grid;place-items:center}
 .door-art img{max-height:230px;max-width:100%;width:auto;object-fit:contain;filter:drop-shadow(0 14px 14px #0006);transition:transform .5s var(--spring)}
 .door:hover .door-art img{transform:scale(1.07) rotate(-3deg)}
-.door-go{position:absolute;right:18px;top:18px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--c);display:grid;place-items:center;transition:transform .3s var(--spring)}
+.door-go{position:absolute;z-index:2;right:18px;top:18px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--c);display:grid;place-items:center;transition:transform .3s var(--spring)}
 .door:hover .door-go{transform:rotate(-45deg) scale(1.1)}
 .door-go svg{width:22px;height:22px}
 
@@ -389,7 +390,7 @@ button.polaroid{border:0;text-align:left;display:block;width:100%}
 }
 .sponsor:hover{transform:translate(-3px,-3px) rotate(-.5deg)}
 .sponsor-logo{height:96px;display:grid;place-items:center start}
-.sponsor-logo img{max-height:100%;max-width:240px;width:auto;object-fit:contain}
+.sponsor-logo img{max-height:96px;max-width:240px;width:auto;object-fit:contain}
 .sponsor--dark{background:var(--ink);color:var(--paper)}
 .sponsor p{margin:0;font-size:16px;line-height:1.4}
 .sponsor .silk{position:absolute;right:18px;top:16px;opacity:.7}
@@ -410,7 +411,7 @@ button.polaroid{border:0;text-align:left;display:block;width:100%}
 /* a closing call: a giant line and a button */
 .shout{text-align:center;display:grid;justify-items:center;gap:26px}
 .shout h2{font-size:clamp(42px,8vw,120px);letter-spacing:-.05em;line-height:.86;max-width:12ch}
-.shout p{margin:0 auto;color:var(--muted)}
+.shout p{margin:0 auto;color:var(--muted);text-wrap:balance}
 
 /* ------------------------------------------------------------------- wire */
 /* the lime trace that follows you down the page (built by village.js) */
@@ -490,7 +491,7 @@ html.party .board--mask,html.party .board--ink{animation:party 3s linear infinit
 [data-badge-scope].is-zoom::before{content:"";position:fixed;inset:0;background:#0b0713e6;z-index:95}
 [data-badge-scope].is-zoom .badge-live{transform:none;filter:none;transition:none}
 [data-badge-scope].is-zoom .badge-live canvas{
-  position:fixed;left:50%;top:46%;width:min(92vw,560px,calc((100vh - 220px) * 4 / 3));transform:translate(-50%,-50%);z-index:96;
+  position:fixed;left:50%;top:46%;width:min(92vw,560px,calc((100vh - 220px) * 4 / 3));transform:translate(-50%,-50%);z-index:96;image-rendering:pixelated !important;
   border:14px solid var(--ink);border-radius:14px;box-shadow:0 0 0 3px var(--lime),0 30px 60px #000a;box-sizing:content-box;max-width:calc(100vw - 44px);
 }
 [data-badge-scope].is-zoom .pad-controls{position:fixed;left:0;right:0;bottom:16px;z-index:97;margin:0;padding:0 10px}
@@ -502,3 +503,36 @@ html.party .board--mask,html.party .board--ink{animation:party 3s linear infinit
 @media (max-width:600px){.wall{columns:2 140px;column-gap:12px}.wall .polaroid{margin-bottom:12px;padding:6px 6px 0}.wall .polaroid figcaption,.wall .polaroid .cap{font-size:9.5px}}
 
 @media (max-width:700px){.hero-stage .sticker--tape{display:none}}
+
+/* the two training kits orbit the live badge in the home hero */
+.hero-stage:has(.hero-kit){padding-top:14%}
+.hero-kit{position:absolute;z-index:4;width:44%;text-decoration:none;color:var(--paper);display:grid;justify-items:center;gap:2px;transition:transform .4s var(--spring)}
+.hero-kit img{filter:drop-shadow(0 16px 18px #0009);animation:float 7s ease-in-out infinite}
+.hero-kit .silk{background:var(--ink);border:2px solid var(--lime);border-radius:999px;padding:5px 10px 4px;line-height:1;white-space:nowrap}
+.hero-kit--a{left:-13%;top:-5%;transform:rotate(-10deg)}
+.hero-kit--b{right:-11%;top:-3%;transform:rotate(9deg)}
+.hero-kit--b img{animation-delay:-3.2s}
+.hero-kit:hover,.hero-kit:focus-visible{transform:rotate(0) scale(1.08)}
+.hero-stage:has(.hero-kit) .sticker--round{top:40% !important;right:-5% !important}
+.hero-stage:has(.hero-kit) .sticker:not(.sticker--round):not(.sticker--tape){top:52% !important}
+[data-badge-scope].is-zoom .hero-kit{visibility:hidden}
+@media (max-width:700px){.hero-stage:has(.hero-kit) .sticker--round{top:29% !important;right:-2% !important}.hero-stage:has(.hero-kit) .sticker:not(.sticker--round):not(.sticker--tape){top:35% !important;left:-2% !important}}
+@media (max-width:900px){.hero-kit{width:40%}.hero-kit--a{left:-2%}.hero-kit--b{right:-2%}}
+/* when the stage narrows the pink sticker reaches the LCD and the key row wraps under "drag me": lift both clear */
+@media (min-width:901px) and (max-width:1199px){.hero-stage:has(.hero-kit) .sticker:not(.sticker--round):not(.sticker--tape){top:33% !important}}
+@media (min-width:701px) and (max-width:1244px){.hero-stage:has(.hero-kit) .sticker--tape{bottom:150px !important}}
+
+/* a small message that pops up from the bottom (used by the CTF link check) */
+.toast{
+  position:fixed;left:50%;bottom:22px;z-index:300;width:min(92vw,460px);translate:-50% 0;
+  background:var(--ink);color:var(--paper);border:3px solid var(--lime);border-radius:var(--r);padding:18px 20px;
+  box-shadow:8px 8px 0 #000a;font-size:16.5px;line-height:1.4;
+  opacity:0;transform:translateY(24px) rotate(-1deg);transition:opacity .25s var(--ease),transform .35s var(--spring);pointer-events:none;
+}
+.toast.is-on{opacity:1;transform:none;pointer-events:auto}
+.toast b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em;line-height:1.1;margin-bottom:6px}
+.toast .silk{color:var(--lime);display:block;margin-bottom:8px}
+.toast-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.toast a{color:var(--lime);font-weight:700}
+.toast button{background:transparent;border:2px solid #ffffff59;border-radius:10px;padding:7px 12px;font-weight:700;font-size:14.5px;color:var(--paper)}
+.toast button:hover{border-color:var(--paper)}
