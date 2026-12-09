@@ -10,7 +10,7 @@
 <link rel="preload" href="../assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/village.css">
+<link rel="stylesheet" href="../assets/css/village.css?v=3">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="canonical" href="https://thewiredvillage.com/compatriot/automotive.html">
 <meta property="og:type" content="website">
@@ -80,7 +80,6 @@
   <nav class="toc">
     <div class="toc-label">On this page</div>
     <ol>
-      <li><a href="#tools">Tools</a></li>
       <li><a href="#install">Install the tools</a></li>
       <li><a href="#setup">Bus setup</a></li>
       <li><a href="#c1">1 · Floor It <small>easy</small></a></li>
@@ -94,23 +93,9 @@
 
   <div class="content">
 
-    <h2 id="tools">Tools</h2>
     <p>No probes or clips for this one. The kit's CAN bus reaches your computer over
-       plain Ethernet, so the hardware list is short.</p>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <div class="shot"><img src="../assets/tools/ethernet-cable.svg" alt="Ethernet patch cable" width="520" height="440"></div>
-        <div class="info"><div class="name">Ethernet cable</div><div class="desc">Any RJ45 patch cable. Runs from your computer straight to the kit's RJ1 jack.</div></div>
-      </div>
-      <div class="tool-card">
-        <div class="shot"><img src="../assets/tools/laptop.svg" alt="Laptop with a terminal open" width="520" height="440"></div>
-        <div class="info"><div class="name">Linux machine</div><div class="desc">A laptop or VM with a wired Ethernet port and a terminal. The installs below go on this.</div></div>
-      </div>
-      <div class="tool-card">
-        <div class="shot"><img src="../assets/tools/usb-ethernet.svg" alt="USB to Ethernet adapter" width="520" height="440"></div>
-        <div class="info"><div class="name">USB Ethernet adapter</div><div class="desc">Only if your laptop has no Ethernet port of its own. Any cheap one works.</div></div>
-      </div>
-    </div>
+       plain Ethernet: bring an RJ45 patch cable and a Linux laptop or VM with a wired
+       port (a USB Ethernet adapter works if yours has none).</p>
 
     <div class="arsenal-note"><b>Already on the Arsenal Labs kit?</b> All of this is
       preinstalled there. Skip straight to Bus setup below.</div>
@@ -152,9 +137,9 @@ sudo make install</pre>
        every SocketCAN tool on your machine sees the kit's live bus.</p>
 
     <div class="bridge">
-      <div class="bridge-node" style="--plate:#43208a"><div class="shot"><img src="../assets/tools/laptop.svg" alt="" width="520" height="440"></div><b>Your laptop</b><span>10.42.0.1/24 · vcan0</span></div>
+      <div class="bridge-node" style="--plate:#43208a"><b>Your laptop</b><span>10.42.0.1/24 · vcan0</span></div>
       <div class="bridge-link"><i>Ethernet</i></div>
-      <div class="bridge-node" style="--plate:#ffc247"><div class="shot"><img src="../assets/tools/rj45-jack.svg" alt="" width="520" height="440"></div><b>Kit · RJ1 (W5500)</b><span>10.42.0.10 : 20000</span></div>
+      <div class="bridge-node" style="--plate:#ffc247"><b>Kit · RJ1 (W5500)</b><span>10.42.0.10 : 20000</span></div>
       <div class="bridge-link bridge-link--bus"><i>internal bus</i></div>
       <div class="bridge-ends">
         <div class="bridge-end"><b>Dashboard IDs</b><span>0x244 0x316 0x188 0x19B</span></div>
@@ -403,6 +388,6 @@ sudo ip link set up vcan0</pre></li>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/matrix-bg.js" defer></script>
 <script src="../assets/js/unlock.js"></script>
-<script src="../assets/js/village.js"></script>
+<script src="../assets/js/village.js?v=3"></script>
 </body>
 </html>

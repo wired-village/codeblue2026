@@ -60,15 +60,16 @@
 
   /* ---------- stickers you can drag around ---------- */
   $$('.sticker').forEach(function (s) {
-    var sx, sy, ox = 0, oy = 0, on = false;
+    var sx, sy, on = false;
+    s._ox = 0; s._oy = 0;
     s.addEventListener('pointerdown', function (e) {
-      on = true; sx = e.clientX - ox; sy = e.clientY - oy;
+      on = true; sx = e.clientX - s._ox; sy = e.clientY - s._oy; s.classList.remove('is-fallen');
       s.setPointerCapture(e.pointerId); s.classList.add('is-drag');
     });
     s.addEventListener('pointermove', function (e) {
       if (!on) return;
-      ox = e.clientX - sx; oy = e.clientY - sy;
-      s.style.translate = ox + 'px ' + oy + 'px';
+      s._ox = e.clientX - sx; s._oy = e.clientY - sy;
+      s.style.translate = s._ox + 'px ' + s._oy + 'px';
     });
     function up() { on = false; s.classList.remove('is-drag'); }
     s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up);
@@ -328,6 +329,103 @@
     });
   })();
 
+  /* ---------- easter eggs ---------- */
+  function eggToast(msg) {
+    var t = doc.createElement('div');
+    t.className = 'egg-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    doc.body.appendChild(t);
+    setTimeout(function () { t.classList.add('is-out'); }, 2600);
+    setTimeout(function () { t.remove(); }, 3200);
+  }
+
+  /* hold S: the pointer becomes a soldering iron and every click leaves a blob */
+  (function solder() {
+    var on = false, blobs = [];
+    function typing(t) { return t && t.closest && t.closest('input,textarea,select,[contenteditable],.badge-live'); }
+    function set(v) { on = v; root.classList.toggle('solder', v); }
+    addEventListener('keydown', function (e) {
+      if (e.key !== 's' && e.key !== 'S') return;
+      if (e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
+      if (!on) set(true);
+    });
+    addEventListener('keyup', function (e) { if (e.key === 's' || e.key === 'S') set(false); });
+    addEventListener('blur', function () { set(false); });
+    addEventListener('click', function (e) {
+      if (!on) return;
+      e.preventDefault(); e.stopPropagation();
+      var b = doc.createElement('i'), d = 11 + Math.random() * 9;
+      b.className = 'solder-blob'; b.setAttribute('aria-hidden', 'true');
+      b.style.cssText = 'left:' + e.pageX + 'px;top:' + e.pageY + 'px;width:' + d + 'px;height:' + d * (.82 + Math.random() * .3) + 'px;rotate:' + Math.random() * 360 + 'deg';
+      doc.body.appendChild(b); blobs.push(b);
+      if (blobs.length > 240) blobs.shift().remove();
+    }, true);
+  })();
+
+  /* poke the same part ten times and the magic smoke gets out */
+  (function smoke() {
+    var last = null, n = 0, cool = 0;
+    addEventListener('click', function (e) {
+      if (root.classList.contains('solder') || !e.target.closest) return;
+      var part = e.target.closest('.bm-row:not(.is-interactive), .product-art, .hw-map');
+      if (!part) { last = null; n = 0; return; }
+      n = part === last ? n + 1 : 1; last = part;
+      if (n < 10 || Date.now() < cool) return;
+      n = 0; cool = Date.now() + 4000;
+      for (var i = 0; i < (reduce ? 1 : 9); i++) {
+        var p = doc.createElement('i');
+        p.className = 'smoke-puff'; p.setAttribute('aria-hidden', 'true');
+        p.style.cssText = 'left:' + e.pageX + 'px;top:' + e.pageY + 'px;--dx:' + (Math.random() * 90 - 45) + 'px;--dy:' + -(70 + Math.random() * 110) + 'px;--s:' + (1.6 + Math.random() * 2) + ';animation-delay:' + i * 70 + 'ms';
+        doc.body.appendChild(p);
+        setTimeout(function (el) { el.remove(); }, 2400 + i * 70, p);
+      }
+      eggToast('You let the magic smoke out. It does not go back in.');
+    });
+  })();
+
+  /* shake the phone: stickers drop to the bottom of the screen and pile up */
+  (function shake() {
+    var stickers = $$('.sticker');
+    if (!stickers.length || !('DeviceMotionEvent' in window)) return;
+    var px = null, py, pz, hits = 0, first = 0, cool = 0, fallen = false;
+    function drop() {
+      fallen = !fallen;
+      stickers.forEach(function (s, i) {
+        var r = s.getBoundingClientRect();
+        if (fallen) {
+          if (r.bottom < 0 || r.top > innerHeight) return;
+          var dx = Math.random() * 60 - 30;
+          dx = Math.max(6 - r.left, Math.min(innerWidth - 6 - r.right, dx));
+          s._ox += dx; s._oy += innerHeight - r.bottom - 8 - Math.random() * 16;
+          s.style.setProperty('--rot', (Math.random() * 50 - 25) + 'deg');
+        } else { s._ox = 0; s._oy = 0; s.style.removeProperty('--rot'); }
+        s.style.transitionDelay = reduce ? '0s' : i * 60 + 'ms';
+        s.classList.add('is-fallen');
+        s.style.translate = s._ox + 'px ' + s._oy + 'px';
+      });
+    }
+    function onMotion(e) {
+      var a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+      if (px != null) {
+        var d = Math.abs(a.x - px) + Math.abs(a.y - py) + Math.abs(a.z - pz), now = Date.now();
+        if (d > 24 && now > cool) {
+          if (now - first > 700) { first = now; hits = 0; }
+          if (++hits >= 3) { hits = 0; cool = now + 1500; drop(); }
+        }
+      }
+      px = a.x; py = a.y; pz = a.z;
+    }
+    if (typeof DeviceMotionEvent.requestPermission === 'function') {
+      /* iOS only hands out motion data after a tap: ask the first time a sticker is touched */
+      var asked = false;
+      stickers.forEach(function (s) {
+        s.addEventListener('pointerup', function () {
+          if (asked) return; asked = true;
+          DeviceMotionEvent.requestPermission().then(function (r) { if (r === 'granted') addEventListener('devicemotion', onMotion); }).catch(function () {});
+        });
+      });
+    } else addEventListener('devicemotion', onMotion);
+  })();
+
   /* ---------- party mode ---------- */
   var seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'], at = 0;
   addEventListener('keydown', function (e) {
@@ -337,5 +435,17 @@
   });
 
   /* a hello for people who read source */
-  if (window.console && console.log) console.log('%c~~~ WIRED VILLAGE ~~~\n%cYou opened the console. You will fit in. Come build with us: /join.html', 'color:#d4ff3a;background:#15101f;font:700 16px monospace;padding:6px 10px', 'font:13px monospace');
+  if (window.console && console.log) {
+    console.log('%c' + [
+      '        /\\                    /\\',
+      '       /  \\__________________/  \\',
+      '      /   .----------------.     \\',
+      '     |    |  WIRED VILLAGE |      |',
+      '     |    |   > hello_     |      |',
+      '     |    \'----------------\'      |',
+      '      \\   (+)            o o o   /',
+      '       \\________________________/'
+    ].join('\n'), 'color:#d4ff3a;background:#15101f;font:700 12px/1.25 monospace;padding:8px 0');
+    console.log('%cYou opened the console. You are one of us.%c\nCome build with us: ' + location.origin + '/join.html', 'font:700 14px monospace;color:#ff5fa8', 'font:13px monospace');
+  }
 })();

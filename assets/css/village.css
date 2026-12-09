@@ -536,3 +536,20 @@ html.party .board--mask,html.party .board--ink{animation:party 3s linear infinit
 .toast a{color:var(--lime);font-weight:700}
 .toast button{background:transparent;border:2px solid #ffffff59;border-radius:10px;padding:7px 12px;font-weight:700;font-size:14.5px;color:var(--paper)}
 .toast button:hover{border-color:var(--paper)}
+
+/* ---------- easter eggs ---------- */
+html.solder,html.solder *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M3 37l9-4-5-5z' fill='%23ffc247' stroke='%2315101f' stroke-width='1.5'/%3E%3Cpath d='M8 29l5 5 9-9-5-5z' fill='%23c9c9d6' stroke='%2315101f' stroke-width='1.5'/%3E%3Cpath d='M17 20l5 5 15-15a3.5 3.5 0 0 0-5-5z' fill='%23ff5fa8' stroke='%2315101f' stroke-width='1.5'/%3E%3C/svg%3E") 3 37,crosshair !important}
+.solder-blob{position:absolute;z-index:400;translate:-50% -50%;border-radius:50% 46% 52% 48%;pointer-events:none;
+  background:radial-gradient(circle at 32% 28%,#fff 0 9%,#e6e6f0 18%,#9a9aad 55%,#5d5d70 100%);
+  box-shadow:0 0 0 1.5px #15101f,2px 3px 0 #15101f66;animation:blob .28s var(--spring,ease-out) both}
+@keyframes blob{from{scale:.2;filter:brightness(2.2) sepia(1) saturate(5) hue-rotate(-20deg)}to{scale:1;filter:none}}
+.smoke-puff{position:absolute;z-index:400;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,#f3f1facc 0,#b9b4cc99 45%,#b9b4cc00 72%);animation:puff 2.2s ease-out both}
+@keyframes puff{0%{opacity:0;transform:scale(.4)}12%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(var(--s))}}
+.egg-toast{position:fixed;left:50%;bottom:26px;z-index:410;translate:-50% 0;max-width:min(92vw,420px);padding:12px 18px;
+  background:var(--ink);color:var(--paper);border:2.5px solid var(--lime);border-radius:14px;box-shadow:5px 5px 0 #0008;
+  font-weight:700;font-size:15.5px;line-height:1.35;text-align:center;animation:eggin .3s var(--spring,ease-out) both;transition:opacity .5s}
+.egg-toast.is-out{opacity:0}
+@keyframes eggin{from{opacity:0;transform:translateY(14px)}}
+.sticker.is-fallen{transition:translate .75s cubic-bezier(.3,1.55,.5,1),transform .5s;z-index:60}
+@media (prefers-reduced-motion:reduce){.solder-blob,.egg-toast{animation:none}.smoke-puff{animation-duration:1.2s}.sticker.is-fallen{transition:none}}

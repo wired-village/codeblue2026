@@ -10,7 +10,7 @@
 <link rel="preload" href="../assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/village.css">
+<link rel="stylesheet" href="../assets/css/village.css?v=3">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="canonical" href="https://thewiredvillage.com/compatriot/wireless.html">
 <meta property="og:type" content="website">
@@ -74,7 +74,7 @@
   <nav class="toc">
     <div class="toc-label">On this page</div>
     <ol>
-      <li><a href="#tools">Tools</a></li>
+      <li><a href="#setup">Before you start</a></li>
       <li><a href="#c1">1 · PIN Crack <small>easy</small></a></li>
       <li><a href="#c2">2 · Honeypot <small>easy</small></a></li>
       <li><a href="#c3">3 · Double Decode <small>med</small></a></li>
@@ -85,21 +85,12 @@
 
   <div class="content">
 
-    <h2 id="tools">Tools</h2>
-    <div class="tools-grid">
-      <div class="tool-card">
-        <div class="shot"><img src="../assets/tools/phone-ble.svg" alt="Phone running a BLE scanner app" width="520" height="440"></div>
-        <div class="info"><div class="name">nRF Connect for Mobile</div><div class="desc"><span class="for">Every BLE challenge</span><br>Nordic Semiconductor, free, iOS/Android. Install it from the App Store or Play Store, open it once, and grant it Bluetooth permission.</div></div>
-      </div>
-      <div class="tool-card">
-        <div class="shot"><img src="../assets/tools/laptop.svg" alt="Laptop with a terminal open" width="520" height="440"></div>
-        <div class="info"><div class="name">Anything with a browser</div><div class="desc"><span class="for">Honeypot challenge</span><br>Any phone or laptop that can join an open WiFi network. Nothing to install.</div></div>
-      </div>
-      <div class="tool-card">
-        <div class="shot"><img src="../assets/tools/wifi-adapter.svg" alt="USB WiFi adapter with an antenna" width="520" height="440"></div>
-        <div class="info"><div class="name">Monitor-mode USB WiFi adapter</div><div class="desc"><span class="for">Last challenge only</span><br>Plus Wireshark and aircrack-ng. Most laptop WiFi chips can't do monitor mode, you'll likely need a separate USB adapter. Confirm your adapter's chipset supports it beforehand.</div></div>
-      </div>
-    </div>
+    <h2 id="setup">Before you start</h2>
+    <ul>
+      <li><b>Every BLE challenge:</b> nRF Connect for Mobile (Nordic Semiconductor, free, iOS/Android). Install it, open it once, and grant it Bluetooth permission.</li>
+      <li><b>Honeypot:</b> any phone or laptop that can join an open WiFi network. Nothing to install.</li>
+      <li><b>Last challenge only:</b> a monitor-mode USB WiFi adapter, plus Wireshark and aircrack-ng. Most laptop WiFi chips can't do monitor mode, so confirm your adapter's chipset supports it beforehand.</li>
+    </ul>
     <p>On a Linux machine, in a terminal, install Wireshark and the aircrack-ng suite
        (<code>airmon-ng</code> lives in aircrack-ng):</p>
     <pre>sudo apt install wireshark aircrack-ng</pre>
@@ -112,7 +103,6 @@
       <p>The simplest possible BLE attack: a short numeric PIN gate on a writable
          characteristic, with no rate limiting at all.</p>
       <h3>Tool</h3>
-      <ul class="tool-chips"><li class="tool-chip" style="--plate:#ff5fa8"><span class="shot"><img src="../assets/tools/phone-ble.svg" alt="" width="520" height="440" loading="lazy" decoding="async"></span><span>nRF Connect<small>on your phone</small></span></li></ul>
       <p>nRF Connect for Mobile.</p>
       <h4>Approach</h4>
       <p>Scan, connect, and expand the one advertised service. Subscribe to notifications
@@ -148,7 +138,6 @@
       <p>A short web-recon chain. One misconfiguration is enough to start it; each thing
          you find leads to the next.</p>
       <h3>Tool</h3>
-      <ul class="tool-chips"><li class="tool-chip" style="--plate:#43208a"><span class="shot"><img src="../assets/tools/laptop.svg" alt="" width="520" height="440" loading="lazy" decoding="async"></span><span>Any browser<small>phone or laptop</small></span></li></ul>
       <p>Any browser.</p>
       <h4>Approach</h4>
       <p>Join the kit's open access point. Check what the site tells crawlers
@@ -186,7 +175,6 @@ curl -X POST http://192.168.4.1/maintenance/diagnostic -H 'Cookie: sid=&lt;paste
       <p>A two-stage BLE puzzle. One characteristic hands you an encoded clue. Decoding it
          tells you what to do next, not what to send, which are two different things.</p>
       <h3>Tool</h3>
-      <ul class="tool-chips"><li class="tool-chip" style="--plate:#ff5fa8"><span class="shot"><img src="../assets/tools/phone-ble.svg" alt="" width="520" height="440" loading="lazy" decoding="async"></span><span>nRF Connect<small>on your phone</small></span></li></ul>
       <p>nRF Connect for Mobile, plus a hex-decode tool (CyberChef works well).</p>
       <h4>Approach</h4>
       <p>Read the service's characteristics in UUID order. The lowest is read-only, and
@@ -223,7 +211,6 @@ curl -X POST http://192.168.4.1/maintenance/diagnostic -H 'Cookie: sid=&lt;paste
          authentication write are both needed before anything happens; neither on its own
          is enough, and the order between them does not matter.</p>
       <h3>Tool</h3>
-      <ul class="tool-chips"><li class="tool-chip" style="--plate:#ff5fa8"><span class="shot"><img src="../assets/tools/phone-ble.svg" alt="" width="520" height="440" loading="lazy" decoding="async"></span><span>nRF Connect<small>on your phone</small></span></li></ul>
       <p>nRF Connect for Mobile, plus a base64 decoder.</p>
       <h4>Approach</h4>
       <p>Read the clue characteristic, its value is base64, not plain text. Decode it to
@@ -248,7 +235,6 @@ curl -X POST http://192.168.4.1/maintenance/diagnostic -H 'Cookie: sid=&lt;paste
       <p>802.11 monitor-mode packet capture. The flag is split across two beacon frames
          sent apart in time, so one short capture will only ever give you half of it.</p>
       <h3>Tool</h3>
-      <ul class="tool-chips"><li class="tool-chip" style="--plate:#ffc247"><span class="shot"><img src="../assets/tools/wifi-adapter.svg" alt="" width="520" height="440" loading="lazy" decoding="async"></span><span>USB WiFi adapter<small>monitor mode</small></span></li><li class="tool-chip" style="--plate:#43208a"><span class="shot"><img src="../assets/tools/laptop.svg" alt="" width="520" height="440" loading="lazy" decoding="async"></span><span>Wireshark<small>on Linux</small></span></li></ul>
       <p>A monitor-mode-capable USB WiFi adapter + Wireshark.</p>
       <h4>Approach</h4>
       <p>Put your adapter into monitor mode on the kit's broadcast channel, start a
@@ -322,6 +308,6 @@ curl -X POST http://192.168.4.1/maintenance/diagnostic -H 'Cookie: sid=&lt;paste
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/matrix-bg.js" defer></script>
 <script src="../assets/js/unlock.js"></script>
-<script src="../assets/js/village.js"></script>
+<script src="../assets/js/village.js?v=3"></script>
 </body>
 </html>
