@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('wv-mask');if(m&&m!=='purple')document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
+<title>Vanguard badge - Wired Village</title>
+<meta name="description" content="Vanguard is the Wired Village badge: a spaceship-shaped board with a colour screen, a LoRa radio, five games, badge-to-badge chat with Morse, contact swapping and a CTF built in. You wear it at the event and keep it.">
+<link rel="icon" href="assets/svg/wired-village-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/vanguard/vanguard.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/village.css">
+<link rel="canonical" href="https://thewiredvillage.com/badges.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wired Village">
+<meta property="og:title" content="Vanguard badge - Wired Village">
+<meta property="og:description" content="Wear it. Play it. Hack it. The Wired Village badge has five games, a LoRa radio, Morse chat and a CTF built in, and it goes home with you.">
+<meta property="og:url" content="https://thewiredvillage.com/badges.html">
+<meta property="og:image" content="https://thewiredvillage.com/assets/events/event-22.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15101f">
+<style>
+/* ---- badges page only ---- */
+.hero h1 .l:nth-child(3){color:var(--pink)}
+
+/* the bench: feature chips with a working demo inside each */
+.bench{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+@media (max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}}
+.bench .chip:hover{transform:none}
+.bench .chip{display:grid;gap:14px;align-content:start}
+.bench .chip .silk,.bench .chip h3{margin-bottom:0}
+.bench .lcd{box-shadow:0 0 0 2px #ffffff26}
+.bench .lcd-body{min-height:112px}
+.demo-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{
+  font-family:var(--mono);font-size:16px;background:var(--paper);color:var(--ink);border:2.5px solid var(--paper);border-radius:11px;
+  padding:9px 12px;min-height:44px;width:11.5em;max-width:100%;text-transform:uppercase;
+}
+.field:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bench .btn--sm{min-height:44px;border-color:var(--paper);box-shadow:3px 3px 0 #ffffff40}
+.bench .btn--sm[aria-pressed="true"]{background:var(--gold)}
+.bench .btn--sm:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.bench .chip .demo-say{font-family:var(--silk);font-size:11px;line-height:1.4;color:#ffffffa6;margin:0;min-height:1.4em}
+
+/* games menu */
+.menu li{display:flex;justify-content:space-between;gap:10px}
+.menu li small{font-size:10px;opacity:.8}
+
+/* morse */
+.morse-out{display:flex;flex-wrap:wrap;gap:8px 12px;min-height:44px;align-content:flex-start}
+.mc{display:inline-flex;flex-direction:column;gap:5px;align-items:flex-start}
+.mc b{font-weight:400;line-height:1}
+.mc-sym{display:flex;gap:3px;height:7px}
+.mc-sym i{display:block;height:7px;width:7px;background:var(--lcd-mid);opacity:.45}
+.mc-sym i.dah{width:19px}
+.mc-sym i.on{background:var(--lcd-ink);opacity:1}
+.mc-sym i.done{opacity:1}
+.mc.gap{width:10px}
+.lamp-row{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:11px}
+.lamp{width:16px;height:16px;border-radius:50%;border:2px solid var(--lcd-ink);background:transparent}
+.lamp.on{background:var(--lcd-ink);box-shadow:0 0 0 3px var(--lcd),0 0 0 5px var(--lcd-ink)}
+
+/* peerdrop */
+.pd{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pd .lcd{font-size:11px;border-width:7px}
+.pd .lcd-body{min-height:96px;padding:9px 9px 10px}
+.pd-card{
+  position:absolute;left:25%;top:50%;z-index:3;translate:-50% -50%;font-family:var(--silk);font-size:10px;line-height:1.2;
+  background:var(--gold);color:var(--ink);border:2.5px solid var(--ink);border-radius:6px;padding:7px 9px;box-shadow:3px 3px 0 #0009;
+  opacity:0;pointer-events:none;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis;
+}
+.pd-card.ab{animation:pd-ab .75s var(--ease) both}
+.pd-card.ba{animation:pd-ba .75s var(--ease) both}
+@keyframes pd-ab{0%{left:25%;opacity:0;rotate:-8deg}15%{opacity:1}85%{opacity:1}100%{left:75%;opacity:0;rotate:6deg}}
+@keyframes pd-ba{0%{left:75%;opacity:0;rotate:8deg}15%{opacity:1}85%{opacity:1}100%{left:25%;opacity:0;rotate:-6deg}}
+.pd-list li{padding:1px 0}
+.pd-list li.new{background:var(--lcd-ink);color:var(--lcd);padding:1px 5px}
+
+/* badge attack glitch */
+.atk .lcd-body{position:relative}
+.atk-hit{display:none;position:absolute;inset:0;background:var(--lcd-ink);color:var(--lcd);place-items:center;text-align:center;font-size:15px;padding:8px}
+.atk.is-blocked .atk-hit,.atk.is-glitch .atk-hit{display:grid}
+.atk.is-glitch .lcd-body > *{animation:glitch .9s steps(1) both}
+.atk.is-glitch .atk-hit{animation:glitch-hit .9s steps(1) both}
+.atk.is-glitch{animation:glitch-shake .9s steps(1) both}
+@keyframes glitch{
+  0%{transform:translate(0)}
+  10%{transform:translate(-9px,2px) skewX(-14deg);clip-path:inset(8% 0 52% 0)}
+  22%{transform:translate(12px,-3px);clip-path:inset(46% 0 12% 0)}
+  34%{transform:translate(-5px,0) skewX(10deg);clip-path:inset(0 0 70% 0)}
+  46%{transform:translate(7px,4px);clip-path:inset(62% 0 0 0)}
+  58%{transform:translate(-12px,-2px);clip-path:inset(22% 0 34% 0)}
+  70%{transform:translate(4px,0);clip-path:none}
+  100%{transform:none;clip-path:none}
+}
+@keyframes glitch-hit{
+  0%,9%{opacity:0}10%,21%{opacity:1;clip-path:inset(0 0 60% 0)}22%,33%{opacity:0}
+  34%,57%{opacity:1;clip-path:inset(40% 0 0 0)}58%,69%{opacity:1;clip-path:none}70%,100%{opacity:0}
+}
+@keyframes glitch-shake{0%,100%{transform:none}10%{transform:translate(3px,-2px)}34%{transform:translate(-4px,1px)}58%{transform:translate(2px,2px)}}
+@media (prefers-reduced-motion:reduce){
+  .atk.is-glitch,.atk.is-glitch .lcd-body > *,.atk.is-glitch .atk-hit{animation:none}
+}
+
+/* music visualiser */
+.viz{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;margin-top:10px}
+.viz i{aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.16;transition:opacity .08s}
+.viz i.on{opacity:1;box-shadow:0 0 10px 1px var(--c)}
+.viz-wrap{background:var(--ink-lift);border-radius:10px;padding:12px 14px}
+.viz-wrap .silk{color:#ffffff99 !important;margin:0 !important}
+
+/* CTF levels */
+.levels li{display:flex;justify-content:space-between;gap:10px}
+
+.also{margin-top:clamp(36px,5vw,56px)}
+
+/* hardware map */
+.hw{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media (max-width:900px){.hw{grid-template-columns:minmax(0,1fr)}.hw-map{max-width:520px;margin-inline:auto;width:100%}}
+.hw-map{position:relative}
+.hw-map .outline{position:absolute;left:-6%;right:-6%;top:22%;aspect-ratio:717/552;background:var(--lime);opacity:.3;pointer-events:none;transform:rotate(5deg);-webkit-mask:url(assets/svg/vanguard-outline.svg) center/contain no-repeat;mask:url(assets/svg/vanguard-outline.svg) center/contain no-repeat}
+.hw-photo{position:relative;aspect-ratio:1155/1144}
+.hw-photo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 30px #000a)}
+.hot{
+  position:absolute;border:2.5px dashed #d4ff3a80;border-radius:12px;background:transparent;padding:0;cursor:pointer;
+  transition:background .15s,border-color .15s,box-shadow .15s,opacity .15s;
+}
+.hot--pill{border-radius:999px;z-index:2}
+.hot:hover,.hot.is-on{border-style:solid;border-color:var(--lime);background:#d4ff3a38;box-shadow:0 0 0 4px #d4ff3a40,0 0 26px #d4ff3a99}
+.hw-map.has-on .hot:not(.is-on){opacity:.25}
+.hw-tip{
+  position:absolute;left:50%;bottom:-6px;translate:-50% 0;font-family:var(--silk);font-size:12px;background:var(--lime);color:var(--ink);
+  border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px 5px;box-shadow:4px 4px 0 #000a;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+.spec--map th{width:36%}
+.part{
+  font-family:var(--silk);font-size:12px;background:transparent;border:2px solid var(--line);border-radius:8px;color:var(--fg);
+  padding:7px 9px 6px;min-height:36px;text-align:left;display:inline-flex;align-items:center;gap:8px;line-height:1.1;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.part::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
+.part:hover,.part[aria-pressed="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.part:hover::before,.part[aria-pressed="true"]::before{background:var(--ink)}
+.spec--map tr.is-on td{color:var(--lime)}
+.spec--map th span.plain{display:inline-block;padding:9px 0}
+
+/* missions */
+.missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+@media (max-width:980px){.missions{grid-template-columns:minmax(0,1fr)}}
+.mission{
+  background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:var(--r-lg);padding:24px 22px 26px;
+  box-shadow:8px 8px 0 var(--shadow);display:grid;gap:14px;align-content:start;transform:rotate(var(--tilt,0deg));
+  --fg:var(--ink);--line:#15101f26;--muted:#15101fb8;--soft:#15101f0d;
+}
+.mission:nth-child(1){--tilt:-.7deg}.mission:nth-child(2){--tilt:.5deg}.mission:nth-child(3){--tilt:-.4deg}
+.mission h3{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.04em}
+.mission p{margin:0;font-size:16.5px;line-height:1.45}
+.mission .tags{margin:0}
+.mission .pinlist li{grid-template-columns:44px 1fr auto;padding:9px 12px 9px 0;font-size:16px}
+.mission .actions{margin-top:6px}
+.mission .silk.kicker{color:var(--mask)}
+.board--gold .note{margin-top:clamp(28px,4vw,44px);color:var(--ink);border-color:#15101f66}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- NAV:START -->
+<header class="nav">
+  <div class="nav-bar">
+    <a class="nav-logo" href="index.html" aria-label="Wired Village home"><span class="wordmark"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="badges.html" aria-current="page">Badges</a>
+      <a href="kits.html">Training kits</a>
+      <a href="events.html">Events</a>
+      <a href="about.html">About</a>
+      <a href="join.html">Join us</a>
+      <a class="nav-cta" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF</a>
+    </nav>
+  </div>
+</header>
+<!-- NAV:END -->
+
+<main id="main">
+
+<section class="board board--mask board--first" id="top">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <span class="refdes" style="margin-bottom:22px">U1 Vanguard, the badge</span>
+      <h1>
+        <span class="l" style="--i:0">Wear it.</span>
+        <span class="l" style="--i:1">Play it.</span>
+        <span class="l" style="--i:2">Hack it.</span>
+      </h1>
+      <p class="lead">Vanguard is the badge you wear at a Wired Village table. It has a colour screen, a
+        radio that talks to the other badges in the room, five games and a CTF built in. When the
+        event ends, it goes home with you.</p>
+      <div class="actions">
+        <a class="btn" href="#does">See what it does</a>
+        <a class="btn btn--ghost" href="#board">Look at the board</a>
+      </div>
+    </div>
+
+    <div class="hero-stage" data-badge-scope>
+      <span class="sticker sticker--round" style="--rot:12deg;--c:var(--gold);right:-2%;top:2%">go on,<br>press it</span>
+      <span class="sticker" style="--rot:-9deg;--c:var(--pink);left:-4%;top:22%">this screen is live</span>
+      <span class="sticker sticker--tape" style="--rot:6deg;--c:var(--paper);left:0;bottom:27%">433 MHz inside</span>
+      <span class="sticker sticker--tape" style="--rot:-5deg;--c:var(--lime);right:0;bottom:31%">drag me</span>
+
+      <div class="badge-live">
+        <img src="assets/vanguard/vanguard.webp" alt="The Vanguard badge: a spaceship-shaped black circuit board with a colour screen, a joystick, five buttons and a coil antenna" width="1155" height="1144">
+        <canvas width="320" height="240" tabindex="0" aria-label="Vanguard badge screen. Arrow keys move, Enter selects, Escape goes back."></canvas>
+        <div class="badge-leds" aria-hidden="true">
+          <i style="left:6%;top:72%;--c:#ff4d4d"></i><i style="left:6%;top:75.2%;--c:#ff4d4d"></i>
+          <i style="left:6%;top:77.8%;--c:#ff4d4d"></i><i style="left:6%;top:80.8%;--c:#ff4d4d"></i>
+          <i style="left:94.5%;top:73%;--c:#62ff7a"></i><i style="left:94.5%;top:75.6%;--c:#62ff7a"></i>
+          <i style="left:94.5%;top:78.3%;--c:#62ff7a"></i><i style="left:94.5%;top:80.8%;--c:#62ff7a"></i>
+          <i style="left:40.3%;top:78.3%"></i><i style="left:40.3%;top:80.3%"></i><i style="left:40.3%;top:82.3%"></i>
+          <i style="left:62.8%;top:78.3%"></i><i style="left:62.8%;top:80.3%"></i><i style="left:62.8%;top:82.3%"></i>
+        </div>
+        <button class="badge-btn" type="button" data-key="ok" style="left:12.5%;top:78%;width:9%" aria-label="Joystick: select"></button>
+        <button class="badge-btn" type="button" data-key="start" style="left:87.5%;top:74%" aria-label="Start button"></button>
+        <button class="badge-btn" type="button" data-key="back" style="left:81.5%;top:77.8%" aria-label="Back button"></button>
+        <button class="badge-btn" type="button" data-key="pause" style="left:93%;top:78%" aria-label="Pause button"></button>
+        <button class="badge-btn" type="button" data-key="ok" style="left:87.5%;top:82.3%" aria-label="OK button"></button>
+      </div>
+
+      <div class="pad-controls">
+        <button class="key" type="button" data-key="left" aria-label="Left">&#9664;</button>
+        <button class="key" type="button" data-key="up" aria-label="Up">&#9650;</button>
+        <button class="key" type="button" data-key="down" aria-label="Down">&#9660;</button>
+        <button class="key" type="button" data-key="right" aria-label="Right">&#9654;</button>
+        <button class="key" type="button" data-key="ok">OK</button>
+        <button class="key" type="button" data-key="back">Back</button>
+        <button class="key" type="button" data-sound aria-pressed="false">Sound off</button>
+        <button class="key" type="button" data-zoom aria-pressed="false">Zoom</button>
+      </div>
+      <p class="hint" style="text-align:center;margin:12px auto 0">Arrow keys work too. Try Games, then Snake.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ticker ticker--tilt" style="--tbg:var(--pink)" aria-label="What runs on the badge">
+  <div class="ticker-track">
+    <span>Tetris</span><span>Snake</span><span>Space Shooter</span><span>2048</span><span>Ship Battle</span>
+    <span>Radio Chat</span><span>Morse mode</span><span>PeerDrop</span><span>Badge Attack</span>
+    <span>Music player</span><span>Operation VAJRA</span>
+  </div>
+</div>
+
+<section class="board board--paper" id="does">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">U2 What it does</span>
+      <h2>Everything here runs on the badge. Poke at it.</h2>
+      <p class="lead">These are small web copies of real firmware features, drawn in the badge's own screen colours.</p>
+    </div>
+
+    <div class="chips bench">
+
+      <article class="chip">
+        <span class="pin1"></span><span class="silk">U3 Games</span>
+        <h3>Five games in your pocket</h3>
+        <p>Tetris, Snake, Space Shooter, 2048 and Ship Battle. Ship Battle is played badge to badge over LoRa, so your opponent is someone in the room.</p>
+        <div class="lcd" aria-hidden="true">
+          <div class="lcd-bar"><span>Games</span><span>1/5</span></div>
+          <div class="lcd-body">
+            <ul class="menu" id="games-menu">
+              <li class="sel"><span>Tetris</span></li>
+              <li><span>Snake</span></li>
+              <li><span>Space Shooter</span></li>
+              <li><span>2048</span></li>
+              <li><span>Ship Battle</span><small>LoRa, 2 badges</small></li>
+            </ul>
+          </div>
+        </div>
+        <p><a href="#top">Play them on the live badge at the top</a></p>
+      </article>
+
+      <article class="chip" id="morse">
+        <span class="pin1"></span><span class="silk">ANT1 Radio Chat</span>
+        <h3>Chat over LoRa, in Morse if you like</h3>
+        <p>Radio Chat is a messenger between badges. It has a real Morse mode. Type a word and key it out.</p>
+        <div class="lcd">
+          <div class="lcd-bar"><span>Radio Chat</span><span>CW</span></div>
+          <div class="lcd-body">
+            <div class="morse-out" id="morse-out" aria-hidden="true"></div>
+            <div class="lamp-row" aria-hidden="true"><span class="lamp" id="morse-lamp"></span><span>key</span></div>
+          </div>
+        </div>
+        <div class="demo-row">
+          <label class="sr-only" for="morse-in">Word to send in Morse</label>
+          <input class="field" id="morse-in" type="text" value="HELLO" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn btn--sm" type="button" id="morse-go">Key it</button>
+          <button class="btn btn--sm btn--paper" type="button" id="morse-snd" aria-pressed="false">Beeps off</button>
+        </div>
+        <p class="demo-say" id="morse-say" role="status"></p>
+      </article>
+
+      <article class="chip" id="peerdrop">
+        <span class="pin1"></span><span class="silk">J2 PeerDrop</span>
+        <h3>Swap contact cards</h3>
+        <p>One badge picks Send, the other picks Receive, and the card crosses over Bluetooth LE. The badge stores up to 32 contacts.</p>
+        <div class="pd">
+          <div class="lcd">
+            <div class="lcd-bar"><span>Yours</span><span id="pd-a-mode">Send</span></div>
+            <div class="lcd-body">
+              <div>Contacts <span id="pd-a-n">0</span>/32</div>
+              <ul class="pd-list" id="pd-a-list"></ul>
+            </div>
+          </div>
+          <div class="lcd">
+            <div class="lcd-bar"><span>Theirs</span><span id="pd-b-mode">Receive</span></div>
+            <div class="lcd-body">
+              <div>Contacts <span id="pd-b-n">0</span>/32</div>
+              <ul class="pd-list" id="pd-b-list"></ul>
+            </div>
+          </div>
+          <span class="pd-card" id="pd-card" aria-hidden="true"></span>
+        </div>
+        <div class="demo-row">
+          <label class="sr-only" for="pd-name">Name on your card</label>
+          <input class="field" id="pd-name" type="text" value="YOU" maxlength="10" autocomplete="off" spellcheck="false">
+          <button class="btn btn--sm" type="button" id="pd-go">Send your card</button>
+        </div>
+        <p class="demo-say" id="pd-say" role="status"></p>
+      </article>
+
+      <article class="chip" id="attack">
+        <span class="pin1"></span><span class="silk">SW2 Badge Attack</span>
+        <h3>Glitch the badge next to you</h3>
+        <p>An optional minigame inside Radio Chat and Ship Battle. Attack a nearby badge and its screen is taken over by a brief glitch. Land one attack and you earn a defence toggle in Settings.</p>
+        <div class="lcd atk" id="atk">
+          <div class="lcd-bar"><span>Radio Chat</span><span id="atk-def">DEF off</span></div>
+          <div class="lcd-body">
+            <div>&gt; anyone near table 2?</div>
+            <div>&lt; here, on level 2</div>
+            <div>&gt; ship battle after?</div>
+            <div>&lt; you are on<span class="blink">_</span></div>
+            <div class="atk-hit" id="atk-hit">BADGE ATTACK</div>
+          </div>
+        </div>
+        <div class="demo-row">
+          <button class="btn btn--sm btn--pink" type="button" id="atk-go">Attack</button>
+          <button class="btn btn--sm btn--paper" type="button" id="atk-shield" aria-pressed="false" disabled>Defence off</button>
+        </div>
+        <p class="demo-say" id="atk-say" role="status">Defence is locked until you land an attack.</p>
+      </article>
+
+      <article class="chip" id="music">
+        <span class="pin1"></span><span class="silk">D1 Music player</span>
+        <h3>Chiptunes with a light show</h3>
+        <p>The music player plays chiptunes on the piezo buzzer, and the badge's 14 LEDs follow the pitch.</p>
+        <div class="viz-wrap">
+          <span class="silk">4 red, 6 white, 4 green</span>
+          <div class="viz" id="viz" aria-hidden="true"></div>
+        </div>
+        <div class="demo-row">
+          <button class="btn btn--sm" type="button" id="viz-go" aria-pressed="false">Play a scale</button>
+          <button class="btn btn--sm btn--paper" type="button" id="viz-snd" aria-pressed="false">Buzzer off</button>
+        </div>
+      </article>
+
+      <article class="chip">
+        <span class="pin1"></span><span class="silk">TP1 Challenges</span>
+        <h3>A CTF built in</h3>
+        <p>Operation VAJRA is four levels that live on the badge: UART sniffing, LoRa protocol reversing, an authenticated RF uplink and file forensics. Levels unlock in order.</p>
+        <div class="lcd" aria-hidden="true">
+          <div class="lcd-bar"><span>Operation VAJRA</span><span>L1</span></div>
+          <div class="lcd-body">
+            <ul class="levels">
+              <li class="sel"><span>L1 UART Recon</span><span>open</span></li>
+              <li><span>L2 Satellite Recon</span><span>locked</span></li>
+              <li><span>L3 Establishing the Uplink</span><span>locked</span></li>
+              <li><span>L4 Operation Vanguard</span><span>locked</span></li>
+            </ul>
+          </div>
+        </div>
+        <p><a href="#missions">See all three missions</a></p>
+      </article>
+
+    </div>
+
+    <div class="also" data-rise>
+      <p style="margin-bottom:10px"><strong>Also on the menu:</strong></p>
+      <div class="tags">
+        <span class="tag">Contacts book</span><span class="tag">Settings</span><span class="tag">Battery monitor</span>
+        <span class="tag">Hardware self-test: LEDs, buzzer, battery, radio, buttons</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="board board--ink" id="board">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">U4 What's on the board</span>
+      <h2>A spaceship with a radio in its nose.</h2>
+      <p class="lead">Black PCB, white silkscreen art. Pick a part in the list to find it on the board.</p>
+    </div>
+    <div class="hw" data-rise>
+      <div class="hw-map" id="hw-map">
+        <span class="outline" aria-hidden="true"></span>
+        <div class="hw-photo">
+          <img loading="lazy" src="assets/vanguard/vanguard.webp" alt="Top view of the Vanguard badge with its coil antenna at the nose, the screen in the middle, the joystick on the left wing and the buttons on the right wing" width="1155" height="1144">
+          <button class="hot" type="button" tabindex="-1" aria-hidden="true" data-part="lora" style="left:44%;top:0;width:8.5%;height:21.5%"></button>
+          <button class="hot" type="button" tabindex="-1" aria-hidden="true" data-part="screen" style="left:32.5%;top:51.5%;width:39%;height:25%"></button>
+          <button class="hot" type="button" tabindex="-1" aria-hidden="true" data-part="joystick" style="left:7.8%;top:72.4%;width:11.5%;height:11.5%"></button>
+          <button class="hot" type="button" tabindex="-1" aria-hidden="true" data-part="buttons" style="left:75.5%;top:68%;width:22.5%;height:17.5%"></button>
+          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:4.2%;top:70%;width:3.6%;height:13%"></button>
+          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:92.7%;top:71%;width:3.6%;height:12%"></button>
+          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:38.5%;top:77%;width:3.6%;height:7.5%"></button>
+          <button class="hot hot--pill" type="button" tabindex="-1" aria-hidden="true" data-part="leds" style="left:61%;top:77%;width:3.6%;height:7.5%"></button>
+        </div>
+        <span class="hw-tip" id="hw-tip" hidden></span>
+      </div>
+
+      <table class="spec spec--map" id="hw-spec">
+        <caption class="sr-only">Vanguard hardware. Buttons in the first column highlight the part on the photo.</caption>
+        <tbody>
+          <tr><th scope="row"><span class="plain">Brain</span></th><td>ESP32-S3-WROOM-1, 240 MHz, 16 MB flash</td></tr>
+          <tr data-part="screen"><th scope="row"><button class="part" type="button" aria-pressed="false" data-part="screen" data-tip="320x240 colour LCD">Screen</button></th><td>320x240 colour LCD (ST7789)</td></tr>
+          <tr data-part="joystick"><th scope="row"><button class="part" type="button" aria-pressed="false" data-part="joystick" data-tip="5-way joystick">Joystick</button></th><td>5-way: up, down, left, right and press</td></tr>
+          <tr data-part="buttons"><th scope="row"><button class="part" type="button" aria-pressed="false" data-part="buttons" data-tip="START, BACK, PAUSE, OK, DISP">Buttons</button></th><td>START, BACK, PAUSE, OK and DISP</td></tr>
+          <tr data-part="lora"><th scope="row"><button class="part" type="button" aria-pressed="false" data-part="lora" data-tip="Coil antenna, 433 MHz">LoRa</button></th><td>RA-01SC radio on 433 MHz with a coil antenna</td></tr>
+          <tr><th scope="row"><span class="plain">Also on air</span></th><td>Bluetooth LE and WiFi</td></tr>
+          <tr data-part="leds"><th scope="row"><button class="part" type="button" aria-pressed="false" data-part="leds" data-tip="14 LEDs">LEDs</button></th><td>14 in all: 4 red, 4 green, 6 white</td></tr>
+          <tr><th scope="row"><span class="plain">Sound</span></th><td>Piezo buzzer</td></tr>
+          <tr><th scope="row"><span class="plain">Power</span></th><td>LiPo battery with a low-battery warning, USB-C</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="board board--gold" id="missions">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">J3 Firmware</span>
+      <h2>One board, three missions.</h2>
+      <p class="lead">The same badge runs different firmware at different Wired Village events. Each one turns it into a new target.</p>
+    </div>
+
+    <div class="missions" data-rise>
+      <article class="mission">
+        <span class="silk kicker">Built in</span>
+        <h3>Operation VAJRA</h3>
+        <p>The four-level CTF that ships on the badge, next to the games and the radio. You work through UART sniffing, LoRa protocol reversing, an authenticated RF uplink and file forensics.</p>
+        <div class="tags"><span class="tag">UART</span><span class="tag">LoRa</span><span class="tag">Forensics</span></div>
+        <ol class="pinlist">
+          <li><span>UART Recon</span><span>L1</span></li>
+          <li><span>Satellite Recon</span><span>L2</span></li>
+          <li><span>Establishing the Uplink</span><span>L3</span></li>
+          <li><span>Operation Vanguard</span><span>L4</span></li>
+        </ol>
+        <div class="actions"><a class="link" href="#top">Open Challenges on the live badge</a></div>
+      </article>
+
+      <article class="mission">
+        <span class="silk kicker">OT and ICS</span>
+        <h3>Sysrupt V2</h3>
+        <p>A portable industrial range on the badge. Join the badge's own WiFi and attack a live HMI, a historian and industrial protocols. 8 challenges, 1800 points, four defensive and four offensive.</p>
+        <div class="tags"><span class="tag">Modbus</span><span class="tag">OPC-UA</span><span class="tag">GOOSE</span><span class="tag">SNMP</span></div>
+        <ol class="pinlist">
+          <li><span>Historian SQL Injection</span><span></span></li>
+          <li><span>Field Device Recovery</span><span></span></li>
+          <li><span>Trojan Historian</span><span></span></li>
+          <li><span>Device Takeover</span><span></span></li>
+          <li><span>OPC Scout</span><span></span></li>
+          <li><span>Second Blackout</span><span></span></li>
+          <li><span>Stabilise the Reactor</span><span></span></li>
+          <li><span>Maintenance Override</span><span></span></li>
+        </ol>
+        <div class="actions"><a class="btn btn--sm" href="sysrupt-v2/index.html">Sysrupt V2 guide</a></div>
+      </article>
+
+      <article class="mission">
+        <span class="silk kicker">Hack the Satellite</span>
+        <h3>Vanguard X</h3>
+        <p>A five-level LoRa CTF. A satellite-simulator board broadcasts nearby on 435.5 and 433.8 MHz, and your badge is the ground station you attack it from.</p>
+        <div class="tags"><span class="tag">LoRa</span><span class="tag">435.5 MHz</span><span class="tag">433.8 MHz</span></div>
+        <ol class="pinlist">
+          <li><span>Satellite Recon</span><span>L1</span></li>
+          <li><span>Telemetry Intelligence</span><span>L2</span></li>
+          <li><span>Flight Computer</span><span>L3</span></li>
+          <li><span>Establishing the Uplink</span><span>L4</span></li>
+          <li><span>Operation Vanguard</span><span>L5</span></li>
+        </ol>
+        <div class="actions"><a class="btn btn--sm btn--pink" href="vanguard-x/index.html">Vanguard X guide</a></div>
+      </article>
+    </div>
+
+    <p class="note" data-rise><strong>How the guides open up.</strong> On a guide page the first three challenges are fully open, with walkthroughs. The rest show the objective and a hint, and the full walkthrough unlocks with a passphrase handed out at the event. The Vanguard X walkthroughs are all event-only.</p>
+  </div>
+</section>
+
+<section class="board board--pink" id="get-one">
+  <div class="wrap shout" data-rise>
+    <h2>Come and pick yours up.</h2>
+    <p class="lead">Badges are handed out at the Wired Village table, and players keep the hardware. Nothing new is announced yet. When it is, LinkedIn hears first.</p>
+    <div class="actions" style="justify-content:center;margin-top:0">
+      <a class="btn btn--paper" href="events.html">See where we set up</a>
+      <a class="link" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOT:START -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" data-wire-y=".565" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="foot-grid">
+      <div>
+        <h4>Wired Village</h4>
+        <p>A volunteer-run hardware hacking village. Real boards, real buses, yours to keep.</p>
+      </div>
+      <div>
+        <h4>Hardware</h4>
+        <ul>
+          <li><a href="badges.html">Vanguard badge</a></li>
+          <li><a href="kits.html#compatriot">CompatrIoT kit</a></li>
+          <li><a href="kits.html#sysrupt-v1">Sysrupt V1 kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Village</h4>
+        <ul>
+          <li><a href="events.html">Community events</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="join.html">Join us</a></li>
+          <li><a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sponsors</h4>
+        <div class="foot-sponsors">
+          <a href="https://traboda.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/svg/traboda-logo.svg" alt="Traboda" width="420" height="80"></a>
+          <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener"><img loading="lazy" src="assets/svg/bi0s-hardware-logo.svg" alt="bi0s hardware" width="320" height="147" style="filter:invert(1)"></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Wired Village. Trust nothing.</span>
+      <div class="masks" role="group" aria-label="Pick a solder mask colour for the site">
+        <span>Solder mask</span>
+        <button class="mask-dot" type="button" data-mask="purple" style="--c:#43208a" aria-label="Purple" aria-pressed="true"></button>
+        <button class="mask-dot" type="button" data-mask="green" style="--c:#0d6b46" aria-label="Green" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="blue" style="--c:#1747a6" aria-label="Blue" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="red" style="--c:#a3202f" aria-label="Red" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="black" style="--c:#221a33" aria-label="Black" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- FOOT:END -->
+
+<script src="assets/js/badge-screen.js"></script>
+<script src="assets/js/village.js"></script>
+<script>
+(function () {
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function id(x) { return document.getElementById(x); }
+
+  /* one shared square-wave beeper, created on first use */
+  var actx = null;
+  function beep(freq, ms) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      actx = actx || new AC();
+      if (actx.state === 'suspended') actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+      o.type = 'square'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.05, t); g.gain.setValueAtTime(0.05, t + ms / 1000 - 0.008); g.gain.linearRampToValueAtTime(0, t + ms / 1000);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + ms / 1000 + 0.01);
+    } catch (e) {}
+  }
+  function soundToggle(btn, onText, offText) {
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? onText : offText;
+    });
+    return function () { return btn.getAttribute('aria-pressed') === 'true'; };
+  }
+
+  /* ---------- games menu: the cursor walks the list ---------- */
+  (function () {
+    var items = [].slice.call(document.querySelectorAll('#games-menu li'));
+    if (!items.length || reduce) return;
+    var count = items[0].closest('.lcd').querySelector('.lcd-bar span:last-child'), at = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      items[at].classList.remove('sel'); at = (at + 1) % items.length; items[at].classList.add('sel');
+      count.textContent = (at + 1) + '/' + items.length;
+    }, 1500);
+  })();
+
+  /* ---------- Morse keyer ---------- */
+  (function () {
+    var CODE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--',
+      N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..',
+      0: '-----', 1: '.----', 2: '..---', 3: '...--', 4: '....-', 5: '.....', 6: '-....', 7: '--...', 8: '---..', 9: '----.' };
+    var input = id('morse-in'), out = id('morse-out'), lamp = id('morse-lamp'), go = id('morse-go'), say = id('morse-say');
+    if (!input || !out) return;
+    var wantSound = soundToggle(id('morse-snd'), 'Beeps on', 'Beeps off');
+    var UNIT = 120, run = 0, timers = [];
+    function stop() { run++; timers.forEach(clearTimeout); timers = []; lamp.classList.remove('on'); }
+    function render() {
+      stop();
+      out.textContent = '';
+      var text = input.value.toUpperCase(), spoken = [], syms = [];
+      for (var i = 0; i < text.length; i++) {
+        var ch = text[i], cell = document.createElement('span');
+        if (ch === ' ') { cell.className = 'mc gap'; out.appendChild(cell); syms.push(null); continue; }
+        var code = CODE[ch]; if (!code) continue;
+        cell.className = 'mc';
+        var b = document.createElement('b'); b.textContent = ch; cell.appendChild(b);
+        var row = document.createElement('span'); row.className = 'mc-sym';
+        for (var k = 0; k < code.length; k++) {
+          var s = document.createElement('i'); s.className = code[k] === '-' ? 'dah' : 'dit'; row.appendChild(s);
+          syms.push({ el: s, dah: code[k] === '-', last: k === code.length - 1 });
+        }
+        cell.appendChild(row); out.appendChild(cell);
+        spoken.push(ch + ' ' + code.replace(/\./g, 'dit ').replace(/-/g, 'dah ').trim());
+      }
+      return { syms: syms, spoken: spoken.join(', ') };
+    }
+    function play() {
+      var r = render(), my = run, t = 0;
+      say.textContent = r.spoken ? r.spoken : 'Type letters or numbers first.';
+      r.syms.forEach(function (s) {
+        if (!s) { t += UNIT * 4; return; }
+        var len = UNIT * (s.dah ? 3 : 1);
+        timers.push(setTimeout(function () {
+          if (my !== run) return;
+          s.el.classList.add('on', 'done');
+          if (!reduce) lamp.classList.add('on');
+          if (wantSound()) beep(640, len);
+        }, t));
+        timers.push(setTimeout(function () {
+          if (my !== run) return;
+          s.el.classList.remove('on'); lamp.classList.remove('on');
+        }, t + len));
+        t += len + UNIT * (s.last ? 3 : 1);
+      });
+    }
+    input.addEventListener('input', function () { render(); say.textContent = ''; });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') play(); });
+    go.addEventListener('click', play);
+    render();
+  })();
+
+  /* ---------- PeerDrop: two badges swap a card ---------- */
+  (function () {
+    var go = id('pd-go'), name = id('pd-name'), card = id('pd-card'), say = id('pd-say');
+    if (!go || !card) return;
+    var A = { list: id('pd-a-list'), n: id('pd-a-n'), mode: id('pd-a-mode') };
+    var B = { list: id('pd-b-list'), n: id('pd-b-n'), mode: id('pd-b-mode') };
+    var step = 0, busy = false;
+    function add(side, text) {
+      [].forEach.call(side.list.children, function (li) { li.classList.remove('new'); });
+      var li = document.createElement('li'); li.className = 'new'; li.textContent = text; side.list.appendChild(li);
+      side.n.textContent = side.list.children.length;
+    }
+    function fly(cls, text, done) {
+      busy = true; card.textContent = text;
+      card.classList.remove('ab', 'ba'); void card.offsetWidth; card.classList.add(cls);
+      setTimeout(function () { card.classList.remove(cls); busy = false; done(); }, reduce ? 0 : 760);
+    }
+    go.addEventListener('click', function () {
+      if (busy) return;
+      if (step === 0) {
+        var mine = (name.value.trim() || 'YOU').toUpperCase();
+        fly('ab', mine, function () {
+          add(B, mine); step = 1; go.textContent = 'Get theirs back';
+          A.mode.textContent = 'Receive'; B.mode.textContent = 'Send';
+          say.textContent = 'Their badge now has your card. Roles swap for the return trip.';
+        });
+      } else if (step === 1) {
+        fly('ba', 'BADGE 2', function () {
+          add(A, 'BADGE 2'); step = 2; go.textContent = 'Start over';
+          say.textContent = 'Swapped. Both badges keep the contact.';
+        });
+      } else {
+        A.list.textContent = ''; B.list.textContent = ''; A.n.textContent = B.n.textContent = '0';
+        A.mode.textContent = 'Send'; B.mode.textContent = 'Receive';
+        step = 0; go.textContent = 'Send your card'; say.textContent = '';
+      }
+    });
+  })();
+
+  /* ---------- Badge Attack: a short glitch, then a defence toggle ---------- */
+  (function () {
+    var lcd = id('atk'), go = id('atk-go'), shield = id('atk-shield'), say = id('atk-say'), hit = id('atk-hit'), def = id('atk-def');
+    if (!lcd || !go) return;
+    var timer = 0;
+    function defended() { return shield.getAttribute('aria-pressed') === 'true'; }
+    go.addEventListener('click', function () {
+      clearTimeout(timer); lcd.classList.remove('is-glitch', 'is-blocked'); void lcd.offsetWidth;
+      if (defended()) {
+        hit.textContent = 'ATTACK BLOCKED'; lcd.classList.add('is-blocked');
+        say.textContent = 'Defence is on, so the attack bounced off.';
+      } else {
+        hit.textContent = 'BADGE ATTACK'; lcd.classList.add('is-glitch');
+        if (shield.disabled) { shield.disabled = false; say.textContent = 'Hit landed. You earned the defence toggle. Try it.'; }
+        else say.textContent = 'Hit landed.';
+      }
+      timer = setTimeout(function () { lcd.classList.remove('is-glitch', 'is-blocked'); }, 950);
+    });
+    shield.addEventListener('click', function () {
+      var on = !defended();
+      shield.setAttribute('aria-pressed', String(on));
+      shield.textContent = on ? 'Defence on' : 'Defence off';
+      def.textContent = on ? 'DEF on' : 'DEF off';
+      say.textContent = on ? 'Defence on. Attack again and see.' : 'Defence off.';
+    });
+  })();
+
+  /* ---------- music: 14 LEDs follow the pitch ---------- */
+  (function () {
+    var viz = id('viz'), go = id('viz-go');
+    if (!viz || !go) return;
+    var wantSound = soundToggle(id('viz-snd'), 'Buzzer on', 'Buzzer off');
+    var colours = ['#ff4d4d', '#ff4d4d', '#ff4d4d', '#ff4d4d', '#fff', '#fff', '#fff', '#fff', '#fff', '#fff', '#62ff7a', '#62ff7a', '#62ff7a', '#62ff7a'];
+    var leds = colours.map(function (c) { var i = document.createElement('i'); i.style.setProperty('--c', c); viz.appendChild(i); return i; });
+    /* a plain scale run up and down, as semitones above A4; nobody's tune */
+    var notes = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 21, 19, 17, 16, 14, 12, 11, 9, 7, 5, 4, 2], at = 0, timer = 0;
+    function show(n) { leds.forEach(function (l, i) { l.classList.toggle('on', i < n); }); }
+    function tick() {
+      var semi = notes[at]; at = (at + 1) % notes.length;
+      show(Math.max(1, Math.round((semi + 1) / 24 * 14)));
+      if (wantSound()) beep(440 * Math.pow(2, semi / 12), reduce ? 300 : 130);
+    }
+    function stop() { clearInterval(timer); timer = 0; show(0); go.setAttribute('aria-pressed', 'false'); go.textContent = 'Play a scale'; }
+    go.addEventListener('click', function () {
+      if (timer) return stop();
+      at = 0; tick(); timer = setInterval(tick, reduce ? 700 : 170);
+      go.setAttribute('aria-pressed', 'true'); go.textContent = 'Stop';
+    });
+    document.addEventListener('visibilitychange', function () { if (document.hidden && timer) stop(); });
+  })();
+
+  /* ---------- hardware map: list buttons and photo hotspots light each other ---------- */
+  (function () {
+    var map = id('hw-map'), spec = id('hw-spec'), tip = id('hw-tip');
+    if (!map || !spec) return;
+    var hots = [].slice.call(map.querySelectorAll('.hot'));
+    var parts = [].slice.call(spec.querySelectorAll('.part'));
+    var pinned = null;
+    function paint(name) {
+      hots.forEach(function (h) { h.classList.toggle('is-on', h.dataset.part === name); });
+      map.classList.toggle('has-on', !!name);
+      [].forEach.call(spec.rows, function (r) { r.classList.toggle('is-on', !!name && r.dataset.part === name); });
+      var btn = null;
+      parts.forEach(function (p) { var on = p.dataset.part === name; p.setAttribute('aria-pressed', String(on && pinned === name)); if (on) btn = p; });
+      tip.hidden = !btn; if (btn) tip.textContent = btn.dataset.tip;
+    }
+    function pin(name) { pinned = pinned === name ? null : name; paint(pinned); }
+    parts.forEach(function (p) {
+      p.addEventListener('click', function () { pin(p.dataset.part); });
+      p.addEventListener('pointerenter', function () { paint(p.dataset.part); });
+      p.addEventListener('pointerleave', function () { paint(pinned); });
+      p.addEventListener('focus', function () { paint(p.dataset.part); });
+      p.addEventListener('blur', function () { paint(pinned); });
+    });
+    hots.forEach(function (h) {
+      h.addEventListener('click', function () { pin(h.dataset.part); });
+      h.addEventListener('pointerenter', function () { paint(h.dataset.part); });
+      h.addEventListener('pointerleave', function () { paint(pinned); });
+    });
+  })();
+})();
+</script>
+</body>
+</html>

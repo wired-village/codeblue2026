@@ -3,62 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Embedded challenges on the Compatriot badge: UART baud hunting, SPI sniffing, I2C EEPROM and SPI flash dumping, and STM32 firmware reversing over SWD.">
+<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('wv-mask');if(m&&m!=='purple')document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
+<meta name="description" content="Embedded challenges on the Compatriot kit: UART baud hunting, SPI sniffing, I2C EEPROM and SPI flash dumping, and STM32 firmware reversing over SWD.">
 <title>Embedded · Compatriot · Wired Village</title>
 <link rel="icon" href="../assets/img/wired-village-logo.png">
-<link rel="preload" href="../assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/village.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="canonical" href="https://thewiredvillage.com/compatriot/embedded.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wired Village">
 <meta property="og:title" content="Embedded · Compatriot · Wired Village">
-<meta property="og:description" content="Embedded challenges on the Compatriot badge: UART baud hunting, SPI sniffing, I2C EEPROM and SPI flash dumping, and STM32 firmware reversing over SWD.">
+<meta property="og:description" content="Embedded challenges on the Compatriot kit: UART baud hunting, SPI sniffing, I2C EEPROM and SPI flash dumping, and STM32 firmware reversing over SWD.">
 <meta property="og:url" content="https://thewiredvillage.com/compatriot/embedded.html">
 <meta property="og:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Embedded · Compatriot · Wired Village">
-<meta name="twitter:description" content="Embedded challenges on the Compatriot badge: UART baud hunting, SPI sniffing, I2C EEPROM and SPI flash dumping, and STM32 firmware reversing over SWD.">
+<meta name="twitter:description" content="Embedded challenges on the Compatriot kit: UART baud hunting, SPI sniffing, I2C EEPROM and SPI flash dumping, and STM32 firmware reversing over SWD.">
 <meta name="twitter:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
+<meta name="theme-color" content="#15101f">
 </head>
-<body class="matrix-soft">
+<body class="matrix-soft guide guide--kit">
 <a class="skip-link" href="#main">Skip to content</a>
 <canvas id="matrix-bg" aria-hidden="true"></canvas>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <a href="../index.html" class="brand-link">
-        <img src="../assets/img/wired-village-wordmark.webp" alt="Wired Village" width="280" height="81">
-      </a>
-    </div>
-    <nav class="navlinks">
-      <a href="index.html">Overview</a>
-      <a href="automotive.html">Automotive</a>
-      <a href="embedded.html" class="active">Embedded</a>
-      <a href="wireless.html">Wireless</a>
+<header class="nav">
+  <div class="nav-bar">
+    <a class="nav-logo" href="../index.html" aria-label="Wired Village home"><span class="wordmark"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="../badges.html">Badges</a>
+      <a href="../kits.html" aria-current="page">Training kits</a>
       <a href="../events.html">Events</a>
       <a href="../about.html">About</a>
       <a href="../join.html">Join us</a>
+      <a class="nav-cta" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
+<div class="guide-hero">
 <section class="wrap sec-first">
-  <p class="crumbs"><a href="../index.html">Wired Village</a><span class="sep">/</span><a href="index.html">Compatriot</a><span class="sep">/</span>Embedded</p>
+  <p class="crumbs"><a href="../index.html">Wired Village</a><span class="sep">/</span><a href="../kits.html">Training kits</a><span class="sep">/</span><a href="index.html">Compatriot</a><span class="sep">/</span>Embedded</p>
   <p class="eyebrow">Category · 6 challenges · 750 pts</p>
   <h1>Embedded</h1>
   <p class="lead">
-    Each challenge here only runs while it's the selected lab on the badge. Opening a
+    Each challenge here only runs while it's the selected lab on the kit. Opening a
     different one stops the previous lab's signal. Two of them (Shell Breakout, Bus Stop)
     are solved right inside the serial console. The rest need a logic analyzer on a bus,
     or physically dumping a chip off the board.
   </p>
   <p class="sub-note">New to logic analyzers or chip dumping? Check the
      <a href="index.html#glossary">glossary</a> first.</p>
+  <nav class="guide-tabs" aria-label="CompatrIoT guide pages">
+    <a href="index.html">Overview</a>
+    <a href="automotive.html">Automotive</a>
+    <a href="embedded.html" aria-current="page">Embedded</a>
+    <a href="wireless.html">Wireless</a>
+  </nav>
 </section>
+</div>
 
 <section class="wrap sec-docs">
 <div class="docs">
@@ -169,7 +177,7 @@
   <h2>Board map</h2>
   <p>This is a render of the real board. Click any green number to see that part close up,
      with every pin numbered and named. The positions are read from the KiCad file, so they
-     line up with the badge in your hand.</p>
+     line up with the kit in your hand.</p>
 
   <div class="bm-stage">
    <div class="bm-inner">
@@ -278,7 +286,7 @@
     <li class="bm-leg" data-ref="U7"><span><span class="bm-leg-n">9</span><span class="bm-leg-t">STM32F103C8</span><span class="bm-leg-s">the STM32 you reverse in Target Acquired</span></span></li>
     <li class="bm-leg" data-ref="RJ1"><span><span class="bm-leg-n">10</span><span class="bm-leg-t">RJ45 (W5500)</span><span class="bm-leg-s">CAN over Ethernet</span></span></li>
     <li class="bm-leg" data-ref="J1"><span><span class="bm-leg-n">11</span><span class="bm-leg-t">USB-C</span><span class="bm-leg-s">power and flashing, not the console</span></span></li>
-    <li class="bm-leg" data-ref="DISP"><span><span class="bm-leg-n">12</span><span class="bm-leg-t">2.4″ TFT display</span><span class="bm-leg-s">the badge screen</span></span></li>
+    <li class="bm-leg" data-ref="DISP"><span><span class="bm-leg-n">12</span><span class="bm-leg-t">2.4″ TFT display</span><span class="bm-leg-s">the kit screen</span></span></li>
     <li class="bm-leg" data-ref="LED1"><span><span class="bm-leg-n">13</span><span class="bm-leg-t">LED1 / LED2</span><span class="bm-leg-s">the two NeoPixels</span></span></li>
   </ol>
 
@@ -361,7 +369,7 @@
   <h3>U13: console UART <span class="bm-val">F1_PM2.54-1x7PLT-H8.5-R</span></h3>
   <p class="bm-note">The console lives here. While the Baud Hunter lab is open this same UART switches to 57600.</p>
   <p class="bm-note"><b>Careful: the board has three identical 1&times;7 headers</b> - U13, U14 and U15, same part, same size. Only <b>U13</b> is the console. <b>U15</b> is the STM32 side-channel header and, like U13, has <b>GND on pin 7</b>, so a cable wired to &ldquo;pins 3, 4 and 7&rdquo; of U15 looks perfectly right and is completely silent. Check the silkscreen label before you plug in. The giveaway: U13 also carries the Bus Stop SPI signals (pin 2 = IO15/CS, pin 5 = IO3/MOSI, pin 6 = IO2/SCK); U15 carries <code>SCA_*</code> pins that go to the STM32, not the ESP32.</p>
-  <p class="bm-note">If the console is dead in both directions, the two causes worth checking first are the wrong header and crossed TX/RX. There is no USB-C fallback - U13 is the only console on this badge, so the adapter has to work. <code>setup/tools/check_console.py</code> tells you which wire is wrong, and <code>check_adapter.py</code> loopback-tests the adapter on its own.</p>
+  <p class="bm-note">If the console is dead in both directions, the two causes worth checking first are the wrong header and crossed TX/RX. There is no USB-C fallback - U13 is the only console on this kit, so the adapter has to work. <code>setup/tools/check_console.py</code> tells you which wire is wrong, and <code>check_adapter.py</code> loopback-tests the adapter on its own.</p>
   <div class="bm-panel-grid">
     <figure class="bm-zoom">
       <img src="../assets/board/zoom/U13.webp" width="760" height="721" loading="lazy" decoding="async"
@@ -386,7 +394,7 @@
 
     <div class="entry" id="c1">
       <div class="entry-head"><span class="entry-num">01</span><h2 style="margin:0;">Shell Breakout</h2><span class="diff-tag easy">Easy</span></div>
-      <p>The badge exposes a minimal UNIX-like shell over its serial console, with a small
+      <p>The kit exposes a minimal UNIX-like shell over its serial console, with a small
          fake filesystem. The flag file is there - just not where a plain directory
          listing will show it.</p>
       <h3>Tool</h3>
@@ -479,7 +487,7 @@
          <code>SCK (IO2)</code> / <code>MOSI (IO3)</code> / <code>CS (IO15)</code> plus GND.</p>
       <h4>Approach</h4>
       <p>Capture at ≥1 MS/s, add an SPI analyzer set to mode 0 / MSB-first / CS active-low,
-         and read the MOSI lane's bytes as ASCII. Open a serial connection to the badge
+         and read the MOSI lane's bytes as ASCII. Open a serial connection to the kit
          with this lab selected and send the recovered text back.</p>
       <p class="note">CS lives on IO15, not IO4. IO4 is also wired to the onboard
         SWD line used to program the STM32 target (see <a href="#chips">Target
@@ -538,7 +546,7 @@
       <h3>Tool</h3>
       <p>CH341A programmer in I2C mode + <code>i2c-tools</code>.</p>
       <h4>Approach</h4>
-      <p>Power the badge off before clipping on. Confirm the chip answers at its address
+      <p>Power the kit off before clipping on. Confirm the chip answers at its address
          with <code>i2cdetect</code>, then use a two-byte-address read starting at offset
          0. This chip is large enough that it needs the full 16-bit address, not the
          single-byte form most dump commands default to.</p>
@@ -573,7 +581,7 @@
       <h3>Tool</h3>
       <p>CH341A programmer in SPI mode + <code>flashrom</code>.</p>
       <h4>Approach</h4>
-      <p>Power the badge off and unplug USB entirely before clipping on. Check the
+      <p>Power the kit off and unplug USB entirely before clipping on. Check the
          CH341A's voltage jumper is set to 3.3V, not 5V. Confirm the programmer identifies
          the chip before dumping, then search the dumped image for a readable flag
          banner.</p>
@@ -604,7 +612,7 @@
 
     <div class="entry" id="c6">
       <div class="entry-head"><span class="entry-num">06</span><h2 style="margin:0;">Target Acquired (STM32)</h2><span class="diff-tag hard">Hard</span></div>
-      <p>A real firmware-reversing challenge against the badge's second microcontroller:
+      <p>A real firmware-reversing challenge against the kit's second microcontroller:
          an STM32F103C8T6 wired up purely as a training target, unconnected to the ESP32's
          own challenge engine. Its firmware holds the flag encrypted, not in the clear, so
          a plain dump won't hand it over directly.</p>
@@ -651,13 +659,49 @@
 
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-left">WIRED VILLAGE · hardware hacking guides<a class="foot-li" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></div>
-    <div class="partner">
-      <span class="partner-label">Partners</span>
-      <a href="https://traboda.com" target="_blank" rel="noopener" aria-label="Traboda"><img class="p-traboda" src="../assets/img/traboda-logo.webp" alt="Traboda" width="380" height="110"></a>
-      <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener" aria-label="bi0s hardware"><img class="p-bi0s" src="../assets/img/bi0s-hardware-logo.webp" alt="bi0s hardware" width="380" height="110"></a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" data-wire-y=".565" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="foot-grid">
+      <div>
+        <h4>Wired Village</h4>
+        <p>A volunteer-run hardware hacking village. Real boards, real buses, yours to keep.</p>
+      </div>
+      <div>
+        <h4>Hardware</h4>
+        <ul>
+          <li><a href="../badges.html">Vanguard badge</a></li>
+          <li><a href="../kits.html#compatriot">CompatrIoT kit</a></li>
+          <li><a href="../kits.html#sysrupt-v1">Sysrupt V1 kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Village</h4>
+        <ul>
+          <li><a href="../events.html">Community events</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../join.html">Join us</a></li>
+          <li><a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sponsors</h4>
+        <div class="foot-sponsors">
+          <a href="https://traboda.com" target="_blank" rel="noopener"><img loading="lazy" src="../assets/svg/traboda-logo.svg" alt="Traboda" width="420" height="80"></a>
+          <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener"><img loading="lazy" src="../assets/svg/bi0s-hardware-logo.svg" alt="bi0s hardware" width="320" height="147" style="filter:invert(1)"></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Wired Village. Trust nothing.</span>
+      <div class="masks" role="group" aria-label="Pick a solder mask colour for the site">
+        <span>Solder mask</span>
+        <button class="mask-dot" type="button" data-mask="purple" style="--c:#43208a" aria-label="Purple" aria-pressed="true"></button>
+        <button class="mask-dot" type="button" data-mask="green" style="--c:#0d6b46" aria-label="Green" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="blue" style="--c:#1747a6" aria-label="Blue" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="red" style="--c:#a3202f" aria-label="Red" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="black" style="--c:#221a33" aria-label="Black" aria-pressed="false"></button>
+      </div>
     </div>
   </div>
 </footer>
@@ -665,5 +709,6 @@
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/matrix-bg.js" defer></script>
 <script src="../assets/js/unlock.js"></script>
+<script src="../assets/js/village.js"></script>
 </body>
 </html>

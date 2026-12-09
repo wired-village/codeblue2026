@@ -3,51 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Wireless challenges on the Compatriot badge: BLE GATT exploitation and WiFi recon, capture and beacon hunting.">
+<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('wv-mask');if(m&&m!=='purple')document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
+<meta name="description" content="Wireless challenges on the Compatriot kit: BLE GATT exploitation and WiFi recon, capture and beacon hunting.">
 <title>Wireless · Compatriot · Wired Village</title>
 <link rel="icon" href="../assets/img/wired-village-logo.png">
-<link rel="preload" href="../assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/village.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="canonical" href="https://thewiredvillage.com/compatriot/wireless.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wired Village">
 <meta property="og:title" content="Wireless · Compatriot · Wired Village">
-<meta property="og:description" content="Wireless challenges on the Compatriot badge: BLE GATT exploitation and WiFi recon, capture and beacon hunting.">
+<meta property="og:description" content="Wireless challenges on the Compatriot kit: BLE GATT exploitation and WiFi recon, capture and beacon hunting.">
 <meta property="og:url" content="https://thewiredvillage.com/compatriot/wireless.html">
 <meta property="og:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wireless · Compatriot · Wired Village">
-<meta name="twitter:description" content="Wireless challenges on the Compatriot badge: BLE GATT exploitation and WiFi recon, capture and beacon hunting.">
+<meta name="twitter:description" content="Wireless challenges on the Compatriot kit: BLE GATT exploitation and WiFi recon, capture and beacon hunting.">
 <meta name="twitter:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
+<meta name="theme-color" content="#15101f">
 </head>
-<body class="matrix-soft">
+<body class="matrix-soft guide guide--kit">
 <a class="skip-link" href="#main">Skip to content</a>
 <canvas id="matrix-bg" aria-hidden="true"></canvas>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <a href="../index.html" class="brand-link">
-        <img src="../assets/img/wired-village-wordmark.webp" alt="Wired Village" width="280" height="81">
-      </a>
-    </div>
-    <nav class="navlinks">
-      <a href="index.html">Overview</a>
-      <a href="automotive.html">Automotive</a>
-      <a href="embedded.html">Embedded</a>
-      <a href="wireless.html" class="active">Wireless</a>
+<header class="nav">
+  <div class="nav-bar">
+    <a class="nav-logo" href="../index.html" aria-label="Wired Village home"><span class="wordmark"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="../badges.html">Badges</a>
+      <a href="../kits.html" aria-current="page">Training kits</a>
       <a href="../events.html">Events</a>
       <a href="../about.html">About</a>
       <a href="../join.html">Join us</a>
+      <a class="nav-cta" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
+<div class="guide-hero">
 <section class="wrap sec-first">
-  <p class="crumbs"><a href="../index.html">Wired Village</a><span class="sep">/</span><a href="index.html">Compatriot</a><span class="sep">/</span>Wireless</p>
+  <p class="crumbs"><a href="../index.html">Wired Village</a><span class="sep">/</span><a href="../kits.html">Training kits</a><span class="sep">/</span><a href="index.html">Compatriot</a><span class="sep">/</span>Wireless</p>
   <p class="eyebrow">Category · 5 challenges · 800 pts</p>
   <h1>Wireless</h1>
   <p class="lead">
@@ -58,7 +59,14 @@
   </p>
   <p class="sub-note">New to BLE or GATT? Check the
      <a href="index.html#glossary">glossary</a> first.</p>
+  <nav class="guide-tabs" aria-label="CompatrIoT guide pages">
+    <a href="index.html">Overview</a>
+    <a href="automotive.html">Automotive</a>
+    <a href="embedded.html">Embedded</a>
+    <a href="wireless.html" aria-current="page">Wireless</a>
+  </nav>
 </section>
+</div>
 
 <section class="wrap sec-docs">
 <div class="docs">
@@ -91,7 +99,7 @@
 
     <div class="entry" id="c1">
       <div class="entry-head"><span class="entry-num">01</span><h2 style="margin:0;">PIN Crack (BLE)</h2><span class="diff-tag easy">Easy</span></div>
-      <p class="note">Advertises as <code>compatriot-ble1-XXXX</code>, where <code>XXXX</code> is your badge's own id (shown on the badge under Settings &rarr; About). Every badge in the room has a different suffix, so scan for yours.</p>
+      <p class="note">Advertises as <code>compatriot-ble1-XXXX</code>, where <code>XXXX</code> is your kit's own id (shown on the kit under Settings &rarr; About). Every kit in the room has a different suffix, so scan for yours.</p>
       <p>The simplest possible BLE attack: a short numeric PIN gate on a writable
          characteristic, with no rate limiting at all.</p>
       <h3>Tool</h3>
@@ -126,13 +134,13 @@
 
     <div class="entry" id="c2">
       <div class="entry-head"><span class="entry-num">02</span><h2 style="margin:0;">Honeypot (WiFi)</h2><span class="diff-tag easy">Easy</span></div>
-      <p class="note">Open AP, SSID <code>compatriot-wifi1-XXXX</code>, with your badge's own id as the suffix.</p>
+      <p class="note">Open AP, SSID <code>compatriot-wifi1-XXXX</code>, with your kit's own id as the suffix.</p>
       <p>A short web-recon chain. One misconfiguration is enough to start it; each thing
          you find leads to the next.</p>
       <h3>Tool</h3>
       <p>Any browser.</p>
       <h4>Approach</h4>
-      <p>Join the badge's open access point. Check what the site tells crawlers
+      <p>Join the kit's open access point. Check what the site tells crawlers
          <i>not</i> to index, that's usually exactly what's worth looking at. Follow
          where it leads, recover the credential it leaks, and log in. Once authenticated,
          look for the action that view now exposes.</p>
@@ -163,7 +171,7 @@ curl -X POST http://192.168.4.1/maintenance/diagnostic -H 'Cookie: sid=&lt;paste
 
     <div class="entry" id="c3">
       <div class="entry-head"><span class="entry-num">03</span><h2 style="margin:0;">Double Decode (BLE HexLock)</h2><span class="diff-tag med">Medium</span></div>
-      <p class="note">Advertises as <code>compatriot-ble2-XXXX</code>, with your badge's own id as the suffix.</p>
+      <p class="note">Advertises as <code>compatriot-ble2-XXXX</code>, with your kit's own id as the suffix.</p>
       <p>A two-stage BLE puzzle. One characteristic hands you an encoded clue. Decoding it
          tells you what to do next, not what to send, which are two different things.</p>
       <h3>Tool</h3>
@@ -198,7 +206,7 @@ curl -X POST http://192.168.4.1/maintenance/diagnostic -H 'Cookie: sid=&lt;paste
 
     <div class="entry" id="c4">
       <div class="entry-head"><span class="entry-num">04</span><h2 style="margin:0;">Subscribe &amp; Conquer (BLE NotifyLock)</h2><span class="diff-tag med">Medium</span></div>
-      <p class="note">Advertises as <code>compatriot-ble3-XXXX</code>, with your badge's own id as the suffix.</p>
+      <p class="note">Advertises as <code>compatriot-ble3-XXXX</code>, with your kit's own id as the suffix.</p>
       <p>Read and write alone will not do it. A <b>notification</b> subscription and an
          authentication write are both needed before anything happens; neither on its own
          is enough, and the order between them does not matter.</p>
@@ -211,7 +219,7 @@ curl -X POST http://192.168.4.1/maintenance/diagnostic -H 'Cookie: sid=&lt;paste
          characteristic, and watch the notify characteristic. Once both conditions are
          satisfied, it pushes the flag on its own.</p>
       <p class="note">If nothing arrives, you're likely missing one of the two steps, or
-        there's a stray space in what you typed. The badge stays silent on a wrong auth
+        there's a stray space in what you typed. The kit stays silent on a wrong auth
         string by design, there's no error to lean on.</p>
 
       <details class="reveal hint"><summary>Hint</summary><div class="reveal-body">
@@ -223,15 +231,15 @@ curl -X POST http://192.168.4.1/maintenance/diagnostic -H 'Cookie: sid=&lt;paste
 
     <div class="entry" id="c5">
       <div class="entry-head"><span class="entry-num">05</span><h2 style="margin:0;">Packet Ghost (WiFi)</h2><span class="diff-tag hard">Hard</span></div>
-      <p class="note">Beacons under SSID <code>compatriot-wifi2-XXXX</code>, with your badge's own id as the suffix.</p>
+      <p class="note">Beacons under SSID <code>compatriot-wifi2-XXXX</code>, with your kit's own id as the suffix.</p>
       <p>802.11 monitor-mode packet capture. The flag is split across two beacon frames
          sent apart in time, so one short capture will only ever give you half of it.</p>
       <h3>Tool</h3>
       <p>A monitor-mode-capable USB WiFi adapter + Wireshark.</p>
       <h4>Approach</h4>
-      <p>Put your adapter into monitor mode on the badge's broadcast channel, start a
-         capture, and filter down to just this badge's SSID to cut ambient noise. Let it
-         run for well over the badge's full beacon cycle, a short capture will only ever
+      <p>Put your adapter into monitor mode on the kit's broadcast channel, start a
+         capture, and filter down to just this kit's SSID to cut ambient noise. Let it
+         run for well over the kit's full beacon cycle, a short capture will only ever
          catch one fragment. Expand the vendor-specific information element on two
          different beacon frames to find both fragments, and join them in the order they
          occurred.</p>
@@ -250,13 +258,49 @@ curl -X POST http://192.168.4.1/maintenance/diagnostic -H 'Cookie: sid=&lt;paste
 
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-left">WIRED VILLAGE · hardware hacking guides<a class="foot-li" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></div>
-    <div class="partner">
-      <span class="partner-label">Partners</span>
-      <a href="https://traboda.com" target="_blank" rel="noopener" aria-label="Traboda"><img class="p-traboda" src="../assets/img/traboda-logo.webp" alt="Traboda" width="380" height="110"></a>
-      <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener" aria-label="bi0s hardware"><img class="p-bi0s" src="../assets/img/bi0s-hardware-logo.webp" alt="bi0s hardware" width="380" height="110"></a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" data-wire-y=".565" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="foot-grid">
+      <div>
+        <h4>Wired Village</h4>
+        <p>A volunteer-run hardware hacking village. Real boards, real buses, yours to keep.</p>
+      </div>
+      <div>
+        <h4>Hardware</h4>
+        <ul>
+          <li><a href="../badges.html">Vanguard badge</a></li>
+          <li><a href="../kits.html#compatriot">CompatrIoT kit</a></li>
+          <li><a href="../kits.html#sysrupt-v1">Sysrupt V1 kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Village</h4>
+        <ul>
+          <li><a href="../events.html">Community events</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../join.html">Join us</a></li>
+          <li><a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sponsors</h4>
+        <div class="foot-sponsors">
+          <a href="https://traboda.com" target="_blank" rel="noopener"><img loading="lazy" src="../assets/svg/traboda-logo.svg" alt="Traboda" width="420" height="80"></a>
+          <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener"><img loading="lazy" src="../assets/svg/bi0s-hardware-logo.svg" alt="bi0s hardware" width="320" height="147" style="filter:invert(1)"></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Wired Village. Trust nothing.</span>
+      <div class="masks" role="group" aria-label="Pick a solder mask colour for the site">
+        <span>Solder mask</span>
+        <button class="mask-dot" type="button" data-mask="purple" style="--c:#43208a" aria-label="Purple" aria-pressed="true"></button>
+        <button class="mask-dot" type="button" data-mask="green" style="--c:#0d6b46" aria-label="Green" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="blue" style="--c:#1747a6" aria-label="Blue" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="red" style="--c:#a3202f" aria-label="Red" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="black" style="--c:#221a33" aria-label="Black" aria-pressed="false"></button>
+      </div>
     </div>
   </div>
 </footer>
@@ -264,5 +308,6 @@ curl -X POST http://192.168.4.1/maintenance/diagnostic -H 'Cookie: sid=&lt;paste
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/matrix-bg.js" defer></script>
 <script src="../assets/js/unlock.js"></script>
+<script src="../assets/js/village.js"></script>
 </body>
 </html>

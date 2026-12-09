@@ -3,176 +3,326 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Events · Wired Village</title>
-<meta name="description" content="Photos from Wired Village hardware-hacking CTF events: the Compatriot and Vanguard badges in players' hands, on the tables, and on the big screen.">
-<link rel="icon" href="assets/img/wired-village-logo.png">
-<link rel="preload" href="assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('wv-mask');if(m&&m!=='purple')document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
+<title>Community events - Wired Village</title>
+<meta name="description" content="Where Wired Village has set up its hardware hacking table, what happens when you sit down, photos from CODE BLUE 2026 and Black Hat India 2026, and how to bring the village to your event.">
+<link rel="icon" href="assets/svg/wired-village-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/events/event-01.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/village.css">
 <link rel="canonical" href="https://thewiredvillage.com/events.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wired Village">
-<meta property="og:title" content="Events · Wired Village">
-<meta property="og:description" content="Photos from Wired Village hardware-hacking CTF events.">
+<meta property="og:title" content="Community events - Wired Village">
+<meta property="og:description" content="Where the village has been, what happens at the table, and how to bring it to your conference, campus or meetup.">
 <meta property="og:url" content="https://thewiredvillage.com/events.html">
 <meta property="og:image" content="https://thewiredvillage.com/assets/events/event-01.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Events · Wired Village">
-<meta name="twitter:description" content="Photos from Wired Village hardware-hacking CTF events.">
-<meta name="twitter:image" content="https://thewiredvillage.com/assets/events/event-01.webp">
+<meta name="theme-color" content="#15101f">
 <style>
-  .gallery { column-count: 3; column-gap: 12px; margin-top: 8px; }
-  @media (max-width: 900px) { .gallery { column-count: 2; } }
-  @media (max-width: 540px) { .gallery { column-count: 1; } }
-  .shot { break-inside: avoid; margin: 0 0 12px; }
-  .shot img { width: 100%; height: auto; display: block; border-radius: 4px;
-    border: 1px solid var(--border-strong); background: var(--bg-inset); cursor: zoom-in;
-    filter: saturate(.95) brightness(.92);
-    transition: filter .3s ease, border-color .3s ease; }
-  .shot img:hover { filter: none; border-color: var(--accent-dim); }
-  @media (prefers-reduced-motion: reduce) { .shot img, .shot img:hover { transition: none; } }
-  /* lightbox */
-  .lb { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
-    background: rgba(4,4,4,.93); backdrop-filter: blur(3px); padding: 24px; }
-  .lb.open { display: flex; }
-  .lb img { max-width: 94vw; max-height: 88vh; border-radius: 4px; border: 1px solid var(--border-strong);
-    box-shadow: 0 20px 60px rgba(0,0,0,.6); }
-  .lb-btn { position: absolute; background: none; border: 1px solid var(--border-strong); color: var(--text);
-    font-family: var(--mono); font-size: 20px; width: 44px; height: 44px; border-radius: 4px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; transition: background .15s, border-color .15s; }
-  .lb-btn:hover { background: var(--bg-alt); border-color: var(--accent); color: var(--accent-text); }
-  .lb-close { top: 18px; right: 18px; }
-  .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
-  .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
-  .lb-count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center;
-    font-family: var(--mono); font-size: var(--fs-sm); color: var(--text-dimmer); }
-  @media (max-width: 540px) { .lb-prev { left: 8px; } .lb-next { right: 8px; } }
+.ev-stage{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-block:10px 30px}
+.ev-stage .polaroid{grid-row:1}
+.ev-stage .polaroid:nth-of-type(1){grid-column:1/5;--rot:-5deg}
+.ev-stage .polaroid:nth-of-type(2){grid-column:3/7;--rot:6deg;margin-top:52%;z-index:2}
+.polaroid .cap{font-family:var(--silk);font-size:11.5px;padding:9px 2px 11px;display:flex;justify-content:space-between;gap:8px}
+button.polaroid{cursor:zoom-in}
+.wall .polaroid:focus-visible{outline:4px solid var(--gold);outline-offset:4px;transform:rotate(0) scale(1.03);z-index:6}
+.wall-empty{font-family:var(--silk);font-size:12px;color:var(--muted)}
+.event .btn{white-space:nowrap}
+.event-when span{display:block}
+@media (max-width:760px){.event-when span{display:inline}.event .btn{justify-self:start}}
+.lightbox form{flex-wrap:wrap}
+.lightbox [data-cap]{flex:1 1 180px;text-align:center}
+.lightbox .lb-nav{display:flex;gap:10px}
+.table-chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.table-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.table-chips{grid-template-columns:1fr}.wall{columns:2;column-gap:12px}.wall .polaroid{margin-bottom:12px;padding:6px 6px 0}.wall .polaroid .cap span:last-child{display:none}}
+.host-list{margin-top:8px}
+.host-list b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.02em}
 </style>
 </head>
-<body class="matrix-soft">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
-<canvas id="matrix-bg" aria-hidden="true"></canvas>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <a href="index.html" class="brand-link">
-        <img src="assets/img/wired-village-wordmark.webp" alt="Wired Village" width="280" height="81">
-      </a>
-    </div>
-    <nav class="navlinks">
-      <a href="compatriot/index.html">Compatriot</a>
-      <a href="sysrupt-v2/index.html">Sysrupt V2</a>
-      <a href="vanguard-x/index.html">Vanguard X</a>
-      <a href="events.html" class="active">Events</a>
+<!-- NAV:START -->
+<header class="nav">
+  <div class="nav-bar">
+    <a class="nav-logo" href="index.html" aria-label="Wired Village home"><span class="wordmark"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="badges.html">Badges</a>
+      <a href="kits.html">Training kits</a>
+      <a href="events.html" aria-current="page">Events</a>
       <a href="about.html">About</a>
       <a href="join.html">Join us</a>
+      <a class="nav-cta" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF</a>
     </nav>
   </div>
 </header>
+<!-- NAV:END -->
 
 <main id="main">
-
-<section class="wrap sec-first">
-  <p class="crumbs"><a href="index.html">Wired Village</a><span class="sep">/</span>Events</p>
-  <p class="eyebrow">from the floor</p>
-  <h1>Events</h1>
-  <p class="lead">The badges in the wild - players at the tables, the Compatriot and Vanguard boards in hand,
-    and the CTF up on the big screen, from <b>CODE BLUE 2026</b> (Tokyo) and <b>Black Hat India 2026</b>. Filter by event, hover to bring a shot to life, click to open it full-size.</p>
-</section>
-
-<section class="wrap" style="padding-bottom:72px;">
-  <div class="filterbar" role="group" aria-label="Filter photos by event">
-    <button class="active" data-filter="all" aria-pressed="true">All <span class="c">13</span></button>
-    <button data-filter="codeblue" aria-pressed="false">CODE BLUE 2026 <span class="c">5</span></button>
-    <button data-filter="blackhat" aria-pressed="false">Black Hat India 2026 <span class="c">8</span></button>
-  </div>
-  <div class="gallery">
-      <figure class="shot" data-event="codeblue" data-full="assets/events/event-01.webp"><img src="assets/events/event-01.webp" alt="Wired Village at CODE BLUE 2026" width="800" height="600" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
-      <figure class="shot" data-event="codeblue" data-full="assets/events/event-05.webp"><img loading="lazy" src="assets/events/event-05.webp" alt="Wired Village at CODE BLUE 2026" width="1152" height="1536" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
-      <figure class="shot" data-event="blackhat" data-full="assets/events/event-06.webp"><img loading="lazy" src="assets/events/event-06.webp" alt="Wired Village at Black Hat India 2026" width="800" height="600" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
-      <figure class="shot" data-event="blackhat" data-full="assets/events/event-08.webp"><img loading="lazy" src="assets/events/event-08.webp" alt="Wired Village at Black Hat India 2026" width="900" height="1200" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
-      <figure class="shot" data-event="blackhat" data-full="assets/events/event-09.webp"><img loading="lazy" src="assets/events/event-09.webp" alt="Wired Village at Black Hat India 2026" width="800" height="600" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
-      <figure class="shot" data-event="codeblue" data-full="assets/events/event-12.webp"><img loading="lazy" src="assets/events/event-12.webp" alt="Wired Village at CODE BLUE 2026" width="900" height="1200" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
-      <figure class="shot" data-event="blackhat" data-full="assets/events/event-13.webp"><img loading="lazy" src="assets/events/event-13.webp" alt="Wired Village at Black Hat India 2026" width="800" height="600" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
-      <figure class="shot" data-event="blackhat" data-full="assets/events/event-14.webp"><img loading="lazy" src="assets/events/event-14.webp" alt="Wired Village at Black Hat India 2026" width="800" height="533" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
-      <figure class="shot" data-event="blackhat" data-full="assets/events/event-16.webp"><img loading="lazy" src="assets/events/event-16.webp" alt="Wired Village at Black Hat India 2026" width="679" height="1200" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
-      <figure class="shot" data-event="codeblue" data-full="assets/events/event-17.webp"><img loading="lazy" src="assets/events/event-17.webp" alt="Wired Village at CODE BLUE 2026" width="900" height="1200" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
-      <figure class="shot" data-event="blackhat" data-full="assets/events/event-18.webp"><img loading="lazy" src="assets/events/event-18.webp" alt="Wired Village at Black Hat India 2026" width="960" height="1280" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
-      <figure class="shot" data-event="codeblue" data-full="assets/events/event-22.webp"><img loading="lazy" src="assets/events/event-22.webp" alt="Wired Village at CODE BLUE 2026" width="1152" height="1536" decoding="async"><span class="evlabel">CODE BLUE 2026</span></figure>
-      <figure class="shot" data-event="blackhat" data-full="assets/events/event-23.webp"><img loading="lazy" src="assets/events/event-23.webp" alt="Wired Village at Black Hat India 2026" width="900" height="1200" decoding="async"><span class="evlabel">Black Hat India 2026</span></figure>
-  </div>
-  <p class="note" style="margin-top:28px;">Photos from The Wired Village hardware-hacking zones at
-    <b>CODE BLUE 2026</b> (Tokyo) and <b>Black Hat India 2026</b> Arsenal, shared on our
-    <a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a>.</p>
-</section>
-
-<section class="wrap sec-last">
-  <div class="scoreboard-cta">
-    <div class="sb-text">
-      <span class="sb-eyebrow">Be in the next one</span>
-      <p>Everyone here just showed up, sat down and started taking hardware apart. The next badge in
-         someone's hands could be yours - come find us at the next con.</p>
+<section class="board board--mask board--first">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <h1>
+        <span class="l" style="--i:0">Come find</span>
+        <span class="l" style="--i:1">the table.</span>
+      </h1>
+      <p class="lead">We take the village to security conferences and set up a table full of boards.
+        Here is where we have been, what happens when you sit down, and how to get us to your event.</p>
+      <div class="actions">
+        <a class="btn" href="#photos">See the photos</a>
+        <a class="btn btn--ghost" href="#host">Bring us to your event</a>
+      </div>
     </div>
-    <a class="sb-link" href="join.html">Join us &rarr;</a>
+    <div class="hero-stage ev-stage">
+      <span class="sticker sticker--round" style="--rot:10deg;--c:var(--lime);right:-1%;top:-2%">bring a<br>laptop</span>
+      <span class="sticker sticker--tape" style="--rot:-7deg;--c:var(--gold);left:-3%;bottom:10%">seats are free</span>
+      <figure class="polaroid"><img src="assets/events/event-01.webp" alt="A wide room full of players at their laptops at CODE BLUE 2026" width="800" height="600"><figcaption><span>CODE BLUE 2026</span><span>Tokyo</span></figcaption></figure>
+      <figure class="polaroid"><img src="assets/events/event-14.webp" alt="A crowd gathered around the Wired Village table at Black Hat India 2026" width="800" height="533"><figcaption><span>Black Hat India 2026</span><span>Arsenal</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
-</main>
-
-<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Event photo">
-  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
-  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
-  <img id="lbImg" src="" alt="Wired Village event photo">
-  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">&#8250;</button>
-  <div class="lb-count" id="lbCount"></div>
+<div class="ticker ticker--tilt" style="--tbg:var(--pink)" aria-label="Stops so far">
+  <div class="ticker-track">
+    <span>CODE BLUE 2026, Tokyo</span><span>Black Hat India 2026 Arsenal</span><span>next stop: to be announced</span>
+    <span>bring a laptop</span><span>keep the board</span>
+  </div>
 </div>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-left">WIRED VILLAGE · hardware hacking guides<a class="foot-li" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></div>
-    <div class="partner">
-      <span class="partner-label">Partners</span>
-      <a href="https://traboda.com" target="_blank" rel="noopener" aria-label="Traboda"><img class="p-traboda" src="assets/img/traboda-logo.webp" alt="Traboda" width="380" height="110"></a>
-      <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener" aria-label="bi0s hardware"><img class="p-bi0s" src="assets/img/bi0s-hardware-logo.webp" alt="bi0s hardware" width="380" height="110"></a>
+<section class="board board--paper" id="next">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">J1 Where to find us next</span>
+      <h2>Nothing on the calendar yet.</h2>
+      <p class="lead">We haven't announced the next event. The boards are packed and waiting, and the news will go out on LinkedIn when there is some.</p>
+    </div>
+    <div class="events" data-rise>
+      <article class="event" style="--card:var(--lime)">
+        <div class="event-when"><span>Next stop</span><b>TBA</b></div>
+        <div>
+          <h3>To be announced</h3>
+          <p>No date and no venue to share right now. Follow the village on LinkedIn and you will hear about it as soon as it is settled.</p>
+        </div>
+        <a class="btn btn--paper" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">Follow on LinkedIn</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="board board--ink" id="past">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">J2 Where we've been</span>
+      <h2>Two stops so far.</h2>
+    </div>
+    <div class="events" data-rise>
+      <article class="event" style="--card:var(--gold)">
+        <div class="event-when"><b>2026</b><span>Tokyo</span></div>
+        <div>
+          <h3>CODE BLUE 2026</h3>
+          <p>A room full of players in Tokyo, with CompatrIoT and Vanguard boards on the tables and the live CTF scoreboard up on the big screen.</p>
+          <ul class="tags"><li class="tag">Tokyo</li><li class="tag">CompatrIoT</li><li class="tag">Vanguard</li><li class="tag">Live scoreboard</li></ul>
+        </div>
+        <a class="btn btn--sm btn--paper" href="#photos" data-show="codeblue">See 5 photos</a>
+      </article>
+      <article class="event">
+        <div class="event-when"><b>2026</b><span>Arsenal</span></div>
+        <div>
+          <h3>Black Hat India 2026</h3>
+          <p>The village set up in the Arsenal: CompatrIoT and Vanguard boards laid out on the table, a crowd around it, and the same live CTF scoreboard running.</p>
+          <ul class="tags"><li class="tag">Arsenal</li><li class="tag">CompatrIoT</li><li class="tag">Vanguard</li><li class="tag">Live scoreboard</li></ul>
+        </div>
+        <a class="btn btn--sm" href="#photos" data-show="bhindia">See 8 photos</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="board board--lime" id="table">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">U1 What happens at the table</span>
+      <h2>Sit down. We will hand you a board.</h2>
+      <p class="lead">You don't need a background in electronics. This is how a visit usually goes.</p>
+    </div>
+    <ol class="chips table-chips" data-rise>
+      <li class="chip"><span class="pin1"></span><span class="silk">Pin 1</span><h3>Take a seat</h3><p>Find the Wired Village table and bring a laptop. The people who built the boards are already there.</p></li>
+      <li class="chip"><span class="pin1"></span><span class="silk">Pin 2</span><h3>Get a board</h3><p>Someone puts a board in front of you: a Vanguard badge or a CompatrIoT kit.</p></li>
+      <li class="chip"><span class="pin1"></span><span class="silk">Pin 3</span><h3>Follow the guide</h3><p>The first three challenges on each guide page come with a full walkthrough, so you are moving within minutes.</p></li>
+      <li class="chip"><span class="pin1"></span><span class="silk">Pin 4</span><h3>Pull out a flag</h3><p>Every flag comes from the hardware: a frame on the bus, a byte in a flash dump, a packet off the air.</p></li>
+      <li class="chip"><span class="pin1"></span><span class="silk">Pin 5</span><h3>Climb the scoreboard</h3><p>During an event every board at the table feeds one live scoreboard on the big screen.</p></li>
+      <li class="chip"><span class="pin1"></span><span class="silk">Pin 6</span><h3>Keep the board</h3><p>It goes home with you. Your score stays on its screen and the labs keep working on your bench.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="board board--mask" id="photos">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">D1 Photo wall</span>
+      <h2>From the floor.</h2>
+      <p class="lead">Thirteen photos from the two events. Pick an event to filter, then open any photo to see it full size.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter photos by event">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="n">13</span></button>
+      <button class="filter" type="button" data-filter="codeblue" aria-pressed="false">CODE BLUE 2026 <span class="n">5</span></button>
+      <button class="filter" type="button" data-filter="bhindia" aria-pressed="false">Black Hat India 2026 <span class="n">8</span></button>
+    </div>
+    <div class="wall">
+      <button class="polaroid" type="button" data-event="codeblue" data-full="assets/events/event-01.webp" data-caption="Full house. CODE BLUE 2026">
+        <img loading="lazy" src="assets/events/event-01.webp" alt="A wide room full of players at their laptops, with a projector screen at the front, at CODE BLUE 2026" width="800" height="600">
+        <span class="cap"><span>Full house</span><span>Tokyo</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="bhindia" data-full="assets/events/event-09.webp" data-caption="The crew. Black Hat India 2026">
+        <img loading="lazy" src="assets/events/event-09.webp" alt="Four team members holding badges in front of the Wired Village sign at Black Hat India 2026" width="800" height="600">
+        <span class="cap"><span>The crew</span><span>BH India</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="codeblue" data-full="assets/events/event-05.webp" data-caption="Badge and laptop. CODE BLUE 2026">
+        <img loading="lazy" src="assets/events/event-05.webp" alt="A player with a Vanguard badge and a laptop at CODE BLUE 2026" width="1152" height="1536">
+        <span class="cap"><span>Badge and laptop</span><span>Tokyo</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="bhindia" data-full="assets/events/event-06.webp" data-caption="Laid out and ready. Black Hat India 2026">
+        <img loading="lazy" src="assets/events/event-06.webp" alt="CompatrIoT and Vanguard badges laid out on a black cloth at Black Hat India 2026" width="800" height="600">
+        <span class="cap"><span>Laid out and ready</span><span>BH India</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="bhindia" data-full="assets/events/event-08.webp" data-caption="At the table. Black Hat India 2026">
+        <img loading="lazy" src="assets/events/event-08.webp" alt="Attendees at the Wired Village table at Black Hat India 2026" width="900" height="1200">
+        <span class="cap"><span>At the table</span><span>BH India</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="codeblue" data-full="assets/events/event-22.webp" data-caption="Screen on. CODE BLUE 2026">
+        <img loading="lazy" src="assets/events/event-22.webp" alt="A Vanguard badge with its screen lit, sitting on a table at CODE BLUE 2026" width="1152" height="1536">
+        <span class="cap"><span>Screen on</span><span>Tokyo</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="bhindia" data-full="assets/events/event-14.webp" data-caption="Standing room only. Black Hat India 2026">
+        <img loading="lazy" src="assets/events/event-14.webp" alt="A crowd gathered around the Wired Village table at Black Hat India 2026" width="800" height="533">
+        <span class="cap"><span>Standing room only</span><span>BH India</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="codeblue" data-full="assets/events/event-12.webp" data-caption="CompatrIoT in hand. CODE BLUE 2026">
+        <img loading="lazy" src="assets/events/event-12.webp" alt="A CompatrIoT board held in a hand among cables at CODE BLUE 2026" width="900" height="1200">
+        <span class="cap"><span>CompatrIoT in hand</span><span>Tokyo</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="bhindia" data-full="assets/events/event-13.webp" data-caption="Three heads, one laptop. Black Hat India 2026">
+        <img loading="lazy" src="assets/events/event-13.webp" alt="Three attendees gathered around a laptop at Black Hat India 2026" width="800" height="600">
+        <span class="cap"><span>Three heads, one laptop</span><span>BH India</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="bhindia" data-full="assets/events/event-18.webp" data-caption="From above. Black Hat India 2026">
+        <img loading="lazy" src="assets/events/event-18.webp" alt="A busy Wired Village table seen from above at Black Hat India 2026" width="960" height="1280">
+        <span class="cap"><span>From above</span><span>BH India</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="codeblue" data-full="assets/events/event-17.webp" data-caption="Vanguard on the table. CODE BLUE 2026">
+        <img loading="lazy" src="assets/events/event-17.webp" alt="A Vanguard badge next to laptops on the table at CODE BLUE 2026" width="900" height="1200">
+        <span class="cap"><span>Vanguard on the table</span><span>Tokyo</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="bhindia" data-full="assets/events/event-16.webp" data-caption="At the photo wall. Black Hat India 2026">
+        <img loading="lazy" src="assets/events/event-16.webp" alt="Two team members at the Black Hat India 2026 photo wall" width="679" height="1200">
+        <span class="cap"><span>At the photo wall</span><span>BH India</span></span>
+      </button>
+      <button class="polaroid" type="button" data-event="bhindia" data-full="assets/events/event-23.webp" data-caption="Two on one badge. Black Hat India 2026">
+        <img loading="lazy" src="assets/events/event-23.webp" alt="Two attendees working on a badge together at Black Hat India 2026" width="900" height="1200">
+        <span class="cap"><span>Two on one badge</span><span>BH India</span></span>
+      </button>
+    </div>
+    <p class="wall-empty" style="margin-top:18px">Photos are from the Wired Village tables at CODE BLUE 2026 and Black Hat India 2026.</p>
+  </div>
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <img alt="">
+    <form method="dialog">
+      <span class="lb-nav">
+        <button class="btn btn--sm btn--paper" type="button" data-step="-1">Previous</button>
+        <button class="btn btn--sm btn--paper" type="button" data-step="1">Next</button>
+      </span>
+      <span data-cap aria-live="polite"></span>
+      <button class="btn btn--sm" value="close">Close</button>
+    </form>
+  </dialog>
+</section>
+
+<section class="board board--gold" id="host">
+  <div class="wrap cols">
+    <div data-rise>
+      <span class="refdes">ANT1 Host the village</span>
+      <h2 style="margin-top:18px">Bring the village to you.</h2>
+      <p class="lead" style="margin-top:22px">Running a conference, a campus event or a meetup? We can set up a Wired Village table on your floor.</p>
+    </div>
+    <div class="prose" data-rise>
+      <p>You give us the space. We bring the rest and set up the whole floor.</p>
+      <ul class="checks host-list">
+        <li><b>The boards</b>Vanguard badges and the training kits, ready to play.</li>
+        <li><b>The live bus</b>The real buses and radios the challenges run on, plus the CTF scoreboard.</li>
+        <li><b>The guides</b>Step-by-step pages for every board, so newcomers are never stuck at the start.</li>
+      </ul>
+      <p style="margin-top:18px">We don't have a public inbox yet, so the way to reach us is a message on LinkedIn.</p>
+      <div class="actions">
+        <a class="btn btn--paper" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">Message us on LinkedIn</a>
+        <a class="link" href="about.html#sponsor">Or sponsor a build</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOT:START -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" data-wire-y=".565" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="foot-grid">
+      <div>
+        <h4>Wired Village</h4>
+        <p>A volunteer-run hardware hacking village. Real boards, real buses, yours to keep.</p>
+      </div>
+      <div>
+        <h4>Hardware</h4>
+        <ul>
+          <li><a href="badges.html">Vanguard badge</a></li>
+          <li><a href="kits.html#compatriot">CompatrIoT kit</a></li>
+          <li><a href="kits.html#sysrupt-v1">Sysrupt V1 kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Village</h4>
+        <ul>
+          <li><a href="events.html">Community events</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="join.html">Join us</a></li>
+          <li><a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sponsors</h4>
+        <div class="foot-sponsors">
+          <a href="https://traboda.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/svg/traboda-logo.svg" alt="Traboda" width="420" height="80"></a>
+          <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener"><img loading="lazy" src="assets/svg/bi0s-hardware-logo.svg" alt="bi0s hardware" width="320" height="147" style="filter:invert(1)"></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Wired Village. Trust nothing.</span>
+      <div class="masks" role="group" aria-label="Pick a solder mask colour for the site">
+        <span>Solder mask</span>
+        <button class="mask-dot" type="button" data-mask="purple" style="--c:#43208a" aria-label="Purple" aria-pressed="true"></button>
+        <button class="mask-dot" type="button" data-mask="green" style="--c:#0d6b46" aria-label="Green" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="blue" style="--c:#1747a6" aria-label="Blue" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="red" style="--c:#a3202f" aria-label="Red" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="black" style="--c:#221a33" aria-label="Black" aria-pressed="false"></button>
+      </div>
     </div>
   </div>
 </footer>
+<!-- FOOT:END -->
 
-<script src="assets/js/site.js"></script>
-<script src="assets/js/matrix-bg.js" defer></script>
+<script src="assets/js/village.js"></script>
 <script>
-(function () {
-  var shots = [].slice.call(document.querySelectorAll('.shot'));
-
-  // event filter
-  var btns = [].slice.call(document.querySelectorAll('.filterbar button'));
-  function applyFilter(f) {
-    shots.forEach(function (s) { s.classList.toggle('hide', f !== 'all' && s.dataset.event !== f); });
-    btns.forEach(function (b) { var on = b.dataset.filter === f; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
-  }
-  btns.forEach(function (b) { b.addEventListener('click', function () { applyFilter(b.dataset.filter); }); });
-
-  // lightbox over the currently-visible shots
-  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'), count = document.getElementById('lbCount');
-  var list = [], i = 0;
-  function visible() { return shots.filter(function (s) { return !s.classList.contains('hide'); }); }
-  function show(n) { i = (n + list.length) % list.length; img.src = list[i].dataset.full; count.textContent = (i + 1) + ' / ' + list.length; }
-  function open(shot) { list = visible(); i = list.indexOf(shot); if (i < 0) { list = [shot]; i = 0; } show(i);
-    lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
-  function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; img.src = ''; }
-  shots.forEach(function (s) { s.addEventListener('click', function () { open(s); }); });
-  document.getElementById('lbClose').addEventListener('click', close);
-  document.getElementById('lbPrev').addEventListener('click', function (e) { e.stopPropagation(); show(i - 1); });
-  document.getElementById('lbNext').addEventListener('click', function (e) { e.stopPropagation(); show(i + 1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-  document.addEventListener('keydown', function (e) {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowLeft') show(i - 1);
-    else if (e.key === 'ArrowRight') show(i + 1);
+/* "See the photos" on an event card jumps to the wall with that event's filter on */
+document.querySelectorAll('[data-show]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    var f = document.querySelector('.filter[data-filter="' + a.dataset.show + '"]');
+    if (f) f.click();
   });
-})();
+});
 </script>
 </body>
 </html>

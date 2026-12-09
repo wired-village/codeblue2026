@@ -3,101 +3,265 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add('js');</script>
-<title>Join us · Wired Village</title>
-<meta name="description" content="Join Wired Village - build hardware-hacking badges, run them at security conferences, and learn by taking real hardware apart. Membership is opening soon.">
-<link rel="icon" href="assets/img/wired-village-logo.png">
-<link rel="preload" href="assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/plex-mono-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('wv-mask');if(m&&m!=='purple')document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
+<title>Join us - Wired Village</title>
+<meta name="description" content="Join Wired Village, a volunteer-run hardware hacking community. Curiosity is the whole entry requirement. See where you would fit and the ways to show up.">
+<link rel="icon" href="assets/svg/wired-village-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/village.css">
 <link rel="canonical" href="https://thewiredvillage.com/join.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wired Village">
-<meta property="og:title" content="Join us · Wired Village">
-<meta property="og:description" content="Build hardware-hacking badges, run them at security conferences, and learn by taking real hardware apart. Membership is opening soon.">
+<meta property="og:title" content="Join us - Wired Village">
+<meta property="og:description" content="Curiosity is the whole entry requirement. See where you would fit in the village and how to show up.">
 <meta property="og:url" content="https://thewiredvillage.com/join.html">
 <meta property="og:image" content="https://thewiredvillage.com/assets/events/event-01.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Join us · Wired Village">
-<meta name="twitter:description" content="Build hardware-hacking badges, run them at security conferences, and learn by taking real hardware apart. Membership is opening soon.">
-<meta name="twitter:image" content="https://thewiredvillage.com/assets/events/event-01.webp">
+<meta name="theme-color" content="#15101f">
+<style>
+.jn-stage{position:relative;display:grid;place-items:center;min-height:340px;padding-bottom:40px}
+.jn-stage .polaroid{width:min(86%,400px);--rot:-4deg}
+.picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:860px){.picker{grid-template-columns:1fr}}
+.picks{display:flex;flex-wrap:wrap;gap:12px}
+.pick{
+  display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;
+  padding:12px 18px 12px 14px;font-weight:700;font-size:18px;line-height:1;box-shadow:4px 4px 0 var(--ink);
+  transform:rotate(var(--rot,0deg));transition:transform .2s var(--spring),box-shadow .15s,background .15s;
+}
+.pick:nth-child(odd){--rot:-1.5deg}.pick:nth-child(even){--rot:1.2deg}
+.pick::before{content:"";width:14px;height:14px;border-radius:50%;background:#15101f26;box-shadow:inset 0 0 0 2px var(--ink);transition:background .15s,box-shadow .15s}
+.pick:hover{transform:rotate(0) translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.pick[aria-pressed="true"]{background:var(--c,var(--lime));transform:rotate(0) translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.pick[aria-pressed="true"]::before{background:var(--ink);box-shadow:inset 0 0 0 2px var(--ink),0 0 0 3px #fff8}
+.pick-hint{font-family:var(--silk);font-size:12px;color:var(--muted);margin-top:22px}
+.fit{position:sticky;top:90px}
+.fit .lcd-body{min-height:230px;font-size:13px}
+.fit-line{display:block;padding:7px 8px;border-bottom:2px dashed #31513166}
+.fit-line:last-child{border-bottom:0}
+.fit-line b{display:block;font-weight:700;margin-bottom:2px}
+.js .fit-line.is-new{animation:fit-in .35s var(--spring)}
+@keyframes fit-in{from{opacity:0;transform:translateX(-14px)}}
+.fit-leds{display:flex;gap:6px;align-items:center}
+.fit-leds i{width:9px;height:9px;border-radius:50%;background:#b5cfad40;transition:background .2s,box-shadow .2s}
+.fit-leds i.on{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.ways a{font-weight:700;text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:5px}
+.ways p + p{margin-top:12px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<canvas id="matrix-bg" aria-hidden="true"></canvas>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <a href="index.html" class="brand-link">
-        <img src="assets/img/wired-village-wordmark.webp" alt="Wired Village" width="280" height="81">
-      </a>
-    </div>
-    <nav class="navlinks">
-      <a href="compatriot/index.html">Compatriot</a>
-      <a href="sysrupt-v2/index.html">Sysrupt V2</a>
-      <a href="vanguard-x/index.html">Vanguard X</a>
+<!-- NAV:START -->
+<header class="nav">
+  <div class="nav-bar">
+    <a class="nav-logo" href="index.html" aria-label="Wired Village home"><span class="wordmark"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="badges.html">Badges</a>
+      <a href="kits.html">Training kits</a>
       <a href="events.html">Events</a>
       <a href="about.html">About</a>
-      <a href="join.html" class="active">Join us</a>
+      <a href="join.html" aria-current="page">Join us</a>
+      <a class="nav-cta" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF</a>
     </nav>
   </div>
 </header>
+<!-- NAV:END -->
 
 <main id="main">
-
-<section class="wrap sec-first">
-  <p class="crumbs"><a href="index.html">Wired Village</a><span class="sep">/</span>Join us</p>
-  <p class="eyebrow">come on in</p>
-  <h1>Join Wired Village</h1>
-  <p class="lead">
-    Wired Village is a community, and you're welcome in it. If you like taking things apart to see how
-    they work - whether you've been doing hardware for years or you just picked up your first board -
-    there's a seat for you at the table. We're setting up a proper way to sign up; until it lands,
-    come find us.
-  </p>
-</section>
-
-<section class="wrap sec">
-  <h2>What you'd be part of</h2>
-  <p>
-    People who design and solder the badges, write the challenges and the guides, and carry a CAN bus,
-    a radio and a portable OT range onto a conference floor to hand strangers a board to break. You
-    learn hardware, firmware, wireless and OT/ICS security from everyone else doing the same - and once
-    it clicks, you're the one welcoming the next person who walks up to the table. No gatekeeping, no
-    need to already be an expert. Curiosity is the whole entry requirement.
-  </p>
-</section>
-
-<section class="wrap sec sec-last">
-  <h2>Come say hi</h2>
-  <p>
-    The formal sign-up is on its way. The door's already open, though: follow us on
-    <a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a>,
-    come find the Wired Village table at the next con and say hello, or play the CTF when it goes live at
-    an event. However you turn up, we're glad you did.
-  </p>
-  <div class="actions">
-    <a class="btn btn-primary" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">Follow for updates &rarr;</a>
-    <a class="textlink" href="index.html">Back to the badges</a>
+<section class="board board--mask board--first">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <h1>
+        <span class="l" style="--i:0">Come on in.</span>
+        <span class="l" style="--i:1">Grab a seat.</span>
+      </h1>
+      <p class="lead">Wired Village is a community, and you are welcome in it. If you like taking things
+        apart to see how they work, there is a seat for you at the table. Years of hardware behind you
+        or a first board in your hand, it makes no difference.</p>
+      <div class="actions">
+        <a class="btn" href="#pick">Find where you fit</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">Follow on LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero-stage jn-stage">
+      <span class="sticker sticker--round" style="--rot:11deg;--c:var(--lime);right:0;top:-2%">all levels<br>welcome</span>
+      <span class="sticker" style="--rot:-8deg;--c:var(--pink);left:-2%;top:12%">first board? good</span>
+      <span class="sticker sticker--tape" style="--rot:5deg;--c:var(--gold);left:4%;bottom:-9%">pull up a chair</span>
+      <figure class="polaroid"><img src="assets/events/event-23.webp" alt="Two attendees working on a badge together at Black Hat India 2026" width="900" height="1200" style="--ar:1/1"><figcaption><span>Two on one badge</span><span>BH India 2026</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
+<div class="ticker ticker--tilt" style="--tbg:var(--gold)" aria-label="The entry requirement">
+  <div class="ticker-track">
+    <span>curiosity is the whole entry requirement</span><span>no gatekeeping</span><span>you don't need to be an expert</span><span>bring a laptop</span>
+  </div>
+</div>
+
+<section class="board board--paper" id="pick">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">SW1 Pick what you like doing</span>
+      <h2>Flip a few switches.</h2>
+      <p class="lead">Tell the screen what you enjoy and it will tell you where that fits in the village. Nothing is sent anywhere. It all stays on this page.</p>
+    </div>
+    <div class="picker" data-rise>
+      <div>
+        <div class="picks" role="group" aria-label="Things you like doing">
+          <button class="pick" type="button" aria-pressed="false" data-pick="solder">Solder</button>
+          <button class="pick" type="button" aria-pressed="false" data-pick="firmware" style="--c:var(--pink)">Write firmware</button>
+          <button class="pick" type="button" aria-pressed="false" data-pick="break" style="--c:var(--gold)">Break things</button>
+          <button class="pick" type="button" aria-pressed="false" data-pick="teach" style="--c:var(--cyan)">Teach</button>
+          <button class="pick" type="button" aria-pressed="false" data-pick="pcb">Design PCBs</button>
+          <button class="pick" type="button" aria-pressed="false" data-pick="photo" style="--c:var(--pink)">Take photos</button>
+        </div>
+        <p class="pick-hint">Pick one. Or all six.</p>
+      </div>
+      <div class="lcd fit">
+        <div class="lcd-bar"><span>Where you fit</span><span class="fit-leds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="lcd-body" id="fit-out" aria-live="polite">
+          <span class="fit-line"><b>Waiting for input<span class="blink" aria-hidden="true">_</span></b>Flip a switch and this screen fills in. With none flipped, there is still a seat for you at the table.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="board board--ink" id="part">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">U1 What you'd be part of</span>
+      <h2>The people behind the boards.</h2>
+      <p class="lead">You learn hardware, firmware, wireless and OT/ICS security from everyone else doing
+        the same. Once it clicks, you are the one welcoming the next person who walks up.</p>
+    </div>
+    <div class="chips" data-rise>
+      <div class="chip"><span class="pin1"></span><span class="silk">Bench</span><h3>Design and solder</h3><p>People here design the badges and solder them. Vanguard and the training kits all started on a volunteer's bench.</p></div>
+      <div class="chip"><span class="pin1"></span><span class="silk">Desk</span><h3>Write challenges and guides</h3><p>Every challenge was written by someone in the village, and so was the guide page that walks a newcomer through it.</p></div>
+      <div class="chip"><span class="pin1"></span><span class="silk">Floor</span><h3>Run the table</h3><p>We carry a CAN bus, a radio and a portable OT range onto a conference floor and hand strangers a board to break.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="board board--lime" id="show-up">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">J1 Ways to show up</span>
+      <h2>The door is already open.</h2>
+    </div>
+    <ol class="steps ways" data-rise>
+      <li><h3>Follow on LinkedIn</h3><p>Event announcements and badge releases go out there first.</p><p><a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">Wired Village on LinkedIn</a></p></li>
+      <li><h3>Find the table</h3><p>Come to the Wired Village table at the next event and say hello. Bring a laptop.</p><p><a href="events.html">Community events</a></p></li>
+      <li><h3>Play the CTF</h3><p>The scoreboard is live during events. Between events it sleeps.</p><p><a href="https://wired-2026.eng.run" target="_blank" rel="noopener">Open the CTF</a></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="board board--pink" id="sign-up">
+  <div class="wrap shout" data-rise>
+    <span class="refdes">TP1 Sign-up</span>
+    <h2>Curiosity is the whole entry requirement.</h2>
+    <p class="lead">A proper way to sign up is on its way. It isn't ready yet, so until it lands, come find us. However you turn up, we are glad you did.</p>
+    <div class="actions" style="margin-top:0;justify-content:center">
+      <a class="btn btn--paper" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">Follow for updates</a>
+      <a class="link" href="about.html">Who we are</a>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-left">WIRED VILLAGE · hardware hacking badges<a class="foot-li" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></div>
-    <div class="partner">
-      <span class="partner-label">Partners</span>
-      <a href="https://traboda.com" target="_blank" rel="noopener" aria-label="Traboda"><img class="p-traboda" src="assets/img/traboda-logo.webp" alt="Traboda" width="380" height="110"></a>
-      <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener" aria-label="bi0s hardware"><img class="p-bi0s" src="assets/img/bi0s-hardware-logo.webp" alt="bi0s hardware" width="380" height="110"></a>
+<!-- FOOT:START -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" data-wire-y=".565" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="foot-grid">
+      <div>
+        <h4>Wired Village</h4>
+        <p>A volunteer-run hardware hacking village. Real boards, real buses, yours to keep.</p>
+      </div>
+      <div>
+        <h4>Hardware</h4>
+        <ul>
+          <li><a href="badges.html">Vanguard badge</a></li>
+          <li><a href="kits.html#compatriot">CompatrIoT kit</a></li>
+          <li><a href="kits.html#sysrupt-v1">Sysrupt V1 kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Village</h4>
+        <ul>
+          <li><a href="events.html">Community events</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="join.html">Join us</a></li>
+          <li><a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sponsors</h4>
+        <div class="foot-sponsors">
+          <a href="https://traboda.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/svg/traboda-logo.svg" alt="Traboda" width="420" height="80"></a>
+          <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener"><img loading="lazy" src="assets/svg/bi0s-hardware-logo.svg" alt="bi0s hardware" width="320" height="147" style="filter:invert(1)"></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Wired Village. Trust nothing.</span>
+      <div class="masks" role="group" aria-label="Pick a solder mask colour for the site">
+        <span>Solder mask</span>
+        <button class="mask-dot" type="button" data-mask="purple" style="--c:#43208a" aria-label="Purple" aria-pressed="true"></button>
+        <button class="mask-dot" type="button" data-mask="green" style="--c:#0d6b46" aria-label="Green" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="blue" style="--c:#1747a6" aria-label="Blue" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="red" style="--c:#a3202f" aria-label="Red" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="black" style="--c:#221a33" aria-label="Black" aria-pressed="false"></button>
+      </div>
     </div>
   </div>
 </footer>
+<!-- FOOT:END -->
 
-<script src="assets/js/site.js"></script>
-<script src="assets/js/matrix-bg.js" defer></script>
+<script src="assets/js/village.js"></script>
+<script>
+/* "Pick what you like doing": purely local. Nothing is stored or sent. */
+(function () {
+  var out = document.getElementById('fit-out'); if (!out) return;
+  var picks = [].slice.call(document.querySelectorAll('.pick'));
+  var leds = [].slice.call(document.querySelectorAll('.fit-leds i'));
+  var hint = document.querySelector('.pick-hint');
+  var idle = out.innerHTML;
+  var fits = {
+    solder:   ['The bench', 'Badges here get soldered by the people who designed them. There is room at the bench.'],
+    firmware: ['The firmware', 'Someone wrote the games, the radio chat and every challenge that runs on the boards. You could write the next thing.'],
+    'break':  ['The table, as a player', 'Breaking things is the point. Sit down, start on the first challenge, and pull flags out of the hardware.'],
+    teach:    ['The guides and the table', 'Every walkthrough was written by a volunteer, and someone sits beside each newcomer at the table.'],
+    pcb:      ['The drawing board', 'Vanguard is shaped like a spaceship because someone here drew it that way. Board design is where every badge starts.'],
+    photo:    ['The floor, with a camera', 'Every photo on the events page was taken at the table. More eyes behind a lens are welcome.']
+  };
+  var totals = ['', 'One switch on. That is plenty.', 'Two on. We can use both.', 'Three on. You will be busy.', 'Four on. Are you sure you are not already one of us?', 'Five on. Go on, flip the last one.', 'All six. Come and find us, quickly.'];
+  function render(last) {
+    var on = picks.filter(function (p) { return p.getAttribute('aria-pressed') === 'true'; });
+    leds.forEach(function (l, i) { l.classList.toggle('on', i < on.length); });
+    hint.textContent = on.length ? totals[on.length] : 'Pick one. Or all six.';
+    if (!on.length) { out.innerHTML = idle; return; }
+    out.textContent = '';
+    on.forEach(function (p) {
+      var f = fits[p.dataset.pick], line = document.createElement('span'), b = document.createElement('b');
+      line.className = 'fit-line' + (p === last ? ' is-new' : '');
+      b.textContent = p.textContent + ': ' + f[0];
+      line.appendChild(b); line.appendChild(document.createTextNode(f[1]));
+      out.appendChild(line);
+    });
+  }
+  picks.forEach(function (p) {
+    p.addEventListener('click', function () {
+      var on = p.getAttribute('aria-pressed') !== 'true';
+      p.setAttribute('aria-pressed', String(on));
+      render(on ? p : null);
+    });
+  });
+})();
+</script>
 </body>
 </html>

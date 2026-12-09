@@ -6,6 +6,8 @@
 (function () {
   var host = document.getElementById('matrix-bg');
   if (!host || !host.getContext) return;
+  // Guide pages keep the canvas in their markup but hide it in CSS: do no work there.
+  if (window.getComputedStyle && getComputedStyle(host).display === 'none') return;
 
   var ctx = host.getContext('2d', { alpha: true });
   var GLYPHS = '01ABCDEF<>/\\{}[]*+=_·'.split('');

@@ -3,142 +3,307 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About · Wired Village</title>
-<meta name="description" content="Wired Village is a community for people learning hardware, IoT and OT/ICS security, supported by Traboda CyberLabs. We run hands-on labs, workshops and hardware CTFs at security events.">
-<link rel="icon" href="assets/img/wired-village-logo.png">
-<link rel="preload" href="assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('wv-mask');if(m&&m!=='purple')document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
+<title>About - Wired Village</title>
+<meta name="description" content="Wired Village is a volunteer-run hardware hacking village built by members of the bi0s hardware team at Amrita, alumni and community contributors. Who we are, what we build, and how to sponsor a build.">
+<link rel="icon" href="assets/svg/wired-village-mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/events/event-09.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/village.css">
 <link rel="canonical" href="https://thewiredvillage.com/about.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wired Village">
-<meta property="og:title" content="About · Wired Village">
-<meta property="og:description" content="Wired Village is a community for people learning hardware, IoT and OT/ICS security, supported by Traboda CyberLabs. We run hands-on labs, workshops and hardware CTFs at security events.">
+<meta property="og:title" content="About - Wired Village">
+<meta property="og:description" content="Who runs the village, what a village is, what we build, and how sponsors keep it going.">
 <meta property="og:url" content="https://thewiredvillage.com/about.html">
-<meta property="og:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
+<meta property="og:image" content="https://thewiredvillage.com/assets/events/event-01.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="About · Wired Village">
-<meta name="twitter:description" content="Wired Village is a community for people learning hardware, IoT and OT/ICS security, supported by Traboda CyberLabs. We run hands-on labs, workshops and hardware CTFs at security events.">
-<meta name="twitter:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
+<meta name="theme-color" content="#15101f">
+<style>
+.ab-stage{position:relative;display:grid;place-items:center;padding-block:10px 56px}
+.ab-stage .polaroid{width:min(100%,460px);--rot:4deg}
+.ab-stage .outline{position:absolute;width:62%;left:-8%;bottom:-6%;color:var(--lime);opacity:.9;transform:rotate(-14deg);pointer-events:none;z-index:2}
+.build-doors .door{min-height:400px}
+.guide-lcd{max-width:440px;width:100%;transform:rotate(2deg);justify-self:center}
+.guide-lcd li{display:flex;justify-content:space-between;gap:12px}
+.guide-lcd li.lock{opacity:.62}
+.guide-lcd .lcd-foot{border-top:2px dashed var(--lcd-mid);margin-top:10px;padding:10px 8px 0}
+.guide-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.quote-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(36px,5vw,64px);padding-top:clamp(32px,4vw,56px);border-top:3px dashed var(--line)}
+.quote-row .bigquote{max-width:20ch}
+.quote-row .bigquote mark{background:var(--lime);color:var(--ink);padding:0 .12em;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media (max-width:820px){.quote-row{grid-template-columns:1fr}}
+.sponsor-ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-top:34px;border:3px dashed var(--fg);border-radius:var(--r-lg);padding:26px 28px}
+.sponsor-ask h3{margin-bottom:10px}
+.sponsor-ask p{margin:0;max-width:60ch}
+.sponsor-ask p + p{margin-top:.7em}
+@media (max-width:760px){.sponsor-ask{grid-template-columns:1fr}}
+</style>
 </head>
-<body class="matrix-soft">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
-<canvas id="matrix-bg" aria-hidden="true"></canvas>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <a href="index.html" class="brand-link">
-        <img src="assets/img/wired-village-wordmark.webp" alt="Wired Village" width="280" height="81">
-      </a>
-    </div>
-    <nav class="navlinks">
-      <a href="compatriot/index.html">Compatriot</a>
-      <a href="sysrupt-v2/index.html">Sysrupt V2</a>
-      <a href="vanguard-x/index.html">Vanguard X</a>
+<!-- NAV:START -->
+<header class="nav">
+  <div class="nav-bar">
+    <a class="nav-logo" href="index.html" aria-label="Wired Village home"><span class="wordmark"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="badges.html">Badges</a>
+      <a href="kits.html">Training kits</a>
       <a href="events.html">Events</a>
-      <a href="about.html" class="active">About</a>
+      <a href="about.html" aria-current="page">About</a>
       <a href="join.html">Join us</a>
+      <a class="nav-cta" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF</a>
     </nav>
   </div>
 </header>
+<!-- NAV:END -->
 
 <main id="main">
-
-<section class="wrap sec-first">
-  <p class="crumbs"><a href="index.html">Wired Village</a><span class="sep">/</span>About</p>
-  <h1>About Wired Village</h1>
-  <p class="lead">
-    Wired Village is where you learn hardware security the way that sticks - by taking real
-    hardware apart. A car's CAN bus you inject frames into, a small plant's control network you
-    break into, a satellite downlink you pull out of the air: we build it onto badges you hold in
-    your hand and give them to you at the event. Supported by Traboda CyberLabs.
-  </p>
+<section class="board board--mask board--first">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <h1>
+        <span class="l" style="--i:0">Volunteers,</span>
+        <span class="l" style="--i:1">solder and</span>
+        <span class="l" style="--i:2">spare time.</span>
+      </h1>
+      <p class="lead">Wired Village is a hardware hacking village run entirely by volunteers. We build
+        boards with real buses, radios and chips on them, take them to security events, and hand them
+        to whoever sits down.</p>
+      <div class="actions">
+        <a class="btn" href="join.html">Join the village</a>
+        <a class="btn btn--ghost" href="#sponsor">Sponsor a build</a>
+      </div>
+    </div>
+    <div class="hero-stage ab-stage">
+      <span class="sticker sticker--round" style="--rot:-10deg;--c:var(--pink);left:0;top:-4%">nobody<br>is paid</span>
+      <span class="sticker sticker--tape" style="--rot:7deg;--c:var(--gold);right:-2%;top:10%">trust nothing</span>
+      <span class="sticker" style="--rot:-5deg;--c:var(--paper);right:2%;bottom:-4%">drag us around</span>
+      <figure class="polaroid"><img src="assets/events/event-09.webp" alt="Four team members holding badges in front of the Wired Village sign at Black Hat India 2026" width="800" height="600"><figcaption><span>Some of the crew</span><span>BH India 2026</span></figcaption></figure>
+    </div>
+  </div>
 </section>
 
-<section class="wrap sec">
-  <h2>What we do</h2>
-  <p>
-    We run hands-on labs, workshops and hardware CTFs at security events.
-    Participants work directly on real devices, intentionally vulnerable hardware
-    and portable OT ranges, covering embedded and firmware security, wireless,
-    industrial protocols and critical infrastructure.
-  </p>
-  <p>
-    You will find us on the conference floor: most recently we ran the badges on this
-    site at CODE BLUE 2026 in Tokyo and Black Hat India 2026, and players walk away with
-    the hardware to keep hacking on at home.
-  </p>
+<div class="ticker ticker--tilt" aria-label="What volunteers do here">
+  <div class="ticker-track">
+    <span>draw the PCB</span><span>solder the badges</span><span>write the firmware</span><span>write the challenges</span>
+    <span>write the guides</span><span>carry the kit to the venue</span><span>run the table</span>
+  </div>
+</div>
+
+<section class="board board--paper" id="who">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">U1 Who we are</span>
+      <h2>A community that builds its own boards.</h2>
+    </div>
+    <div class="cols" data-rise>
+      <div class="prose">
+        <p class="lead">The labs are built and run by members of the bi0s hardware team at Amrita, alumni,
+          and contributors from across the security community.</p>
+      </div>
+      <div class="prose">
+        <p>We run hands-on labs, workshops and hardware CTFs at security events. So far that has meant
+          CODE BLUE 2026 in Tokyo and the Arsenal at Black Hat India 2026. Players work directly on real
+          devices, and they walk away with the hardware to keep hacking on at home.</p>
+        <p>Traboda CyberLabs supports the village.</p>
+      </div>
+    </div>
+    <div class="quote-row" data-rise>
+      <blockquote class="bigquote">Nobody here is paid to do it. The badges exist because <mark>taking hardware apart is the fun part.</mark></blockquote>
+      <div class="prose">
+        <p>The fastest way to learn hardware security is to put a real board and a real target in front
+          of someone and get out of the way. That is the whole method.</p>
+        <p>If that sounds like your idea of a good weekend, you will fit in.</p>
+        <p><a class="link" href="join.html">See where you would fit</a></p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="wrap sec">
-  <h2>Who builds the labs</h2>
-  <p>
-    The labs are built and run by a community of volunteers. Members of the bi0s
-    hardware team at Amrita, alumni and contributors from across the security
-    community come together and collaborate to make each lab happen.
-  </p>
-  <p>
-    Nobody here is paid to do it. The badges exist because taking hardware apart is the fun part,
-    and because the fastest way to learn it is to put a real board and a real target in front of
-    someone and get out of the way. If that sounds like your idea of a good weekend, you'll fit in.
-  </p>
+<section class="board board--lime" id="village">
+  <div class="wrap cols" style="align-items:center">
+    <div data-rise>
+      <span class="refdes">J1 What a village is</span>
+      <h2 style="margin-top:18px">One subject, one room, real gear on the tables.</h2>
+    </div>
+    <div class="prose" data-rise>
+      <p class="lead">DEF CON made the format famous. A village is a corner of a conference set aside
+        for one subject, with people around who want to show you how it works.</p>
+      <p>There are villages for cars, for industrial control, for aerospace. Ours is for hardware: the
+        buses, the chips and the radios underneath all of those.</p>
+      <p>You don't need a ticket to a talk or a background in electronics. Walk up, take a seat, and
+        someone will put a board in front of you.</p>
+      <p><a class="link" href="events.html#table">What happens at the table</a></p>
+    </div>
+  </div>
 </section>
 
-<section class="wrap sec">
-  <h2>The badges</h2>
-  <p>
-    Each badge targets a different corner of hardware security, and every challenge
-    is documented on this site with the exact header, pin and tool it expects.
-  </p>
-  <table class="pin-table">
-    <tr><th>Badge</th><th>Platform</th><th>Covers</th></tr>
-    <tr><td class="sig"><a href="compatriot/index.html">Compatriot</a></td>
-        <td>ESP32-C6 + STM32F103</td>
-        <td>CAN/UDS over Ethernet, UART, SPI, I&sup2;C, SWD, BLE and WiFi</td></tr>
-    <tr><td class="sig"><a href="sysrupt-v2/index.html">Sysrupt V2</a></td>
-        <td>ESP32-S3 &ldquo;Vanguard&rdquo;</td>
-        <td>OT/ICS: Modbus, OPC-UA, GOOSE and SNMP</td></tr>
-    <tr><td class="sig"><a href="vanguard-x/index.html">Vanguard X</a></td>
-        <td>ESP32-S3 &ldquo;Vanguard&rdquo;</td>
-        <td>Hack the Satellite: a five-level LoRa satellite CTF over real radio</td></tr>
-  </table>
-  <p class="note">
-    On most pages the first few challenges are fully open, walkthrough included, so you
-    can see how the guides work and get moving. From there on you get the objective and a
-    hint, and the full walkthrough stays locked behind the passphrase handed out at the
-    event. Board
-    diagrams are generated from the KiCad project, so every ring, pin number and
-    pin&nbsp;1 marker sits where it does on the board in your hands.
-  </p>
+<section class="board board--ink" id="build">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">U2 What we build</span>
+      <h2>One badge and two training kits.</h2>
+      <p class="lead">Each one covers a different corner of hardware security, and players keep the hardware.</p>
+    </div>
+    <div class="doors build-doors">
+      <a class="door" href="badges.html">
+        <span class="door-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="door-art"><img loading="lazy" src="assets/vanguard/vanguard.webp" alt="" width="1155" height="1144"></div>
+        <h3>Vanguard</h3>
+        <p>The badge you wear. An ESP32-S3 with a colour screen, a LoRa radio, five games and a four-level CTF built in.</p>
+      </a>
+      <a class="door" href="kits.html#compatriot">
+        <span class="door-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="door-art"><img loading="lazy" src="assets/img/compatriot-board.webp" alt="" width="420" height="312"></div>
+        <h3>CompatrIoT</h3>
+        <p>A training kit with 17 challenges across automotive, embedded and wireless, on one white board.</p>
+      </a>
+      <a class="door" href="kits.html#sysrupt-v1">
+        <span class="door-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="door-art"><img loading="lazy" src="assets/sysrupt-v1/board.webp" alt="" width="408" height="310"></div>
+        <h3>Sysrupt V1</h3>
+        <p>A portable OT range. Plug in an Ethernet cable and attack a simulated water treatment plant.</p>
+      </a>
+    </div>
+  </div>
 </section>
 
-<section class="wrap sec sec-last" id="get-in-touch">
-  <h2>Get involved</h2>
-  <p>
-    Want in? Play the <a href="https://wired-2026.eng.run" target="_blank" rel="noopener">CTF</a>
-    when it's live at an event, find the Wired Village table at the next con, or help build the labs
-    with us - we're putting together a <a href="join.html">way to join</a>. If you would like Wired Village at
-    your event, or want to contribute or sponsor, get in touch. Follow us on
-    <a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a>
-    for event announcements and badge releases.
-  </p>
+<section class="board board--mask" id="guides">
+  <div class="wrap cols" style="align-items:center">
+    <div>
+      <div class="board-head" data-rise>
+        <span class="refdes">TP1 How the guides work</span>
+        <h2>The first three are on us.</h2>
+      </div>
+      <div class="prose" data-rise>
+        <p class="lead">Every board has guide pages on this site. The first three challenges on a page are
+          fully open, walkthrough included, so you can get moving on your own.</p>
+        <p>After that you get the objective and a hint. The full walkthrough unlocks with a passphrase
+          we hand out at the event. The Vanguard X walkthroughs are all event-only.</p>
+        <p>Board diagrams in the guides are generated from the KiCad project, so every pin number and
+          pin 1 marker sits where it does on the board in your hands.</p>
+        <div class="guide-links">
+          <a class="btn btn--sm" href="compatriot/index.html">CompatrIoT guide</a>
+          <a class="btn btn--sm btn--pink" href="sysrupt-v2/index.html">Sysrupt V2 guide</a>
+          <a class="btn btn--sm btn--gold" href="vanguard-x/index.html">Vanguard X guide</a>
+        </div>
+      </div>
+    </div>
+    <div class="lcd guide-lcd" data-rise aria-label="How a guide page is laid out">
+      <div class="lcd-bar"><span>Guide page</span><span>3 open</span></div>
+      <div class="lcd-body">
+        <ul>
+          <li class="sel"><span>01 Challenge</span><span>walkthrough</span></li>
+          <li><span>02 Challenge</span><span>walkthrough</span></li>
+          <li><span>03 Challenge</span><span>walkthrough</span></li>
+          <li class="lock"><span>04 Challenge</span><span>hint only</span></li>
+          <li class="lock"><span>05 Challenge</span><span>hint only</span></li>
+          <li class="lock"><span>06 Challenge</span><span>hint only</span></li>
+        </ul>
+        <div class="lcd-foot">Passphrase at the table<span class="blink" aria-hidden="true">_</span></div>
+      </div>
+    </div>
+  </div>
 </section>
 
+<section class="board board--paper" id="sponsor">
+  <div class="wrap">
+    <div class="board-head" data-rise>
+      <span class="refdes">VCC Sponsors</span>
+      <h2>Sponsors keep the soldering irons hot.</h2>
+    </div>
+    <div class="sponsors">
+      <a class="sponsor sponsor--dark" href="https://traboda.com" target="_blank" rel="noopener">
+        <span class="silk">Sponsor</span>
+        <div class="sponsor-logo"><img loading="lazy" src="assets/svg/traboda-logo.svg" alt="Traboda" width="420" height="80"></div>
+        <p>Traboda CyberLabs backs the village: the builds, the travel, the tables on the floor.</p>
+      </a>
+      <a class="sponsor" href="https://www.bi0shardware.in/" target="_blank" rel="noopener">
+        <span class="silk">Sponsor</span>
+        <div class="sponsor-logo"><img loading="lazy" src="assets/svg/bi0s-hardware-logo.svg" alt="bi0s hardware" width="320" height="147"></div>
+        <p>bi0s hardware is the hardware security team at Amrita. Its members and alumni design the boards and write the challenges.</p>
+      </a>
+    </div>
+    <div class="sponsor-ask" data-rise>
+      <div>
+        <h3>Sponsor a build</h3>
+        <p>Sponsors pay for PCBs, parts and getting the kit to the venue. Nobody on the team takes a
+          cut, and players keep the hardware.</p>
+        <p>We don't have a brochure or a price list. Send us a message on LinkedIn and we will talk
+          through what the next build needs.</p>
+      </div>
+      <a class="btn" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">Talk to us on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section class="board board--pink" id="get-in-touch">
+  <div class="wrap shout" data-rise>
+    <span class="refdes">J2 Get in touch</span>
+    <h2>Say hello on LinkedIn.</h2>
+    <p class="lead">Want the village at your event, want to contribute, or just curious? We don't have a
+      public email address, so LinkedIn is where to find us. Event announcements go out there too.</p>
+    <div class="actions" style="margin-top:0;justify-content:center">
+      <a class="btn btn--paper" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">Wired Village on LinkedIn</a>
+      <a class="link" href="events.html#host">Host the village</a>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-left">WIRED VILLAGE · hardware hacking guides<a class="foot-li" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></div>
-    <div class="partner">
-      <span class="partner-label">Partners</span>
-      <a href="https://traboda.com" target="_blank" rel="noopener" aria-label="Traboda"><img class="p-traboda" src="assets/img/traboda-logo.webp" alt="Traboda" width="380" height="110"></a>
-      <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener" aria-label="bi0s hardware"><img class="p-bi0s" src="assets/img/bi0s-hardware-logo.webp" alt="bi0s hardware" width="380" height="110"></a>
+<!-- FOOT:START -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" data-wire-y=".565" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="foot-grid">
+      <div>
+        <h4>Wired Village</h4>
+        <p>A volunteer-run hardware hacking village. Real boards, real buses, yours to keep.</p>
+      </div>
+      <div>
+        <h4>Hardware</h4>
+        <ul>
+          <li><a href="badges.html">Vanguard badge</a></li>
+          <li><a href="kits.html#compatriot">CompatrIoT kit</a></li>
+          <li><a href="kits.html#sysrupt-v1">Sysrupt V1 kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Village</h4>
+        <ul>
+          <li><a href="events.html">Community events</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="join.html">Join us</a></li>
+          <li><a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sponsors</h4>
+        <div class="foot-sponsors">
+          <a href="https://traboda.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/svg/traboda-logo.svg" alt="Traboda" width="420" height="80"></a>
+          <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener"><img loading="lazy" src="assets/svg/bi0s-hardware-logo.svg" alt="bi0s hardware" width="320" height="147" style="filter:invert(1)"></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Wired Village. Trust nothing.</span>
+      <div class="masks" role="group" aria-label="Pick a solder mask colour for the site">
+        <span>Solder mask</span>
+        <button class="mask-dot" type="button" data-mask="purple" style="--c:#43208a" aria-label="Purple" aria-pressed="true"></button>
+        <button class="mask-dot" type="button" data-mask="green" style="--c:#0d6b46" aria-label="Green" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="blue" style="--c:#1747a6" aria-label="Blue" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="red" style="--c:#a3202f" aria-label="Red" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="black" style="--c:#221a33" aria-label="Black" aria-pressed="false"></button>
+      </div>
     </div>
   </div>
 </footer>
+<!-- FOOT:END -->
 
-<script src="assets/js/site.js"></script>
-<script src="assets/js/matrix-bg.js" defer></script>
+<script src="assets/js/village.js"></script>
 </body>
 </html>

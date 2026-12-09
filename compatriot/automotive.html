@@ -3,51 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Automotive challenges on the Compatriot badge: a live CAN bus and real UDS diagnostic stack bridged over Ethernet.">
+<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('wv-mask');if(m&&m!=='purple')document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
+<meta name="description" content="Automotive challenges on the Compatriot kit: a live CAN bus and real UDS diagnostic stack bridged over Ethernet.">
 <title>Automotive · Compatriot · Wired Village</title>
 <link rel="icon" href="../assets/img/wired-village-logo.png">
-<link rel="preload" href="../assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/village.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="canonical" href="https://thewiredvillage.com/compatriot/automotive.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wired Village">
 <meta property="og:title" content="Automotive · Compatriot · Wired Village">
-<meta property="og:description" content="Automotive challenges on the Compatriot badge: a live CAN bus and real UDS diagnostic stack bridged over Ethernet.">
+<meta property="og:description" content="Automotive challenges on the Compatriot kit: a live CAN bus and real UDS diagnostic stack bridged over Ethernet.">
 <meta property="og:url" content="https://thewiredvillage.com/compatriot/automotive.html">
 <meta property="og:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Automotive · Compatriot · Wired Village">
-<meta name="twitter:description" content="Automotive challenges on the Compatriot badge: a live CAN bus and real UDS diagnostic stack bridged over Ethernet.">
+<meta name="twitter:description" content="Automotive challenges on the Compatriot kit: a live CAN bus and real UDS diagnostic stack bridged over Ethernet.">
 <meta name="twitter:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
+<meta name="theme-color" content="#15101f">
 </head>
-<body class="matrix-soft">
+<body class="matrix-soft guide guide--kit">
 <a class="skip-link" href="#main">Skip to content</a>
 <canvas id="matrix-bg" aria-hidden="true"></canvas>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <a href="../index.html" class="brand-link">
-        <img src="../assets/img/wired-village-wordmark.webp" alt="Wired Village" width="280" height="81">
-      </a>
-    </div>
-    <nav class="navlinks">
-      <a href="index.html">Overview</a>
-      <a href="automotive.html" class="active">Automotive</a>
-      <a href="embedded.html">Embedded</a>
-      <a href="wireless.html">Wireless</a>
+<header class="nav">
+  <div class="nav-bar">
+    <a class="nav-logo" href="../index.html" aria-label="Wired Village home"><span class="wordmark"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="../badges.html">Badges</a>
+      <a href="../kits.html" aria-current="page">Training kits</a>
       <a href="../events.html">Events</a>
       <a href="../about.html">About</a>
       <a href="../join.html">Join us</a>
+      <a class="nav-cta" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
+<div class="guide-hero">
 <section class="wrap sec-first">
-  <p class="crumbs"><a href="../index.html">Wired Village</a><span class="sep">/</span><a href="index.html">Compatriot</a><span class="sep">/</span>Automotive</p>
+  <p class="crumbs"><a href="../index.html">Wired Village</a><span class="sep">/</span><a href="../kits.html">Training kits</a><span class="sep">/</span><a href="index.html">Compatriot</a><span class="sep">/</span>Automotive</p>
   <p class="eyebrow">Category · 6 challenges · 1450 pts</p>
   <h1>Automotive</h1>
   <p class="lead">
@@ -55,16 +56,23 @@
     <code>candump</code>, <code>cansend</code> and <code>isotpsend</code>/<code>isotprecv</code>
     work against it exactly like they would against a real car. A small UDS diagnostic stack
     runs on top: request ID <code>0x7E0</code>, response <code>0x7E8</code>. All six
-    challenges auto-solve the instant the badge sees the correct interaction on the bus.
+    challenges auto-solve the instant the kit sees the correct interaction on the bus.
   </p>
   <p class="note"><b>Getting the flag to submit.</b> Because these six score
      themselves off the bus, you are never shown a flag while solving them. To get it:
-     open <b>Submit Flag</b> on the badge, pick the challenge you just solved, and its
+     open <b>Submit Flag</b> on the kit, pick the challenge you just solved, and its
      flag is printed on that page ready to copy into the CTF. Flags are only ever
      shown for challenges you have already solved.</p>
   <p class="sub-note">New to CAN/UDS? Check the
      <a href="index.html#glossary">glossary</a> first.</p>
+  <nav class="guide-tabs" aria-label="CompatrIoT guide pages">
+    <a href="index.html">Overview</a>
+    <a href="automotive.html" aria-current="page">Automotive</a>
+    <a href="embedded.html">Embedded</a>
+    <a href="wireless.html">Wireless</a>
+  </nav>
 </section>
+</div>
 
 <section class="wrap sec-docs">
 <div class="docs">
@@ -120,12 +128,12 @@ sudo make install</pre>
     </details>
 
     <h2 id="setup">Bus setup</h2>
-    <p>The badge is a W5500 Ethernet module speaking <b>cannelloni</b> (CAN-over-Ethernet) at
+    <p>The kit is a W5500 Ethernet module speaking <b>cannelloni</b> (CAN-over-Ethernet) at
        a static IP. Bridge it to a local <code>vcan0</code> interface, once per session, and
-       every SocketCAN tool on your machine sees the badge's live bus.</p>
+       every SocketCAN tool on your machine sees the kit's live bus.</p>
 
     <div class="diagram">
-      <svg viewBox="0 0 740 150" width="100%" role="img" aria-label="Laptop to badge Ethernet bridge diagram">
+      <svg viewBox="0 0 740 150" width="100%" role="img" aria-label="Laptop to kit Ethernet bridge diagram">
         <style>
           .pn{fill:#0e0e0e;stroke:#303030;stroke-width:1}
           .pt{fill:#e4e4e4;font-size:12.5px}
@@ -141,7 +149,7 @@ sudo make install</pre>
         <text class="pg" x="232" y="67" text-anchor="middle">Ethernet</text>
 
         <rect class="pn" x="292" y="46" width="160" height="58"/>
-        <text class="pt" x="372" y="70" text-anchor="middle">Badge · RJ1 (W5500)</text>
+        <text class="pt" x="372" y="70" text-anchor="middle">Kit · RJ1 (W5500)</text>
         <text class="pm" x="372" y="86" text-anchor="middle">10.42.0.10 : 20000</text>
 
         <line class="pl" x1="452" y1="75" x2="572" y2="75"/>
@@ -159,16 +167,16 @@ sudo make install</pre>
 
     <p>Do this once per session, in order:</p>
     <ol>
-      <li>Plug an Ethernet cable between your computer and the badge's RJ45 jack. Any
+      <li>Plug an Ethernet cable between your computer and the kit's RJ45 jack. Any
         cable works, modern network cards handle the crossover automatically.</li>
       <li>Find your Ethernet interface's name:
         <pre>ip link show</pre>
         Look for the wired one, often something like <code>eth0</code> or
         <code>enp2s0</code>. Use that name in place of <code>&lt;iface&gt;</code> below.</li>
-      <li>Give it an address on the badge's subnet:
+      <li>Give it an address on the kit's subnet:
         <pre>sudo ip addr add 10.42.0.1/24 dev &lt;iface&gt;
 sudo ip link set &lt;iface&gt; up</pre></li>
-      <li>Confirm the badge answers:
+      <li>Confirm the kit answers:
         <pre>ping -c3 10.42.0.10</pre>
         If this fails, check the cable and that the previous step actually assigned the
         address (<code>ip addr show &lt;iface&gt;</code> should list it).</li>
@@ -201,7 +209,7 @@ sudo ip link set up vcan0</pre></li>
 
     <div class="entry" id="c1">
       <div class="entry-head"><span class="entry-num">01</span><h2 style="margin:0;">Floor It</h2><span class="diff-tag easy">Easy</span></div>
-      <p>The badge is adamant it will not go past 90&nbsp;km/h. The dashboard, though, is more
+      <p>The kit is adamant it will not go past 90&nbsp;km/h. The dashboard, though, is more
          trusting - it believes whatever the bus tells it. Auto-solves off the bus, no
          flag to enter.</p>
       <h3>Tool</h3>
@@ -230,7 +238,7 @@ sudo ip link set up vcan0</pre></li>
          tester is still present. It is waiting for one specific, well-formed request -
          and it does check, not just that a frame arrived.</p>
       <h3>Tool</h3>
-      <p><code>cansend</code>. The badge parses raw ISO-TP single frames, so every byte
+      <p><code>cansend</code>. The kit parses raw ISO-TP single frames, so every byte
          string below starts with a length byte (the frame's PCI byte, <code>0N</code>
          where N is how many UDS bytes follow), then the UDS service ID and sub-function.
          Look up UDS service <code>0x3E</code> and its expected sub-function byte.</p>
@@ -322,7 +330,7 @@ sudo ip link set up vcan0</pre></li>
          memory knows where it is meant to live - the record says so itself. Read it,
          put it back where it belongs, and the door it guards opens.</p>
       <p>Memory is off limits until the ECU is already unlocked, and the record is regenerated
-         every time the badge boots, so you have to read yours off the live bus. Nobody
+         every time the kit boots, so you have to read yours off the live bus. Nobody
          else's value will work.</p>
       <h3>Tool</h3>
       <p><code>cansend</code>/<code>candump</code>, plus the SecurityAccess unlock you worked out
@@ -348,13 +356,49 @@ sudo ip link set up vcan0</pre></li>
 
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-left">WIRED VILLAGE · hardware hacking guides<a class="foot-li" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></div>
-    <div class="partner">
-      <span class="partner-label">Partners</span>
-      <a href="https://traboda.com" target="_blank" rel="noopener" aria-label="Traboda"><img class="p-traboda" src="../assets/img/traboda-logo.webp" alt="Traboda" width="380" height="110"></a>
-      <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener" aria-label="bi0s hardware"><img class="p-bi0s" src="../assets/img/bi0s-hardware-logo.webp" alt="bi0s hardware" width="380" height="110"></a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" data-wire-y=".565" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="foot-grid">
+      <div>
+        <h4>Wired Village</h4>
+        <p>A volunteer-run hardware hacking village. Real boards, real buses, yours to keep.</p>
+      </div>
+      <div>
+        <h4>Hardware</h4>
+        <ul>
+          <li><a href="../badges.html">Vanguard badge</a></li>
+          <li><a href="../kits.html#compatriot">CompatrIoT kit</a></li>
+          <li><a href="../kits.html#sysrupt-v1">Sysrupt V1 kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Village</h4>
+        <ul>
+          <li><a href="../events.html">Community events</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../join.html">Join us</a></li>
+          <li><a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sponsors</h4>
+        <div class="foot-sponsors">
+          <a href="https://traboda.com" target="_blank" rel="noopener"><img loading="lazy" src="../assets/svg/traboda-logo.svg" alt="Traboda" width="420" height="80"></a>
+          <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener"><img loading="lazy" src="../assets/svg/bi0s-hardware-logo.svg" alt="bi0s hardware" width="320" height="147" style="filter:invert(1)"></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Wired Village. Trust nothing.</span>
+      <div class="masks" role="group" aria-label="Pick a solder mask colour for the site">
+        <span>Solder mask</span>
+        <button class="mask-dot" type="button" data-mask="purple" style="--c:#43208a" aria-label="Purple" aria-pressed="true"></button>
+        <button class="mask-dot" type="button" data-mask="green" style="--c:#0d6b46" aria-label="Green" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="blue" style="--c:#1747a6" aria-label="Blue" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="red" style="--c:#a3202f" aria-label="Red" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="black" style="--c:#221a33" aria-label="Black" aria-pressed="false"></button>
+      </div>
     </div>
   </div>
 </footer>
@@ -362,5 +406,6 @@ sudo ip link set up vcan0</pre></li>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/matrix-bg.js" defer></script>
 <script src="../assets/js/unlock.js"></script>
+<script src="../assets/js/village.js"></script>
 </body>
 </html>

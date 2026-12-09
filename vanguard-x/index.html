@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');try{var m=localStorage.getItem('wv-mask');if(m&&m!=='purple')document.documentElement.setAttribute('data-mask',m)}catch(e){}</script>
 <title>Vanguard X · Wired Village</title>
 <meta name="description" content="Vanguard X - the ESP32-S3 Vanguard badge running the Hack the Satellite firmware: a five-level LoRa satellite CTF, plus PeerDrop, games, radio chat and a full hardware self-test.">
 <link rel="icon" href="../assets/img/wired-village-logo.png">
-<link rel="preload" href="../assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/village.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="canonical" href="https://thewiredvillage.com/vanguard-x/index.html">
 <meta property="og:type" content="website">
@@ -20,33 +23,32 @@
 <meta name="twitter:title" content="Vanguard X · Wired Village">
 <meta name="twitter:description" content="The ESP32-S3 Vanguard badge running the Hack the Satellite firmware: a five-level LoRa satellite CTF over real radio.">
 <meta name="twitter:image" content="https://thewiredvillage.com/assets/img/wired-village-logo.png">
+<meta name="theme-color" content="#15101f">
 </head>
-<body class="matrix-soft">
+<body class="matrix-soft guide guide--badge">
 <a class="skip-link" href="#main">Skip to content</a>
 <canvas id="matrix-bg" aria-hidden="true"></canvas>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <a href="../index.html" class="brand-link">
-        <img src="../assets/img/wired-village-wordmark.webp" alt="Wired Village" width="280" height="81">
-      </a>
-    </div>
-    <nav class="navlinks">
-      <a href="../compatriot/index.html">Compatriot</a>
-      <a href="../sysrupt-v2/index.html">Sysrupt V2</a>
-      <a href="index.html" class="active">Vanguard X</a>
+<header class="nav">
+  <div class="nav-bar">
+    <a class="nav-logo" href="../index.html" aria-label="Wired Village home"><span class="wordmark"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="../badges.html" aria-current="page">Badges</a>
+      <a href="../kits.html">Training kits</a>
       <a href="../events.html">Events</a>
       <a href="../about.html">About</a>
       <a href="../join.html">Join us</a>
+      <a class="nav-cta" href="https://wired-2026.eng.run" target="_blank" rel="noopener">Play the CTF</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
+<div class="guide-hero">
 <section class="wrap sec-first">
-  <p class="crumbs"><a href="../index.html">Wired Village</a><span class="sep">/</span>Vanguard X</p>
+  <p class="crumbs"><a href="../index.html">Wired Village</a><span class="sep">/</span><a href="../badges.html">Badges</a><span class="sep">/</span>Vanguard X</p>
   <div class="split">
     <div>
       <h1>Vanguard X - Hack the Satellite</h1>
@@ -73,7 +75,12 @@
     </div>
     <img src="../assets/sysrupt-v2/board.webp" alt="The Vanguard ESP32-S3 badge" style="border-radius:4px;" width="512" height="498">
   </div>
+  <nav class="guide-tabs" aria-label="Vanguard X guide pages">
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="challenges.html">Challenges</a>
+  </nav>
 </section>
+</div>
 <style>@media (max-width: 760px){ .wrap div[style*="grid-template-columns"]{ display:block !important; } }</style>
 
 <section class="wrap sec">
@@ -235,18 +242,55 @@ screen /dev/ttyACM0 115200       # or: picocom -b 115200 /dev/ttyACM0</pre>
 
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-left">WIRED VILLAGE · hardware hacking guides<a class="foot-li" href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></div>
-    <div class="partner">
-      <span class="partner-label">Partners</span>
-      <a href="https://traboda.com" target="_blank" rel="noopener" aria-label="Traboda"><img class="p-traboda" src="../assets/img/traboda-logo.webp" alt="Traboda" width="380" height="110"></a>
-      <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener" aria-label="bi0s hardware"><img class="p-bi0s" src="../assets/img/bi0s-hardware-logo.webp" alt="bi0s hardware" width="380" height="110"></a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" data-wire-y=".565" aria-hidden="true"><span class="wordmark"></span></div>
+    <div class="foot-grid">
+      <div>
+        <h4>Wired Village</h4>
+        <p>A volunteer-run hardware hacking village. Real boards, real buses, yours to keep.</p>
+      </div>
+      <div>
+        <h4>Hardware</h4>
+        <ul>
+          <li><a href="../badges.html">Vanguard badge</a></li>
+          <li><a href="../kits.html#compatriot">CompatrIoT kit</a></li>
+          <li><a href="../kits.html#sysrupt-v1">Sysrupt V1 kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Village</h4>
+        <ul>
+          <li><a href="../events.html">Community events</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../join.html">Join us</a></li>
+          <li><a href="https://www.linkedin.com/company/wiredvillage/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sponsors</h4>
+        <div class="foot-sponsors">
+          <a href="https://traboda.com" target="_blank" rel="noopener"><img loading="lazy" src="../assets/svg/traboda-logo.svg" alt="Traboda" width="420" height="80"></a>
+          <a href="https://www.bi0shardware.in/" target="_blank" rel="noopener"><img loading="lazy" src="../assets/svg/bi0s-hardware-logo.svg" alt="bi0s hardware" width="320" height="147" style="filter:invert(1)"></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Wired Village. Trust nothing.</span>
+      <div class="masks" role="group" aria-label="Pick a solder mask colour for the site">
+        <span>Solder mask</span>
+        <button class="mask-dot" type="button" data-mask="purple" style="--c:#43208a" aria-label="Purple" aria-pressed="true"></button>
+        <button class="mask-dot" type="button" data-mask="green" style="--c:#0d6b46" aria-label="Green" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="blue" style="--c:#1747a6" aria-label="Blue" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="red" style="--c:#a3202f" aria-label="Red" aria-pressed="false"></button>
+        <button class="mask-dot" type="button" data-mask="black" style="--c:#221a33" aria-label="Black" aria-pressed="false"></button>
+      </div>
     </div>
   </div>
 </footer>
 
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/matrix-bg.js" defer></script>
+<script src="../assets/js/village.js"></script>
 </body>
 </html>
